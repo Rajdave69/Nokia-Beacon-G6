@@ -1,0 +1,49 @@
+00439704: f35301a9  stp x19, x20, [sp, #0x10]
+00439708: d30000b0  adrp x19, #0x452000
+0043970c: 73263b91  add x19, x19, #0xec9
+00439710: e00313aa  mov x0, x19
+00439714: c72fff97  bl #0x405630 ; heuristic rcsc_init@plt {"x0": "nokia.ndk.rgwd"}
+00439718: e00313aa  mov x0, x19
+0043971c: d40000b0  adrp x20, #0x452000
+00439720: 94623b91  add x20, x20, #0xed8
+00439724: af2cff97  bl #0x4049e0 ; heuristic rcsd_init@plt {"x0": "nokia.ndk.rgwd"}
+00439728: e00314aa  mov x0, x20
+0043972c: 492fff97  bl #0x405450 ; heuristic rcsd_register_json_api_interface@plt {"x0": "nokia.ndk.rgwd.itf.json.api"}
+00439730: e00314aa  mov x0, x20
+00439734: 62feff90  adrp x2, #0x405000
+00439738: 42000c91  add x2, x2, #0x300
+0043973c: c10000b0  adrp x1, #0x452000
+00439740: 21d03b91  add x1, x1, #0xef4
+00439744: d72fff97  bl #0x4056a0 ; heuristic rcsd_register_sync_method_handler@plt {"x0": "nokia.ndk.rgwd.itf.json.api", "x1": "ndkInvoke", "x2": 4215552}
+00439748: 62feff90  adrp x2, #0x405000
+0043974c: 42000791  add x2, x2, #0x1c0
+00439750: e10000b0  adrp x1, #0x456000
+00439754: 21c43f91  add x1, x1, #0xff1
+00439758: c00000b0  adrp x0, #0x452000
+0043975c: 00f83b91  add x0, x0, #0xefe
+00439760: 702eff97  bl #0x405120 ; heuristic rcsd_register_message_handler@plt {"x0": "nokia.ndk.rgwd.itf.json.msg", "x1": "ndkMessage", "x2": 4215232}
+00439764: 43fefff0  adrp x3, #0x404000
+00439768: 63403e91  add x3, x3, #0xf90
+0043976c: e20000d0  adrp x2, #0x457000
+00439770: 42940191  add x2, x2, #0x65
+00439774: c10000b0  adrp x1, #0x452000
+00439778: 21683c91  add x1, x1, #0xf1a
+0043977c: e00313aa  mov x0, x19
+00439780: dc2cff97  bl #0x404af0 ; heuristic rcsd_register_event_observer@plt {"x0": "nokia.ndk.rgwd", "x1": "nokia.ndk.wand.itf.json.notify", "x2": "ndkNotify", "x3": 4214672}
+00439784: e00313aa  mov x0, x19
+00439788: 2a2dff97  bl #0x404c30 ; heuristic rjson_init@plt {"x0": "nokia.ndk.rgwd"}
+0043978c: 36020094  bl #0x43a064 ; heuristic 0x43a064 {}
+00439790: 49020094  bl #0x43a0b4 ; heuristic 0x43a0b4 {}
+00439794: 00008052  mov w0, #0
+00439798: f35341a9  ldp x19, x20, [sp, #0x10]
+0043979c: fd7bc2a8  ldp x29, x30, [sp], #0x20
+004397a0: c0035fd6  ret 
+004397a4: fd7bbfa9  stp x29, x30, [sp, #-0x10]!
+004397a8: fd030091  mov x29, sp
+004397ac: a7160094  bl #0x43f248 ; heuristic 0x43f248 {}
+004397b0: 00008052  mov w0, #0
+004397b4: fd7bc1a8  ldp x29, x30, [sp], #0x10
+004397b8: c0035fd6  ret 
+004397bc: fd7bbfa9  stp x29, x30, [sp, #-0x10]!
+004397c0: fd030091  mov x29, sp
+004397c4: 1f2eff97  bl #0x405040 ; heuristic rcsc_done@plt {}

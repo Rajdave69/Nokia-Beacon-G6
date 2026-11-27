@@ -1,0 +1,253 @@
+#!/bin/sh /etc/rc.common
+
+START=11
+STOP=99
+
+. /usr/exe/varset.sh
+
+load_EXTFS_allocate_handler() {
+	if [ -e /lib/modules/$(uname -r)/extfs_drv.ko ]; then
+		#allocate SECURITY offset at 7th block, BOSA_OFFSET at 10th block
+		ERASE_SIZE=$(cat /proc/mtd | grep extfs | cut -d " " -f3)
+		if [ "$ERASE_SIZE" = "00040000" ]; then
+			SECURITY_OFFSET=1572864     #1572864 ==> 6*256*1024, 256K/block for g2426ga flash
+		else
+			SECURITY_OFFSET=786432      #786432 ==> 6*128*1024, 128K/block for other mtk flash
+		fi
+		/usr/sbin/extfstool newitem SECURITY $SECURITY_OFFSET
+	fi
+}
+
+qca_switch_init()
+{
+	echo "switch init"
+        uci del network.@switch[0]
+        result=$(uci show network | grep "@switch_ext" | cut -d'[' -f2 | cut -d']' -f1)
+        while  [ -n "$result" ]; do
+               uci delete network.@switch_ext[0]
+               result=$(uci show network | grep "@switch_ext" | cut -d'[' -f2 | cut -d']' -f1)
+        done
+        result=$(uci show network | grep "@switch_vlan" | cut -d'[' -f2 | cut -d']' -f1)
+        while  [ -n "$result" ]; do
+                uci delete network.@switch_vlan[0]
+                result=$(uci show network | grep "@switch_vlan" | cut -d'[' -f2 | cut -d']' -f1)
+        done
+	uci -q batch <<-EOF
+                add network switch
+                set network.@switch[-1].name='switch1'
+                set network.@switch[-1].reset='1'
+                set network.@switch[-1].enable_vlan='1'
+EOF
+        uci -q batch <<-EOF
+                add network switch_vlan
+                set network.@switch_vlan[-1]=switch_vlan
+                set network.@switch_vlan[-1].device='switch1'
+                set network.@switch_vlan[-1].vid='0'
+                set network.@switch_vlan[-1].vlan='0'
+                set network.@switch_vlan[-1].ports='0 1 2 3'
+
+                add network switch_ext
+                set network.@switch_ext[-1]=switch_ext
+                set network.@switch_ext[-1].device='switch1'
+                set network.@switch_ext[-1].name='PortvlanSVlanTPID'
+                set network.@switch_ext[-1].stag_tpid='0x8100'
+                add network switch_ext
+                set network.@switch_ext[-1]=switch_ext
+                set network.@switch_ext[-1].device='switch1'
+                set network.@switch_ext[-1].name='PortvlanQinqMode'
+                set network.@switch_ext[-1].port_id='stag'
+                set network.@switch_ext[-1].qinq_mode='stag'
+                add network switch_ext
+                set network.@switch_ext[-1]=switch_ext
+                set network.@switch_ext[-1].device='switch1'
+                set network.@switch_ext[-1].name='PortvlanQinqRole'
+                set network.@switch_ext[-1].port_id='0'
+                set network.@switch_ext[-1].qinq_role='core'
+                add network switch_ext
+                set network.@switch_ext[-1]=switch_ext
+                set network.@switch_ext[-1].device='switch1'
+                set network.@switch_ext[-1].name='PortvlanQinqRole'
+                set network.@switch_ext[-1].port_id='1'
+                set network.@switch_ext[-1].qinq_role='edge'
+                add network switch_ext
+                set network.@switch_ext[-1]=switch_ext
+                set network.@switch_ext[-1].device='switch1'
+                set network.@switch_ext[-1].name='PortvlanQinqRole'
+                set network.@switch_ext[-1].port_id='2'
+                set network.@switch_ext[-1].qinq_role='edge'
+                add network switch_ext
+                set network.@switch_ext[-1]=switch_ext
+                set network.@switch_ext[-1].device='switch1'
+                set network.@switch_ext[-1].name='PortvlanQinqRole'
+                set network.@switch_ext[-1].port_id='3'
+                set network.@switch_ext[-1].qinq_role='edge'
+                add network switch_ext
+                set network.@switch_ext[-1]=switch_ext
+                set network.@switch_ext[-1].device='switch1'
+                set network.@switch_ext[-1].name='PortvlanDefaultSvid'
+                set network.@switch_ext[-1].port_id='2'
+                set network.@switch_ext[-1].default_stag_vid='2'
+                add network switch_ext
+                set network.@switch_ext[-1]=switch_ext
+                set network.@switch_ext[-1].device='switch1'
+                set network.@switch_ext[-1].name='PortvlanDefaultSvid'
+                set network.@switch_ext[-1].port_id='3'
+                set network.@switch_ext[-1].default_stag_vid='1'
+EOF
+
+
+
+
+        uci set network.port1vlan=switch_vlan
+        uci set network.port1vlan.device='switch1'
+        uci set network.port1vlan.vlan=1
+        uci set network.port1vlan.ports='0t 3'
+        uci set network.port2vlan=switch_vlan
+        uci set network.port2vlan.device='switch1'
+        uci set network.port2vlan.vlan=2
+        uci set network.port2vlan.ports='0t 2'
+        uci set network.port20vlan=switch_vlan
+        uci set network.port20vlan.device='switch1'
+        uci set network.port20vlan.vlan=20
+        uci set network.port20vlan.ports='0t 2t 3t'
+        uci commit network
+
+        uci del network.lan.ifname
+        uci add_list network.lan.ifname='eth1.1'
+        uci add_list network.lan.ifname='eth1.2'
+        uci commit network
+        ubus call network reload
+        sleep 5
+	/usr/exe/uci_check.sh &
+}
+
+ethernet_init()
+{
+	echo "Beacon 9" > /proc/sys/kernel/hostname
+	mac0=$(ritool get MACAddress | cut -d: -f2 | cut -d" " -f2)
+	newMac0=$(( (0x${mac0} + 6) % 256 ))
+
+	enetNum=$(hcfgtool get ENET.NUMS)
+	for i in $(seq 1 $(($enetNum + 1)))
+	do
+		mac1=$(ritool get MACAddress | cut -d: -f3)
+		mac2=$(ritool get MACAddress | cut -d: -f4)
+		mac3=$(ritool get MACAddress | cut -d: -f5)
+		mac4=$(ritool get MACAddress | cut -d: -f6)
+		mac5=$(ritool get MACAddress | cut -d: -f7)
+
+		newMac5=$(( (0x${mac5} + $i) % 256 ))
+		carry=$(( (0x${mac5} + $i) / 256 ))
+
+		newMac4=$(( (0x${mac4} + $carry) % 256 ))
+		carry=$(( (0x${mac4} + $carry) / 256 ))
+
+		newMac3=$(( (0x${mac3} + $carry) % 256 ))
+		carry=$(( (0x${mac3} + $carry) / 256 ))
+
+		newMac2=$(( (0x${mac2} + $carry) % 256 ))
+		carry=$(( (0x${mac2} + $carry) / 256 ))
+
+		newMac1=$(( (0x${mac1} + $carry) % 256 ))
+		carry=$(( (0x${mac1} + $carry) / 256 ))
+
+		if [ $carry != 0 ]; then
+			logger "New mac error basing on MAC:$(ritool get MACAddress)"
+		fi
+
+		index=$(($i - 1))
+		newMac=$(printf "%02X:%02X:%02X:%02X:%02X:%02X" $newMac0 $newMac1 $newMac2 $newMac3 $newMac4 $newMac5)
+
+		if [ $index != 0 ] && [ $index != $enetNum ]; then
+			ifconfig eth1.$index down
+			ifconfig eth1.$index hw ether $newMac
+			ifconfig eth1.$index up
+		else
+			if [ $index == $enetNum ]; then
+				index=$(($index - 2))
+			fi
+			ifconfig eth$index down
+			ifconfig eth$index hw ether $newMac
+			ifconfig eth$index up
+		fi
+
+	done
+}
+
+mesh_init()
+{
+	maprole=$(cat /configs/map_role)
+	echo "maprole is $maprole" >> /dev/console
+	if [ "$maprole" == "Agent" ]
+	then
+		echo "lanifnamelist is $lanifnamelist">> /dev/console
+		for i in $lanifnamelist
+		do
+			if [[ "$i" =~ "ath|mldsta" ]]
+			then
+				uci del_list network.lan.ifname=$i
+				uci add_list network.lan.ifname=$i
+			fi
+		done
+		uci commit network
+	fi
+}
+
+network_init()
+{
+	qca_switch_init
+	ethernet_init
+	OnuType=`ritool dump | grep  Mnemonic: | cut -d: -f2`
+	if [ "$OnuType" == " Beacon 9" ]; then
+		uci add_list network.lan.ifname='nva0'
+		uci add_list network.lan.ifname='ecd0'
+		uci get network.forwan
+		if [ '$?' != '0' ];then
+			uci set network.forwan=interface
+			uci set network.forwan.ifname='eth0'
+			uci set network.forwan.force_link='1'
+		fi
+	fi
+	mesh_init
+	uci set network.lan.macaddr=`ritool get MACAddress | cut -d" " -f2`
+	uci set network.lan.stp='1'
+	uci commit network
+}
+
+kmsg_init() {
+	if [ -e /logs/reboot.log ]; then
+		filesize=$(cat /logs/reboot.log | wc -c)
+		if [ $filesize -gt 460800 ]; then
+			[ -e /logs/reboot.log.tar.gz ] && rm /logs/reboot.log.tar.gz
+			cd /logs; mv -f reboot.log reboot.bak ; tar zcvf reboot.log.tar.gz  reboot.bak; cd -
+			rm /logs/reboot.bak
+			/bin/cat /etc/buildinfo |tee -a /logs/reboot.log &>/dev/console
+		fi
+	fi
+	if [ -e /lib/modules/*/kmsg.ko ]; then
+		[ -d /sys/firmware/devicetree/base/reserved-memory/kmsg_collect@0x55B00000 ] && insmod /lib/modules/*/kmsg.ko
+	fi
+}
+
+post_script()
+{
+	if [ -e /usr/exe/post_script.sh ]; then
+		sh /usr/exe/post_script.sh app
+		sh /usr/exe/post_script.sh driver
+	fi
+}
+
+start() {
+	insmod /lib/modules/$(uname -r)/nandri.ko
+	insmod /lib/modules/$(uname -r)/hcfg-core.ko
+	insmod /lib/modules/$(uname -r)/extfs_drv.ko
+	load_EXTFS_allocate_handler
+	/bin/config_generate
+	network_init
+#	kmsg_init
+	post_script
+}
+
+stop() {
+	echo 3 >/proc/sys/vm/drop_caches
+}

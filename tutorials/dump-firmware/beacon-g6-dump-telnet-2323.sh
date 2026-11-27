@@ -10,13 +10,14 @@ case "$DUMP_SCOPE" in
     *) echo "DUMP_SCOPE must be firmware or full" >&2; exit 2 ;;
 esac
 
-for tool in expect telnet base64 sha256sum zip file; do
+for tool in expect telnet base64 sha256sum zip file awk stat mktemp tr; do
     command -v "$tool" >/dev/null || { echo "Missing local tool: $tool" >&2; exit 1; }
 done
 
 OUT="${OUT:-$HOME/beacon-g6-clean-dumps-$(date +%Y%m%d-%H%M%S)}"
 mkdir -p "$OUT"
 cd "$OUT"
+OUT="$(pwd -P)"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
@@ -45,38 +46,47 @@ expect {
         send -- "$env(TELNET_PASSWORD)\r"
         exp_continue
     }
-    -re {[#>$] ?$} { }
+    -re {[#$] ?$} { }
     timeout { puts stderr "Timed out waiting for router shell"; exit 2 }
     eof     { puts stderr "Telnet disconnected before shell was ready"; exit 2 }
 }
 
-# Stop shell command echo from entering the captured output.
-send -- "stty -echo\r"
-expect {
-    -re {[#>$] ?$} { }
-    timeout { puts stderr "Could not initialize remote shell"; exit 2 }
-    eof     { puts stderr "Telnet disconnected"; exit 2 }
-}
-
-# -a is essential here: keep logging even when log_user is disabled.
+# Run a non-interactive child through a here-document. BusyBox's interactive
+# line editor can echo despite stty -echo and truncate a long input line.
+# All input echo precedes the child's BEGIN output, so it cannot pollute data.
+set script "__G6_SCRIPT_[pid]__"
+set status "${begin}_RC"
 log_file -a -noappend $raw
+send -- "sh <<'$script'\r"
+send -- "PATH=/usr/sbin:/usr/bin:/sbin:/bin; export PATH\r"
 send -- "printf '\\n%s\\n' '$begin'\r"
-expect {
-    -ex $begin { }
-    timeout { puts stderr "Timed out waiting for start marker"; exit 2 }
-    eof     { puts stderr "Telnet disconnected"; exit 2 }
+foreach line [split $cmd "\n"] {
+    if {[string length $line] > 240} {
+        puts stderr "Remote command line exceeds the safe terminal limit (240 characters)."
+        exit 2
+    }
+    send -- "$line\r"
+    after 5
 }
-
-send -- "$cmd\r"
-send -- "printf '\\n%s\\n' '$end'\r"
+send -- "capture_rc=\$?\r"
+send -- "printf '\\n%s:%s\\n' '$status' \"\$capture_rc\"\r"
+send -- "printf '%s\\n' '$end'\r"
+send -- "$script\r"
 set timeout 7200
+# Exact output lines only: never match the marker inside an echoed command.
 expect {
-    -ex $end { }
+    -re "(^|\n)$begin\r*\n" { }
+    timeout { puts stderr "Timed out waiting for executed start marker"; exit 2 }
+    eof     { puts stderr "Telnet disconnected before capture began"; exit 2 }
+}
+expect {
+    -re "(^|\n)$end\r*\n" { }
     timeout { puts stderr "Timed out while receiving dump"; exit 2 }
     eof     { puts stderr "Telnet disconnected during capture"; exit 2 }
 }
 log_file
 catch { send -- "exit\r" }
+exit 0
 EXPECT
 
 capture() {
@@ -84,20 +94,46 @@ capture() {
     local begin="__G6_BEGIN_${$}__" end="__G6_END_${$}__"
     local raw="$TMP/telnet-raw.txt"
 
-    expect "$TMP/capture.exp" "$ROUTER_IP" "$TELNET_PORT" \
-        "$cmd" "$raw" "$begin" "$end"
+    if ! expect "$TMP/capture.exp" "$ROUTER_IP" "$TELNET_PORT" \
+        "$cmd" "$raw" "$begin" "$end"; then
+        if [[ -f "$raw" ]]; then
+            mv "$raw" "$OUT/capture-error-${$}.log"
+            echo "Capture failed; raw Telnet diagnostics: $OUT/capture-error-${$}.log" >&2
+        else
+            echo "Capture failed before data arrived; check router address, port and shell access." >&2
+        fi
+        return 1
+    fi
 
-    awk -v begin="$begin" -v end="$end" '
+    if ! awk -v begin="$begin" -v end="$end" -v status="${begin}_RC:" '
         { gsub(/\r/, "") }
         $0 == begin { started = 1; next }
         $0 == end   { finished = 1; exit }
+        started && index($0, status) == 1 {
+            rc = substr($0, length(status) + 1)
+            status_seen = 1
+            next
+        }
         started     { print }
-        END { if (!started || !finished) exit 1 }
-    ' "$raw" > "$destination"
+        END {
+            if (!started || !finished || !status_seen) {
+                print "Capture framing/status was incomplete." > "/dev/stderr"
+                exit 1
+            }
+            if (rc != "0") {
+                print "Router command failed with exit status " rc "." > "/dev/stderr"
+                exit 1
+            }
+        }
+    ' "$raw" > "$destination"; then
+        mv "$raw" "$OUT/capture-error-${$}.log"
+        echo "Capture failed; raw Telnet diagnostics: $OUT/capture-error-${$}.log" >&2
+        return 1
+    fi
     rm -f "$raw"
 }
 
-META_CMD="$(cat <<'EOS' | tr '\n' ' '
+META_CMD="$(cat <<'EOS'
 echo '===== uname ====='; uname -a;
 echo; echo '===== OpenWrt ====='; cat /etc/openwrt_release 2>/dev/null || true;
 echo; echo '===== /proc/mtd ====='; cat /proc/mtd;
@@ -138,7 +174,20 @@ for n in "${PARTS[@]}"; do
     printf -v filename 'mtd%02d_%s.bin' "$n" "$name"
     echo "Name: $name | Expected: $size bytes | File: $filename"
 
-    capture "if command -v base64 >/dev/null 2>&1; then base64 /dev/mtd$n; else busybox base64 /dev/mtd$n; fi" "$TMP/mtd.b64"
+    DUMP_CMD="$(cat <<EOS
+if command -v base64 >/dev/null 2>&1 && base64 </dev/null >/dev/null 2>&1; then
+  base64 /dev/mtd$n
+elif command -v busybox >/dev/null 2>&1 && busybox base64 </dev/null >/dev/null 2>&1; then
+  busybox base64 /dev/mtd$n
+elif [ -x /usr/bin/openssl ]; then
+  /usr/bin/openssl base64 -in /dev/mtd$n
+else
+  echo 'No working remote Base64 encoder (base64, BusyBox or OpenSSL).' >&2
+  false
+fi
+EOS
+)"
+    capture "$DUMP_CMD" "$TMP/mtd.b64"
     base64 -d "$TMP/mtd.b64" > "$filename"
     rm -f "$TMP/mtd.b64"
 

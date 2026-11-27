@@ -2,13 +2,13 @@
 
 ## What changed when there was more than one G6?
 
-The additional routers helped separate three things that a single dump could not: shared firmware, device-specific provisioning, and changes I had made while gaining access. They did not reveal a new G6 firmware release. Across six captured units, we still have the same two Linux builds, but two bootloader packages and several distinct factory credential and configuration states.
+The additional routers helped separate three things that a single dump could not: shared firmware, device-specific provisioning, and changes I had made while gaining access. The initial six-unit captures contained two Linux builds, two bootloader packages and distinct factory credential/configuration states. G6-A subsequently received LJN.I17p05 from R26.01; its [release comparison](../g6-homeos-26-01/README.md) separates that upgrade from unit differences.
 
 The aliases below follow the [shared device list](../README.md#device-aliases). An alias identifies a physical router; a build name identifies software that more than one router can run.
 
 | Device | Captured running bank | Bank 0 / bank 1   | Whole SSB group | Owner changes reported before capture                                                                      |
 |--------|-----------------------|-------------------|-----------------|------------------------------------------------------------------------------------------------------------|
-| `G6-A` | 0                     | HJL.L91 / HJL.L91 | A               | UART/boot access and later persistence changes; the original boot verifier comes from its earlier capture. |
+| `G6-A` | 1 after update | HJL.L91 / LJN.I17 | A               | UART/boot access and later persistence changes; the original boot verifier comes from its earlier capture. |
 | `G6-B` | 1                     | IJL.J03 / HJL.L91 | B               | Persistence script on the active build; original manufacture date does not date the inactive image.        |
 | `G6-C` | 0                     | HJL.L91 / HJL.L91 | A               | LAN IP only.                                                                                               |
 | `G6-D` | 1                     | IJL.J03 / HJL.L91 | A               | None reported. This does not mean it had no prior provisioning or use.                                     |
@@ -17,14 +17,15 @@ The aliases below follow the [shared device list](../README.md#device-aliases). 
 
 All six use the captured BOQA G6 profile. `G6-C` and `G6-D` provide twelve-partition main-area dumps, including writable storage and logs. Those extra regions produced useful results even though their immutable Linux files were already familiar.
 
-## Two Linux builds, two bootloader packages
+## Linux builds and bootloader packages
 
 | Build      | Image version    | Build date       | Used SquashFS bytes |
 |------------|------------------|------------------|--------------------:|
 | IJL.J03p01 | `3FE49996IJLJ03` | 2 July 2024      |          37,633,784 |
 | HJL.L91p01 | `3FE49996HJLL91` | 27 December 2024 |          39,269,512 |
+| LJN.I17p05 | `3FE49996LJNI17` | 14 August 2026 | 39,925,468 |
 
-The two current ROM captures from `G6-A` and `G6-B` agree on all 4,612 regular files and 491 symlink targets. `G6-C` repeats the HJL image in both banks. `G6-D` matches `G6-B` bank-for-bank, including all six used FIT, rootfs and Wi-Fi payloads. G6-F matches G6-B and G6-D even at the raw 80 MiB bank level. G6-E matches G6-A bank 0 and the HJL bank 1 shared by G6-B, G6-D and G6-F. Raw NAND hashes can differ because padding and UBI metadata differ; comparing the used payloads avoids counting that as another firmware build.
+The initial HJL ROM captures from `G6-A` and `G6-B` agree on all 4,612 regular files and 491 symlink targets. `G6-C` repeats the HJL image in both banks. `G6-D` matches `G6-B` bank-for-bank, including all six used FIT, rootfs and Wi-Fi payloads. G6-F matches G6-B and G6-D even at the raw 80 MiB bank level. G6-E matches G6-A bank 0 and the HJL bank 1 shared by G6-B, G6-D and G6-F. Raw NAND hashes can differ because padding and UBI metadata differ; comparing the used payloads avoids counting that as another firmware build.
 
 Across IJL and HJL, 3,755 file/symlink entries are identical, with 456 added, 265 removed and 892 changed. The [file inventory](../../knowledgebases/g6-build-file-comparison.csv) retains the exact differences. Older provisioning code lives inside the larger `cfgmgr`; HJL moves it into `libdbgen.so` and `dbgen_bin`. Missing standalone files therefore do not mean their functionality was removed.
 

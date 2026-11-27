@@ -76,8 +76,8 @@ You will confirm the `extfs` partition, back it up, read the current verifier, c
 
 - You need an existing privileged Linux shell
 - UART access
-- The included `./set_ext_boot_pwd` AArch64 helper 
-- The router's stock `/usr/lib/libextfs.so` 
+- The included launcher `set_ext_boot_pwd.sh` and the AArch64 helper matching your router (see step 4)
+- The router's stock `libextfs.so` (look in `/lib` and `/usr/lib`; the Beacon 10 uses `/lib`)
 - Python3 on a trusted computer for calculating the verifier (hash).
 
 > [!caution]
@@ -141,23 +141,76 @@ a clean logical rollback.
 
 ### 4. Copy the guarded helper to the router
 
-Transfer `./set_ext_boot_pwd` to `/tmp/set_ext_boot_pwd`, make it executable, and inspect it.
+Choose the binary for the router's C runtime. Both binaries come from the same
+[`set_ext_boot_pwd.c`](set_ext_boot_pwd.c) source and use the router's own `libextfs.so`.
+
+| Router / examined stock firmware | Runtime | Binary to copy beside the launcher | Verification scope |
+|---|---|---|---|
+| Beacon G6, Cortina stock firmware | glibc | [`set_ext_boot_pwd`](set_ext_boot_pwd) | Original G6 procedure; rebuilt binary retains the same guarded update logic |
+| XS-2426X-A ONTs, examined Cortina stock firmware | glibc | [`set_ext_boot_pwd`](set_ext_boot_pwd) | Runtime selection; this table does not establish a tested boot-password change on every ONT build |
+| Beacon 9, examined Qualcomm stock firmware | musl | [`set_ext_boot_pwd-musl`](set_ext_boot_pwd-musl) | Runtime selection; bootloader login and writes are not live-validated here |
+| Beacon 10, KJL.K50p01 | musl | [`set_ext_boot_pwd-musl`](set_ext_boot_pwd-musl) | Direct/launcher reads and guarded SECURITY write with full readback verified live; original verifier tested offline; UART login remains untested |
+
+The numbered partition-backup, `console` and `VENUS#` instructions in this tutorial
+remain specific to the examined G6. Selecting a compatible helper does not make
+those instructions applicable to Qualcomm models. Confirm the target's storage
+layout and bootloader authentication path before using a write or restore operation. On the examined Beacon 10,
+EXTFS is the 6 MiB eMMC partition labelled `EXTFS` (`mmcblk0p29` on that unit),
+not the G6's MTD partition. The original Beacon 10 verifier uses the same
+SHA-256/Base64 formula; see the [validation evidence](../../writeups/beacon10-24-03-comparison/resources/boot-password-validation.json).
+A live write/readback has passed, but an actual UART login has not yet been tested.
+
+Copy [`set_ext_boot_pwd.sh`](set_ext_boot_pwd.sh) and the selected binary into `/tmp`.
+Keep the binary's filename as listed above. For example, on a Beacon 10:
 
 ```shell
-chmod 755 /tmp/set_ext_boot_pwd
-
-ls -la set_ext_boot_pwd
+chmod 700 /tmp/set_ext_boot_pwd-musl
+sh /tmp/set_ext_boot_pwd.sh --show
 ```
 
-It should identify as an AArch64 executable. The helper uses the router's existing API found in
-`/usr/lib/libextfs.so`; it is not a raw NAND patcher.
+On a G6:
+
+```shell
+chmod 700 /tmp/set_ext_boot_pwd
+sh /tmp/set_ext_boot_pwd.sh --show
+```
+
+The launcher selects musl when `/lib/ld-musl-aarch64.so.1` exists, otherwise glibc
+when `/lib/ld-linux-aarch64.so.1` exists. On a stock rootfs this distinguishes the
+examined platforms; custom root filesystems with both loaders need an explicit
+choice and matching vendor libraries. Pass the later `--restore` or verifier
+arguments to this launcher in the same way as to the binary. The launcher is optional: it
+only selects the binary and explains startup errors. It does not calculate or
+write the verifier itself; the selected compiled helper performs those operations.
+
+**If an existing executable reports `not found`:** the kernel may be unable to
+find the ELF loader named inside it. This happens when the G6 glibc binary is
+copied to a musl Beacon 10. Double-check the table and use the other build when
+appropriate. The launcher reports the expected build if it is absent and adds
+this explanation when execution returns 126 or 127. An ELF executable cannot
+print its own loader error because it has not started yet. Other causes include
+missing shared libraries or a damaged transfer; do not symlink the two loaders.
+
+Run the launcher with `sh`, but execute ELF binaries directly. Running
+`sh /tmp/set_ext_boot_pwd-musl` interprets binary data as shell commands.
+
+To rebuild both binaries on Linux/WSL with `aarch64-linux-gnu-gcc` installed:
+
+```shell
+sh build-helper.sh
+```
+
+The build uses direct Linux syscalls and links only the `extfs_get`/`extfs_set`
+imports. A temporary link-only `libextfs.so` supplies the symbol names; it is
+removed afterward and must never be installed on a router. The shipped helpers
+load Nokia's genuine library at runtime and include no substitute library.
 
 ### 5. Read the current `EXT_BOOT_PWD`
 
 Run:
 
 ```shell
-/tmp/set_ext_boot_pwd --show
+sh /tmp/set_ext_boot_pwd.sh --show
 ```
 
 On the original analyzed unit, this reported `EXT_BOOT_PWD=+i65eN5i/yIs`. If the router has 
@@ -230,7 +283,7 @@ NEW='YyXRAjb7Fisz'
 Then run:
 
 ```shell
-/tmp/set_ext_boot_pwd "$OLD" "$NEW"
+sh /tmp/set_ext_boot_pwd.sh "$OLD" "$NEW"
 ```
 
 The helper performs several checks before reporting success. It reads the complete logical 
@@ -254,7 +307,7 @@ itself uses.
 
 ### 9. Verify the stored value before rebooting
 
-Run `/tmp/set_ext_boot_pwd --show` again. It should now display the new verifier.
+Run `sh /tmp/set_ext_boot_pwd.sh --show` again. It should now display the new verifier.
 
 Also confirm that the logical backup exists:
 
@@ -300,10 +353,10 @@ The helper's first successful change creates `/configs/security-before-uboot-pas
 To put that entire 8192-byte logical object back, run:
 
 ```shell
-/tmp/set_ext_boot_pwd --restore
+sh /tmp/set_ext_boot_pwd.sh --restore
 ```
 
-Then verify with `/tmp/set_ext_boot_pwd --show`, run `sync`, and reboot.
+Then verify with `sh /tmp/set_ext_boot_pwd.sh --show`, run `sync`, and reboot.
 
 > [!caution]
 > `--restore` restores the whole saved SECURITY object, not just the `EXT_BOOT_PWD` field. 

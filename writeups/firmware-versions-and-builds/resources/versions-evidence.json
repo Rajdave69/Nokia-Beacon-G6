@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "verified_on": "2026-10-27",
-  "scope": "Offline metadata from already extracted raw-image roots; package control metadata is shipped metadata, not a new live installed-package measurement. No new cloud query/download/router operation.",
+  "verified_on": "2026-11-22",
+  "scope": "Offline metadata from already extracted raw-image roots; package control metadata is shipped metadata, not a new live installed-package measurement. No new cloud query/download/router operation. LJNI immutable metadata and separate read-only runtime snapshot added on 2026-11-21.",
   "profiles": {
     "g6_ijl_j03": {
       "root": "private-source://PROFILE-G6-IJL",
@@ -33419,6 +33419,150 @@
           "content": "Package: zlib\nVersion: 1.2.11-3\nDepends: libc, libssp, librt, libpthread\nSource: package/libs/zlib\nSourceName: zlib\nLicense: Zlib\nLicenseFiles: README\nSection: libs\nArchitecture: aarch64_cortex-a53\nInstalled-Size: 40953\nDescription:  zlib is a lossless data-compression library.\n This package includes the shared library.\n"
         }
       }
+    },
+    "g6_ljn_i17": {
+      "root": "private-source://PROFILE-G6-LJNI",
+      "metadata": {
+        "etc/buildinfo": {
+          "source": "private-source://PROFILE-G6-LJNI/etc/buildinfo",
+          "bytes": 390,
+          "sha256": "816919966b2aede90586ce226e632797bd7e7cdafb018307e5d8feccfae112d9",
+          "content": "UNIT_TYPE=beacon_g6\nPRODUCTCLASS=beacon_g6\nIMAGEVERSION=3FE49996LJNI17\nSOFTWAREVERSION=LJN.I17p05\nDOTDIGITVERSION=1.2601.517\nCOPYRIGHT=NOKIA\nWHOBUILD=buildmgr\nRELEASE=0.0.0\nBUILDDATE=20260814\nBUILDSTAMP=20260814013810CST\nREPO=BBDR2601OpenWrtBQatar\nNODE=80019962156fe4020e3e4050bbad8f41f995f9e2\nSIGNER=NCG\nSIGN=y\nENCRYPT=n\nUBOOTVERSION=\nSDKVERSION=cortina_venus.R1.1.1.6\nHOMEOSVERSION=1.1.0\n"
+        },
+        "etc/openwrt_release": {
+          "source": "private-source://PROFILE-G6-LJNI/etc/openwrt_release",
+          "bytes": 255,
+          "sha256": "5d34ed3e78dfb5b3c5e394de9083612ea987d25d1ad516c1b6aeea9d980d34c6",
+          "content": "DISTRIB_ID='OpenWrt'\nDISTRIB_RELEASE='19.07.3'\nDISTRIB_REVISION='r11063-85e04e9f46'\nDISTRIB_TARGET='ca82xx/beacon_g6'\nDISTRIB_ARCH='aarch64_cortex-a53'\nDISTRIB_DESCRIPTION='OpenWrt 19.07.3 r11063-85e04e9f46'\nDISTRIB_TAINTS='no-all glibc busybox override'\n"
+        },
+        "usr/lib/os-release": {
+          "source": "private-source://PROFILE-G6-LJNI/usr/lib/os-release",
+          "bytes": 579,
+          "sha256": "24d0523c14ebcefa5d76e9d1c12329260df56ed22d9e7848e58f3df42e7fcd85",
+          "content": "NAME=\"OpenWrt\"\nVERSION=\"19.07.3\"\nID=\"openwrt\"\nID_LIKE=\"lede openwrt\"\nPRETTY_NAME=\"OpenWrt 19.07.3\"\nVERSION_ID=\"19.07.3\"\nHOME_URL=\"https://openwrt.org/\"\nBUG_URL=\"https://bugs.openwrt.org/\"\nSUPPORT_URL=\"https://forum.openwrt.org/\"\nBUILD_ID=\"r11063-85e04e9f46\"\nOPENWRT_BOARD=\"ca82xx/beacon_g6\"\nOPENWRT_ARCH=\"aarch64_cortex-a53\"\nOPENWRT_TAINTS=\"no-all glibc busybox override\"\nOPENWRT_DEVICE_MANUFACTURER=\"OpenWrt\"\nOPENWRT_DEVICE_MANUFACTURER_URL=\"https://openwrt.org/\"\nOPENWRT_DEVICE_PRODUCT=\"Generic\"\nOPENWRT_DEVICE_REVISION=\"v0\"\nOPENWRT_RELEASE=\"OpenWrt 19.07.3 r11063-85e04e9f46\"\n"
+        }
+      },
+      "buildinfo": {
+        "UNIT_TYPE": "beacon_g6",
+        "PRODUCTCLASS": "beacon_g6",
+        "IMAGEVERSION": "3FE49996LJNI17",
+        "SOFTWAREVERSION": "LJN.I17p05",
+        "DOTDIGITVERSION": "1.2601.517",
+        "COPYRIGHT": "NOKIA",
+        "WHOBUILD": "buildmgr",
+        "RELEASE": "0.0.0",
+        "BUILDDATE": "20260814",
+        "BUILDSTAMP": "20260814013810CST",
+        "REPO": "BBDR2601OpenWrtBQatar",
+        "NODE": "80019962156fe4020e3e4050bbad8f41f995f9e2",
+        "SIGNER": "NCG",
+        "SIGN": "y",
+        "ENCRYPT": "n",
+        "UBOOTVERSION": "",
+        "SDKVERSION": "cortina_venus.R1.1.1.6",
+        "HOMEOSVERSION": "1.1.0"
+      },
+      "release_family": "BBD R26.01",
+      "release_family_evidence": [
+        "REPO=BBDR2601OpenWrtBQatar",
+        "DOTDIGITVERSION=1.2601.517",
+        "26.01 component package versions"
+      ],
+      "homeosversion_caveat": "Literal HOMEOSVERSION=1.1.0 conflicts with the corroborated R26.01 branch. Preserved as shipped.",
+      "device": "G6-A",
+      "bank": 1
+    },
+    "b10_jjl_k67": {
+      "root": "private-source://PROFILE-B10-K67",
+      "metadata": {
+        "etc/buildinfo": {
+          "source": "private-source://PROFILE-B10-K67/etc/buildinfo",
+          "bytes": 397,
+          "sha256": "11e2edab3da673081303695b25bbeafa4ea125a943b18b47b415a1a734b3384b",
+          "content": "UNIT_TYPE=beacon10\nPRODUCTCLASS=beacon10\nIMAGEVERSION=3TN00367JJLK67\nSOFTWAREVERSION=JJL.K67p02\nDOTDIGITVERSION=1.2403.567\nCOPYRIGHT=NOKIA\nWHOBUILD=buildmgr\nRELEASE=0.0.0\nBUILDDATE=20250225\nBUILDSTAMP=20250225153712CST\nREPO=BBDR2403OpenWrtBA\nNODE=f9c690010d2cc927992d2362d396b3595375e05a\nSIGNER=NCG\nSIGN=y\nENCRYPT=y\nUBOOTVERSION=\nSDKVERSION=qca_networking_2022.spf.12.0_cs0\nHOMEOSVERSION=24.03.01\n"
+        },
+        "etc/openwrt_release": {
+          "source": "private-source://PROFILE-B10-K67/etc/openwrt_release",
+          "bytes": 271,
+          "sha256": "5eef3403f6baa71526129da410b04676987bc5e6ff0c6db820fbc62745dcca0a",
+          "content": "DISTRIB_ID='OpenWrt'\nDISTRIB_RELEASE='19.07-SNAPSHOT'\nDISTRIB_REVISION='r138+5-d0a54715c'\nDISTRIB_TARGET='ipq95xx/generic'\nDISTRIB_ARCH='aarch64_cortex-a73_neon-vfpv4'\nDISTRIB_DESCRIPTION='OpenWrt 19.07-SNAPSHOT r138+5-d0a54715c'\nDISTRIB_TAINTS='no-all busybox override'\n"
+        },
+        "usr/lib/os-release": {
+          "source": "private-source://PROFILE-B10-K67/usr/lib/os-release",
+          "bytes": 609,
+          "sha256": "9e014ba5f9e2d16003c5801fb0c08ffb10e2c4c2ca3e0c8ecaaef8896b6d0876",
+          "content": "NAME=\"OpenWrt\"\nVERSION=\"19.07-SNAPSHOT\"\nID=\"openwrt\"\nID_LIKE=\"lede openwrt\"\nPRETTY_NAME=\"OpenWrt 19.07-SNAPSHOT\"\nVERSION_ID=\"19.07-snapshot\"\nHOME_URL=\"https://openwrt.org/\"\nBUG_URL=\"https://bugs.openwrt.org/\"\nSUPPORT_URL=\"https://forum.openwrt.org/\"\nBUILD_ID=\"r138+5-d0a54715c\"\nOPENWRT_BOARD=\"ipq95xx/generic\"\nOPENWRT_ARCH=\"aarch64_cortex-a73_neon-vfpv4\"\nOPENWRT_TAINTS=\"no-all busybox override\"\nOPENWRT_DEVICE_MANUFACTURER=\"OpenWrt\"\nOPENWRT_DEVICE_MANUFACTURER_URL=\"https://openwrt.org/\"\nOPENWRT_DEVICE_PRODUCT=\"Generic\"\nOPENWRT_DEVICE_REVISION=\"v0\"\nOPENWRT_RELEASE=\"OpenWrt 19.07-SNAPSHOT r138+5-d0a54715c\"\n"
+        }
+      },
+      "buildinfo": {
+        "UNIT_TYPE": "beacon10",
+        "PRODUCTCLASS": "beacon10",
+        "IMAGEVERSION": "3TN00367JJLK67",
+        "SOFTWAREVERSION": "JJL.K67p02",
+        "DOTDIGITVERSION": "1.2403.567",
+        "COPYRIGHT": "NOKIA",
+        "WHOBUILD": "buildmgr",
+        "RELEASE": "0.0.0",
+        "BUILDDATE": "20250225",
+        "BUILDSTAMP": "20250225153712CST",
+        "REPO": "BBDR2403OpenWrtBA",
+        "SIGNER": "NCG",
+        "SIGN": "y",
+        "ENCRYPT": "y",
+        "UBOOTVERSION": "",
+        "SDKVERSION": "qca_networking_2022.spf.12.0_cs0",
+        "HOMEOSVERSION": "24.03.01"
+      },
+      "device": "B10-A",
+      "bank": 0,
+      "release_family": "BBD R24.03",
+      "factory_operator": "NKBU"
+    },
+    "b10_kjl_k50": {
+      "root": "private-source://PROFILE-B10-K50",
+      "metadata": {
+        "etc/buildinfo": {
+          "source": "private-source://PROFILE-B10-K50/etc/buildinfo",
+          "bytes": 397,
+          "sha256": "b365cf8bbe9bfa98da8e462ce5fe05320871b814806c313de07424811a7717a7",
+          "content": "UNIT_TYPE=beacon10\nPRODUCTCLASS=beacon10\nIMAGEVERSION=3TN00367KJLK50\nSOFTWAREVERSION=KJL.K50p01\nDOTDIGITVERSION=1.2403.650\nCOPYRIGHT=NOKIA\nWHOBUILD=buildmgr\nRELEASE=0.0.0\nBUILDDATE=20250904\nBUILDSTAMP=20250904105912CST\nREPO=BBDR2403OpenWrtBA\nNODE=9f8153c25457b8fbf6544c35c3f503c368f6fef7\nSIGNER=NCG\nSIGN=y\nENCRYPT=y\nUBOOTVERSION=\nSDKVERSION=qca_networking_2022.spf.12.0_cs0\nHOMEOSVERSION=24.03.01\n"
+        },
+        "etc/openwrt_release": {
+          "source": "private-source://PROFILE-B10-K50/etc/openwrt_release",
+          "bytes": 271,
+          "sha256": "5eef3403f6baa71526129da410b04676987bc5e6ff0c6db820fbc62745dcca0a",
+          "content": "DISTRIB_ID='OpenWrt'\nDISTRIB_RELEASE='19.07-SNAPSHOT'\nDISTRIB_REVISION='r138+5-d0a54715c'\nDISTRIB_TARGET='ipq95xx/generic'\nDISTRIB_ARCH='aarch64_cortex-a73_neon-vfpv4'\nDISTRIB_DESCRIPTION='OpenWrt 19.07-SNAPSHOT r138+5-d0a54715c'\nDISTRIB_TAINTS='no-all busybox override'\n"
+        },
+        "usr/lib/os-release": {
+          "source": "private-source://PROFILE-B10-K50/usr/lib/os-release",
+          "bytes": 609,
+          "sha256": "9e014ba5f9e2d16003c5801fb0c08ffb10e2c4c2ca3e0c8ecaaef8896b6d0876",
+          "content": "NAME=\"OpenWrt\"\nVERSION=\"19.07-SNAPSHOT\"\nID=\"openwrt\"\nID_LIKE=\"lede openwrt\"\nPRETTY_NAME=\"OpenWrt 19.07-SNAPSHOT\"\nVERSION_ID=\"19.07-snapshot\"\nHOME_URL=\"https://openwrt.org/\"\nBUG_URL=\"https://bugs.openwrt.org/\"\nSUPPORT_URL=\"https://forum.openwrt.org/\"\nBUILD_ID=\"r138+5-d0a54715c\"\nOPENWRT_BOARD=\"ipq95xx/generic\"\nOPENWRT_ARCH=\"aarch64_cortex-a73_neon-vfpv4\"\nOPENWRT_TAINTS=\"no-all busybox override\"\nOPENWRT_DEVICE_MANUFACTURER=\"OpenWrt\"\nOPENWRT_DEVICE_MANUFACTURER_URL=\"https://openwrt.org/\"\nOPENWRT_DEVICE_PRODUCT=\"Generic\"\nOPENWRT_DEVICE_REVISION=\"v0\"\nOPENWRT_RELEASE=\"OpenWrt 19.07-SNAPSHOT r138+5-d0a54715c\"\n"
+        }
+      },
+      "buildinfo": {
+        "UNIT_TYPE": "beacon10",
+        "PRODUCTCLASS": "beacon10",
+        "IMAGEVERSION": "3TN00367KJLK50",
+        "SOFTWAREVERSION": "KJL.K50p01",
+        "DOTDIGITVERSION": "1.2403.650",
+        "COPYRIGHT": "NOKIA",
+        "WHOBUILD": "buildmgr",
+        "RELEASE": "0.0.0",
+        "BUILDDATE": "20250904",
+        "BUILDSTAMP": "20250904105912CST",
+        "REPO": "BBDR2403OpenWrtBA",
+        "SIGNER": "NCG",
+        "SIGN": "y",
+        "ENCRYPT": "y",
+        "UBOOTVERSION": "",
+        "SDKVERSION": "qca_networking_2022.spf.12.0_cs0",
+        "HOMEOSVERSION": "24.03.01"
+      },
+      "device": "B10-A",
+      "bank": 1,
+      "release_family": "BBD R24.03",
+      "factory_operator": "NKBU"
     }
   },
   "cross_project_evidence": {
@@ -34312,6 +34456,17 @@
         "IJL.J03p01",
         "HJL.L91p01"
       ]
+    }
+  },
+  "capture_summary": {
+    "B10-A": {
+      "running_bank": 1,
+      "banks": [
+        "JJL.K67p02",
+        "KJL.K50p01"
+      ],
+      "factory_operator": "NKBU",
+      "owner_changes": "None reported."
     }
   }
 }

@@ -1,0 +1,275 @@
+{
+  "G6-IJL": {
+    "source_root": "private-source://PROFILE-G6-IJL",
+    "files": [
+      {
+        "source": "private-source://PROFILE-G6-IJL/bin/ubus",
+        "present": true,
+        "bytes": 18264,
+        "sha256": "07fdd262040bfc05f79b1596f3ed41dbeb83ff2e013b634d600e52fb0f7a113a"
+      },
+      {
+        "source": "private-source://PROFILE-G6-IJL/sbin/ubusd",
+        "present": true,
+        "bytes": 26624,
+        "sha256": "78019a83548a05b166ca071b29668d90b9c947cf8df4af5ba4ffc3aaf603ee37"
+      },
+      {
+        "source": "private-source://PROFILE-G6-IJL/sbin/rpcd",
+        "present": true,
+        "bytes": 47320,
+        "sha256": "e960faf43c4b753552ee6eb23e719677cb368a28aafaa4b299d8ab040e25ced9"
+      },
+      {
+        "source": "private-source://PROFILE-G6-IJL/sbin/nuspd",
+        "present": true,
+        "bytes": 164592,
+        "sha256": "438eb5ca6700b12c256029ba8d353ae85350ccc230779941825707802a58d0d4"
+      },
+      {
+        "source": "private-source://PROFILE-G6-IJL/usr/bin/ussa",
+        "present": true,
+        "bytes": 1506464,
+        "sha256": "83a1eb3bb3c1857b9de3550839f86f759fd90ed3f851829646b8801fc16dc2ef"
+      },
+      {
+        "source": "private-source://PROFILE-G6-IJL/usr/bin/ussa_cli",
+        "present": true,
+        "bytes": 63312,
+        "sha256": "4e7f8fbdefdb1a2e94798b5786c11144cd2cdff5aa0232ee168dc72c92773403"
+      },
+      {
+        "source": "private-source://PROFILE-G6-IJL/usr/lib/libussa.so",
+        "present": true,
+        "bytes": 84752,
+        "sha256": "538a4e8006ffe95aa27fadd539ce7551b5f9295634eb4679002e3654742bd739"
+      },
+      {
+        "source": "private-source://PROFILE-G6-IJL/usr/lib/libussa_ubus.so",
+        "present": true,
+        "bytes": 10112,
+        "sha256": "759c77fa01ed17cbe3df1cbf6e667f1debc8fc727709b0b54243295d40d7880f"
+      },
+      {
+        "source": "private-source://PROFILE-G6-IJL/usr/bin/raccess",
+        "present": true,
+        "bytes": 43696,
+        "sha256": "2b106e79e19fb06ee2ca4d5ee4da8b1c851f3421f3170dd6420a4fe9981a7e93"
+      },
+      {
+        "source": "private-source://PROFILE-G6-IJL/usr/lib/libraccess.so",
+        "present": true,
+        "bytes": 22264,
+        "sha256": "a3d6c6ab216f120f7c01d37223bf630590493c3cb8a863a8a3ae1bc010cad377"
+      },
+      {
+        "source": "private-source://PROFILE-G6-IJL/usr/libexec/rpcd/cust/com.nokia.api.system",
+        "present": true,
+        "bytes": 9923,
+        "sha256": "642064481fab3c0d79260e4bff0031222d116908961426a3572cf7148d1bbf6f",
+        "content": "#!/bin/sh\n\n. /usr/share/libubox/jshn.sh\n\nwhitelist=\"uptime free iptables date ip6tables conntrack iptables-save iptables-restore ip6tables-save ip6tables-restore\"\ndateinvalidargs=\"-f -s | & < > ;\"\niptablesinvalidargs=\"| & < > ;\"\niptablesflushargs=\"--flush -F -vF\"\niptablesRestoreMandatoryArgs=\"-nv -n -vn\"\niptablesIgnoreChains=\"PREROUTING INPUT FORWARD OUTPUT POSTROUTING\"\n\nHLAPI2_CACHE_FILE=/tmp/hlapi2_cache.txt\n\npendingRemoveChain=\"\"\n\nfunction addChainToCache()\n{\n    chain=\"$1\"\n    if [[ -z \"$chain\" ]]; then\n        return 2\n    fi\n    # Check if the chain given is defualt chain. If yes, ignore it\n    set -- $iptablesIgnoreChains\n    while [ -n \"$1\" ]; do\n        if [ \"$1\" == \"$chain\" ]; then\n            return 0\n        fi\n        shift\n    done\n\n    # Check if chain is already present\n    if [[ -e \"$HLAPI2_CACHE_FILE\" ]]; then\n        val=$(grep -w \"${chain}\"  ${HLAPI2_CACHE_FILE})\n        if [ \"$val\" == \"$chain\" ]; then\n            return 0\n        fi\n    fi\n    echo \"$chain\">>$HLAPI2_CACHE_FILE\n}\n\nfunction removeChainFromCache()\n{\n    chain=\"$1\"\n    if [[ -z \"$chain\" ]]; then\n        return 2\n    fi\n    # Check if chain is already present\n    if [[ -e \"$HLAPI2_CACHE_FILE\" ]]; then\n        $(sed -i \"/$chain/d\" ${HLAPI2_CACHE_FILE})\n    fi\n}\n\nfunction readAndUpdateChainNames()\n{\n    while read line;\n    do\n        if [[ \"${line:0:1}\" == \":\" ]]; then\n            chain=\"${line#:}\"\n            set -- $chain\n            chainName=\"$1\"\n            addChainToCache \"$chainName\"\n        fi\n    done < \"$1\"\n}\n\nfunction isWhiteListed ()\n{\n    cmd=\"$1\"\n    args=\"$2\"\n    set -- $whitelist\n    while [ -n \"$1\" ]; do\n        if [ \"$1\" == \"$cmd\" ]; then\n\n            if [ -z \"$args\" ]; then\n                return 0;\n            fi\n\n            if [ \"$cmd\" == \"date\" ]; then\n                set -- $dateinvalidargs\n                while [ -n \"$1\" ]; do\n                    if [ -z \"${args##*$1*}\" ]; then\n                        return 2\n                    fi\n                    shift\n                done\n            fi\n\n            if [[ \"$cmd\" == \"iptables-restore\" || \"$cmd\" == \"ip6tables-restore\" ]]; then\n                # Check if any of the flush related argument is present or not\n                noFlush=\"false\"\n                fileName=\"\"\n                for x in ${args}; do\n                    if [[ -f \"$x\" ]]; then\n                        fileName=\"$x\"\n                    fi\n                    if [[ \"$x\" == \"-n\" || \"$x\" == \"-nv\" || \"$x\" == \"-vn\" ]]; then\n                        noFlush=\"true\"\n                    fi\n                    shift\n                done\n                # If noFlush is not present, return error\n                if [[ \"$noFlush\" != \"true\" ]]; then\n                   return 2\n                fi\n\n                if [[ \"$fileName\" != \"\"  && \"$noFlush\" == \"true\" ]]; then\n                    readAndUpdateChainNames \"$fileName\"\n                fi\n            fi\n\n            if [[ \"$cmd\" == \"iptables\" || \"$cmd\" == \"ip6tables\" ]]; then\n                set -- $iptablesinvalidargs\n                while [ -n \"$1\" ]; do\n                    if [ -z \"${args##*$1*}\" ]; then\n                        return 2\n                    fi\n                    shift\n                done\n\n                # Look for chain creation or deletion and update the cache\n                set -- $args\n                while [ -n \"$1\" ]; do\n                    if [[ \"-N\" = \"$1\"  || \"--new\" = \"$1\" ]]; then\n                        shift\n                        addChainToCache \"$1\"\n                    fi\n                    if [[ \"-X\" == \"$1\" || \"--delete-chain\" = \"$1\" ]]; then\n                        shift\n                        pendingRemoveChain=\"$1\"\n                    fi\n                    shift\n                done\n\n                set -- $iptablesflushargs\n                flushPresent=\"false\"\n                while [ -n \"$1\" ]; do\n                   # Check if any of the flush related argument is present or not\n                   for x in $args; do\n                       if [ \"$x\" = \"$1\" ]; then\n                           # Reached here means FLUSH argument is present\n                           flushPresent=\"true\"\n                           break\n                       fi\n                    done\n                    if [ \"$1\" == \"\" ]; then\n                        break\n                    fi\n                    shift\n                done\n                if [ \"$flushPresent\" == \"true\" ]; then\n                     chainPresent=\"false\"\n                     set -- $args\n                     while [ -n \"$1\" ]; do\n                         chainName=\"$1\"\n                         if [[ \"${chainName:0:1}\" == \"-\" ]]; then\n                             shift\n                             continue\n                         fi\n                         val=$(grep -w ${chainName} ${HLAPI2_CACHE_FILE})\n                         if [ \"$val\" == \"$chainName\" ]; then\n                              chainPresent=\"true\"\n                         fi\n                         shift\n                      done\n                      if [ $chainPresent != \"true\" ]; then\n                          return 2\n                      fi\n                fi\n\n                # We reach here means, the non-nokia chain might have been used.\n                # We are expecting a chain name after FLUSH arg and -v, -t or\n                # -vt will not be allowed after FLUSH arg\n                argscopy=\"$args\"\n                set -- $argscopy\n                while [ -n \"$argscopy\" ]; do\n                    if [[ \"$1\" == \"--flush\" || \"$1\" == \"-F\" || \"$1\" == \"-vF\" ]]; then\n                        shift\n                        if [ -z \"$1\" ]; then\n                            return 2\n                        fi\n                        if [ \"$1\" == \"-v\" ]; then\n                            return 2\n                        fi\n                        if [ \"$1\" == \"-t\" ]; then\n                            return 2\n                        fi\n                        if [ \"$1\" == \"-vt\" ]; then\n                            return 2\n                        fi\n                        if [ \"$1\" == \"\" ]; then\n                            break\n                        fi\n                    fi\n                    if [ \"$1\" == \"\" ]; then\n                        break\n                    fi\n                    shift\n                done\n            fi\n            return 0\n        fi\n        shift\n    done\n\n    return 1\n}\n\ncase \"$1\" in\n    list)\n        echo '{\"command\": {\"cmd\": \"str\", \"args\": \"str\"} }'\n        ;;\n    call)\n        case \"$2\" in\n            command)\n                read input;\n                json_load \"$input\"\n                json_get_var var1 cmd\n                json_get_var var2 args\n\n                if [ -z \"$var1\" ];\n                then\n                    json_init\n                    json_add_string \"returnCode\" \"254\"\n                    json_add_string \"returnString\" \"Command not supported\"\n                    json_dump\n                    exit\n                fi\n\n                isWhiteListed \"$var1\" \"$var2\"\n                ret=$?\n                if [[ 1 -eq \"$ret\" ]];\n                then\n                    json_init\n                    json_add_string \"returnCode\" \"254\"\n                    json_add_string \"returnString\" \"Command not supported\"\n                    json_dump\n                    exit\n                fi\n                if [[ 2 -eq \"$ret\" ]];\n                then\n                    json_init\n                    json_add_string \"returnCode\" \"255\"\n                    json_add_string \"returnString\" \"Argument not supported\"\n                    json_dump\n                    exit\n                fi\n\n                if [[ -z \"$var2\" ]];\n                then\n                    cmdOut=`$var1 > /tmp/com.nokia.api.system.output.log 2>/tmp/com.nokia.api.system.err.log`\n                else\n                    cmdOut=`$var1 $var2 > /tmp/com.nokia.api.system.output.log 2>/tmp/com.nokia.api.system.err.log`\n                fi\n                #echo '{\"'$var1'\":\"'$var2'\"}'\n\n                if [[ -s \"/tmp/com.nokia.api.system.output.log\" ]];\n                then\n                    json_init\n                    json_add_string \"returnCode\" \"0\"\n                    output=`cat /tmp/com.nokia.api.system.output.log`\n                    json_add_string \"returnString\" \"$output\"\n                    rm -f /tmp/com.nokia.api.system.output.log /tmp/com.nokia.api.system.err.log\n                    if [ \"$pendingRemoveChain\" != \"\" ]; then\n                        removeChainFromCache \"$pendingRemoveChain\"\n                    fi\n                    json_dump\n                    exit\n                else\n                    if [[ -s \"/tmp/com.nokia.api.system.err.log\" ]];\n                    then\n                        errStr=`cat /tmp/com.nokia.api.system.err.log`\n                        $var1 $var2\n                        cmdOut=$?\n                        json_init\n                        json_add_string \"returnCode\" \"$cmdOut\"\n                        json_add_string \"returnString\" \"$errStr\"\n                        rm -f /tmp/com.nokia.api.system.output.log /tmp/com.nokia.api.system.err.log\n                        json_dump\n                        exit\n                    else\n                        # Both output and err logs are empty which means command is success\n                        json_init\n                        json_add_string \"returnCode\" \"0\"\n                        json_add_string \"returnString\" \"\"\n                        rm -f /tmp/com.nokia.api.system.output.log /tmp/com.nokia.api.system.err.log\n                        if [ \"$pendingRemoveChain\" != \"\" ]; then\n                            removeChainFromCache \"$pendingRemoveChain\"\n                        fi\n                        json_dump\n                        exit\n                    fi\n                fi\n                ;;\n        esac\n        ;;\nesac\n\n",
+        "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+      },
+      {
+        "source": "private-source://PROFILE-G6-IJL/usr/libexec/rpcd/cust/hlapi-event-notify",
+        "present": true,
+        "bytes": 22592,
+        "sha256": "a6e70c65086a0a7d5103cc7716a5134a1ccab4d03ecd90747eb32fa51750b2c8"
+      },
+      {
+        "source": "private-source://PROFILE-G6-IJL/etc/config/rpcd",
+        "present": true,
+        "bytes": 162,
+        "sha256": "81a24774226d42c6ea53b531992335cc910094a7e17f80a803e680e2eededd4f",
+        "content": "config rpcd\n\toption socket /var/run/ubus.sock\n\toption timeout 30\n\nconfig login\n\toption username 'root'\n\toption password '$p$root'\n\tlist read '*'\n\tlist write '*'\n\n",
+        "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+      },
+      {
+        "source": "private-source://PROFILE-G6-IJL/usr/config/lraccess.conf",
+        "present": false
+      }
+    ]
+  },
+  "G6-HJL": {
+    "source_root": "private-source://PROFILE-G6-HJL",
+    "files": [
+      {
+        "source": "private-source://PROFILE-G6-HJL/bin/ubus",
+        "present": true,
+        "bytes": 18264,
+        "sha256": "07fdd262040bfc05f79b1596f3ed41dbeb83ff2e013b634d600e52fb0f7a113a"
+      },
+      {
+        "source": "private-source://PROFILE-G6-HJL/sbin/ubusd",
+        "present": true,
+        "bytes": 26624,
+        "sha256": "78019a83548a05b166ca071b29668d90b9c947cf8df4af5ba4ffc3aaf603ee37"
+      },
+      {
+        "source": "private-source://PROFILE-G6-HJL/sbin/rpcd",
+        "present": true,
+        "bytes": 47320,
+        "sha256": "e960faf43c4b753552ee6eb23e719677cb368a28aafaa4b299d8ab040e25ced9"
+      },
+      {
+        "source": "private-source://PROFILE-G6-HJL/sbin/nuspd",
+        "present": true,
+        "bytes": 173320,
+        "sha256": "0e069ec8922022fc42b8831ffaf0567582582899f6b1cf2224a69de297099a35"
+      },
+      {
+        "source": "private-source://PROFILE-G6-HJL/usr/bin/ussa",
+        "present": true,
+        "bytes": 1543360,
+        "sha256": "011606b5e8e0686b33c5628e537bccb5b3ea7f1a08f7522c8dc4cfda9ad79bd2"
+      },
+      {
+        "source": "private-source://PROFILE-G6-HJL/usr/bin/ussa_cli",
+        "present": true,
+        "bytes": 63312,
+        "sha256": "775f4a904e57b47390a19590f628a56458aa114662b66be5610e43a4f5d01c82"
+      },
+      {
+        "source": "private-source://PROFILE-G6-HJL/usr/lib/libussa.so",
+        "present": true,
+        "bytes": 84752,
+        "sha256": "0df476ec0d90eaf4c53fed8a19ff523a0f2c20992605086200c57403058745b8"
+      },
+      {
+        "source": "private-source://PROFILE-G6-HJL/usr/lib/libussa_ubus.so",
+        "present": true,
+        "bytes": 10112,
+        "sha256": "759c77fa01ed17cbe3df1cbf6e667f1debc8fc727709b0b54243295d40d7880f"
+      },
+      {
+        "source": "private-source://PROFILE-G6-HJL/usr/bin/raccess",
+        "present": true,
+        "bytes": 43696,
+        "sha256": "a275d158816256b4da994bce78263abc8bc471f503eb96c83a4065751cf1649a"
+      },
+      {
+        "source": "private-source://PROFILE-G6-HJL/usr/lib/libraccess.so",
+        "present": true,
+        "bytes": 22264,
+        "sha256": "a3d6c6ab216f120f7c01d37223bf630590493c3cb8a863a8a3ae1bc010cad377"
+      },
+      {
+        "source": "private-source://PROFILE-G6-HJL/usr/libexec/rpcd/cust/com.nokia.api.system",
+        "present": true,
+        "bytes": 9923,
+        "sha256": "642064481fab3c0d79260e4bff0031222d116908961426a3572cf7148d1bbf6f",
+        "content": "#!/bin/sh\n\n. /usr/share/libubox/jshn.sh\n\nwhitelist=\"uptime free iptables date ip6tables conntrack iptables-save iptables-restore ip6tables-save ip6tables-restore\"\ndateinvalidargs=\"-f -s | & < > ;\"\niptablesinvalidargs=\"| & < > ;\"\niptablesflushargs=\"--flush -F -vF\"\niptablesRestoreMandatoryArgs=\"-nv -n -vn\"\niptablesIgnoreChains=\"PREROUTING INPUT FORWARD OUTPUT POSTROUTING\"\n\nHLAPI2_CACHE_FILE=/tmp/hlapi2_cache.txt\n\npendingRemoveChain=\"\"\n\nfunction addChainToCache()\n{\n    chain=\"$1\"\n    if [[ -z \"$chain\" ]]; then\n        return 2\n    fi\n    # Check if the chain given is defualt chain. If yes, ignore it\n    set -- $iptablesIgnoreChains\n    while [ -n \"$1\" ]; do\n        if [ \"$1\" == \"$chain\" ]; then\n            return 0\n        fi\n        shift\n    done\n\n    # Check if chain is already present\n    if [[ -e \"$HLAPI2_CACHE_FILE\" ]]; then\n        val=$(grep -w \"${chain}\"  ${HLAPI2_CACHE_FILE})\n        if [ \"$val\" == \"$chain\" ]; then\n            return 0\n        fi\n    fi\n    echo \"$chain\">>$HLAPI2_CACHE_FILE\n}\n\nfunction removeChainFromCache()\n{\n    chain=\"$1\"\n    if [[ -z \"$chain\" ]]; then\n        return 2\n    fi\n    # Check if chain is already present\n    if [[ -e \"$HLAPI2_CACHE_FILE\" ]]; then\n        $(sed -i \"/$chain/d\" ${HLAPI2_CACHE_FILE})\n    fi\n}\n\nfunction readAndUpdateChainNames()\n{\n    while read line;\n    do\n        if [[ \"${line:0:1}\" == \":\" ]]; then\n            chain=\"${line#:}\"\n            set -- $chain\n            chainName=\"$1\"\n            addChainToCache \"$chainName\"\n        fi\n    done < \"$1\"\n}\n\nfunction isWhiteListed ()\n{\n    cmd=\"$1\"\n    args=\"$2\"\n    set -- $whitelist\n    while [ -n \"$1\" ]; do\n        if [ \"$1\" == \"$cmd\" ]; then\n\n            if [ -z \"$args\" ]; then\n                return 0;\n            fi\n\n            if [ \"$cmd\" == \"date\" ]; then\n                set -- $dateinvalidargs\n                while [ -n \"$1\" ]; do\n                    if [ -z \"${args##*$1*}\" ]; then\n                        return 2\n                    fi\n                    shift\n                done\n            fi\n\n            if [[ \"$cmd\" == \"iptables-restore\" || \"$cmd\" == \"ip6tables-restore\" ]]; then\n                # Check if any of the flush related argument is present or not\n                noFlush=\"false\"\n                fileName=\"\"\n                for x in ${args}; do\n                    if [[ -f \"$x\" ]]; then\n                        fileName=\"$x\"\n                    fi\n                    if [[ \"$x\" == \"-n\" || \"$x\" == \"-nv\" || \"$x\" == \"-vn\" ]]; then\n                        noFlush=\"true\"\n                    fi\n                    shift\n                done\n                # If noFlush is not present, return error\n                if [[ \"$noFlush\" != \"true\" ]]; then\n                   return 2\n                fi\n\n                if [[ \"$fileName\" != \"\"  && \"$noFlush\" == \"true\" ]]; then\n                    readAndUpdateChainNames \"$fileName\"\n                fi\n            fi\n\n            if [[ \"$cmd\" == \"iptables\" || \"$cmd\" == \"ip6tables\" ]]; then\n                set -- $iptablesinvalidargs\n                while [ -n \"$1\" ]; do\n                    if [ -z \"${args##*$1*}\" ]; then\n                        return 2\n                    fi\n                    shift\n                done\n\n                # Look for chain creation or deletion and update the cache\n                set -- $args\n                while [ -n \"$1\" ]; do\n                    if [[ \"-N\" = \"$1\"  || \"--new\" = \"$1\" ]]; then\n                        shift\n                        addChainToCache \"$1\"\n                    fi\n                    if [[ \"-X\" == \"$1\" || \"--delete-chain\" = \"$1\" ]]; then\n                        shift\n                        pendingRemoveChain=\"$1\"\n                    fi\n                    shift\n                done\n\n                set -- $iptablesflushargs\n                flushPresent=\"false\"\n                while [ -n \"$1\" ]; do\n                   # Check if any of the flush related argument is present or not\n                   for x in $args; do\n                       if [ \"$x\" = \"$1\" ]; then\n                           # Reached here means FLUSH argument is present\n                           flushPresent=\"true\"\n                           break\n                       fi\n                    done\n                    if [ \"$1\" == \"\" ]; then\n                        break\n                    fi\n                    shift\n                done\n                if [ \"$flushPresent\" == \"true\" ]; then\n                     chainPresent=\"false\"\n                     set -- $args\n                     while [ -n \"$1\" ]; do\n                         chainName=\"$1\"\n                         if [[ \"${chainName:0:1}\" == \"-\" ]]; then\n                             shift\n                             continue\n                         fi\n                         val=$(grep -w ${chainName} ${HLAPI2_CACHE_FILE})\n                         if [ \"$val\" == \"$chainName\" ]; then\n                              chainPresent=\"true\"\n                         fi\n                         shift\n                      done\n                      if [ $chainPresent != \"true\" ]; then\n                          return 2\n                      fi\n                fi\n\n                # We reach here means, the non-nokia chain might have been used.\n                # We are expecting a chain name after FLUSH arg and -v, -t or\n                # -vt will not be allowed after FLUSH arg\n                argscopy=\"$args\"\n                set -- $argscopy\n                while [ -n \"$argscopy\" ]; do\n                    if [[ \"$1\" == \"--flush\" || \"$1\" == \"-F\" || \"$1\" == \"-vF\" ]]; then\n                        shift\n                        if [ -z \"$1\" ]; then\n                            return 2\n                        fi\n                        if [ \"$1\" == \"-v\" ]; then\n                            return 2\n                        fi\n                        if [ \"$1\" == \"-t\" ]; then\n                            return 2\n                        fi\n                        if [ \"$1\" == \"-vt\" ]; then\n                            return 2\n                        fi\n                        if [ \"$1\" == \"\" ]; then\n                            break\n                        fi\n                    fi\n                    if [ \"$1\" == \"\" ]; then\n                        break\n                    fi\n                    shift\n                done\n            fi\n            return 0\n        fi\n        shift\n    done\n\n    return 1\n}\n\ncase \"$1\" in\n    list)\n        echo '{\"command\": {\"cmd\": \"str\", \"args\": \"str\"} }'\n        ;;\n    call)\n        case \"$2\" in\n            command)\n                read input;\n                json_load \"$input\"\n                json_get_var var1 cmd\n                json_get_var var2 args\n\n                if [ -z \"$var1\" ];\n                then\n                    json_init\n                    json_add_string \"returnCode\" \"254\"\n                    json_add_string \"returnString\" \"Command not supported\"\n                    json_dump\n                    exit\n                fi\n\n                isWhiteListed \"$var1\" \"$var2\"\n                ret=$?\n                if [[ 1 -eq \"$ret\" ]];\n                then\n                    json_init\n                    json_add_string \"returnCode\" \"254\"\n                    json_add_string \"returnString\" \"Command not supported\"\n                    json_dump\n                    exit\n                fi\n                if [[ 2 -eq \"$ret\" ]];\n                then\n                    json_init\n                    json_add_string \"returnCode\" \"255\"\n                    json_add_string \"returnString\" \"Argument not supported\"\n                    json_dump\n                    exit\n                fi\n\n                if [[ -z \"$var2\" ]];\n                then\n                    cmdOut=`$var1 > /tmp/com.nokia.api.system.output.log 2>/tmp/com.nokia.api.system.err.log`\n                else\n                    cmdOut=`$var1 $var2 > /tmp/com.nokia.api.system.output.log 2>/tmp/com.nokia.api.system.err.log`\n                fi\n                #echo '{\"'$var1'\":\"'$var2'\"}'\n\n                if [[ -s \"/tmp/com.nokia.api.system.output.log\" ]];\n                then\n                    json_init\n                    json_add_string \"returnCode\" \"0\"\n                    output=`cat /tmp/com.nokia.api.system.output.log`\n                    json_add_string \"returnString\" \"$output\"\n                    rm -f /tmp/com.nokia.api.system.output.log /tmp/com.nokia.api.system.err.log\n                    if [ \"$pendingRemoveChain\" != \"\" ]; then\n                        removeChainFromCache \"$pendingRemoveChain\"\n                    fi\n                    json_dump\n                    exit\n                else\n                    if [[ -s \"/tmp/com.nokia.api.system.err.log\" ]];\n                    then\n                        errStr=`cat /tmp/com.nokia.api.system.err.log`\n                        $var1 $var2\n                        cmdOut=$?\n                        json_init\n                        json_add_string \"returnCode\" \"$cmdOut\"\n                        json_add_string \"returnString\" \"$errStr\"\n                        rm -f /tmp/com.nokia.api.system.output.log /tmp/com.nokia.api.system.err.log\n                        json_dump\n                        exit\n                    else\n                        # Both output and err logs are empty which means command is success\n                        json_init\n                        json_add_string \"returnCode\" \"0\"\n                        json_add_string \"returnString\" \"\"\n                        rm -f /tmp/com.nokia.api.system.output.log /tmp/com.nokia.api.system.err.log\n                        if [ \"$pendingRemoveChain\" != \"\" ]; then\n                            removeChainFromCache \"$pendingRemoveChain\"\n                        fi\n                        json_dump\n                        exit\n                    fi\n                fi\n                ;;\n        esac\n        ;;\nesac\n\n",
+        "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+      },
+      {
+        "source": "private-source://PROFILE-G6-HJL/usr/libexec/rpcd/cust/hlapi-event-notify",
+        "present": true,
+        "bytes": 22592,
+        "sha256": "46e41e6aca76e5b33c1d539515509cb0cb4ccecf9b3d461911c836b29498f4ae"
+      },
+      {
+        "source": "private-source://PROFILE-G6-HJL/etc/config/rpcd",
+        "present": true,
+        "bytes": 162,
+        "sha256": "81a24774226d42c6ea53b531992335cc910094a7e17f80a803e680e2eededd4f",
+        "content": "config rpcd\n\toption socket /var/run/ubus.sock\n\toption timeout 30\n\nconfig login\n\toption username 'root'\n\toption password '$p$root'\n\tlist read '*'\n\tlist write '*'\n\n",
+        "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+      },
+      {
+        "source": "private-source://PROFILE-G6-HJL/usr/config/lraccess.conf",
+        "present": false
+      }
+    ]
+  },
+  "B9-JJM": {
+    "source_root": "private-source://PROFILE-B9-JJM",
+    "files": [
+      {
+        "source": "private-source://PROFILE-B9-JJM/bin/ubus",
+        "present": true,
+        "bytes": 16397,
+        "sha256": "d9f91d3fcb478a49e286a532dc57cc78377c3217ba5e60ad7db2f0d8db90d9b8"
+      },
+      {
+        "source": "private-source://PROFILE-B9-JJM/sbin/ubusd",
+        "present": true,
+        "bytes": 28842,
+        "sha256": "058a2dbd4374e3549fd44b4780e4c69b0680c6ad44666e0a2f8687f6c5ab02b4"
+      },
+      {
+        "source": "private-source://PROFILE-B9-JJM/sbin/rpcd",
+        "present": true,
+        "bytes": 57835,
+        "sha256": "825de78772bd56df939e6f3b868f7a903bd8bb77b9aa067e3d7b5c49b2763c25"
+      },
+      {
+        "source": "private-source://PROFILE-B9-JJM/sbin/nuspd",
+        "present": true,
+        "bytes": 273484,
+        "sha256": "a64e897f06bc77bdf7d387ea8435f0289d0ca4809662a957951f4eb54b4397e5"
+      },
+      {
+        "source": "private-source://PROFILE-B9-JJM/usr/bin/ussa",
+        "present": true,
+        "bytes": 1780912,
+        "sha256": "603c8f6641d60c62764e275022564952a8daa1041e3e268e54f79394c6b10ca4"
+      },
+      {
+        "source": "private-source://PROFILE-B9-JJM/usr/bin/ussa_cli",
+        "present": true,
+        "bytes": 63216,
+        "sha256": "ace516315110553964067b4847d3b709123325da6ccb2631c65ff8ca29aa2ed2"
+      },
+      {
+        "source": "private-source://PROFILE-B9-JJM/usr/lib/libussa.so",
+        "present": true,
+        "bytes": 88904,
+        "sha256": "cf6d651ab7d1c52efbd0c4f5382366d8e82b5611f6e580acdba0646f60ef6a15"
+      },
+      {
+        "source": "private-source://PROFILE-B9-JJM/usr/lib/libussa_ubus.so",
+        "present": true,
+        "bytes": 10104,
+        "sha256": "ec750cfb27b9a60f41db7bc99097a02881b674182b9fb435dafdfa0b2035474e"
+      },
+      {
+        "source": "private-source://PROFILE-B9-JJM/usr/bin/raccess",
+        "present": true,
+        "bytes": 30808,
+        "sha256": "e412cfac99677fbde922c99c8801b1f8394a273a0b521d4fe515865f79f2f3fd"
+      },
+      {
+        "source": "private-source://PROFILE-B9-JJM/usr/lib/libraccess.so",
+        "present": true,
+        "bytes": 22256,
+        "sha256": "7ff4688a79160a528f8974d7aebacbb766b34a79c572adb4144776127f011442"
+      },
+      {
+        "source": "private-source://PROFILE-B9-JJM/usr/libexec/rpcd/cust/com.nokia.api.system",
+        "present": true,
+        "bytes": 14068,
+        "sha256": "1286e85134105983de245e0fd1aff6faf82ae42252b5e6f89e48ccd5993ab152",
+        "content": "#!/bin/sh\n\n. /usr/share/libubox/jshn.sh\n\nwhitelist=\"uptime free iptables date ip6tables conntrack iptables-save iptables-restore ip6tables-save ip6tables-restore ipset insmod rmmod\"\ndateinvalidargs=\"-f -s | & < > ;\"\niptablesinvalidargs=\"| & < > ;\"\niptablesflushargs=\"--flush -F -vF\"\niptablesRestoreMandatoryArgs=\"-nv -n -vn\"\niptablesIgnoreChains=\"PREROUTING INPUT FORWARD OUTPUT POSTROUTING\"\nipsetValidPrefixes=\"lxc_gryphon_\"\nipsetInvalidArgs=\"| & < > ;\"\nipsetValidCommands=\"list create add destroy del test flush save\"\nipsetCommandsWithExtraArg=\"create add del test\" # ipset commands that require extra (3rd) argument\n\nmodValidArgs=\"gryphon\"\nmodinvalidargs=\"| & < > ;\"\nmodModulesPath=\"/lib/modules/$(uname -r)/gryphon.ko\"\n\nHLAPI2_CACHE_FILE=/tmp/hlapi2_cache.txt\n\npendingRemoveChain=\"\"\n\nfunction addChainToCache()\n{\n    chain=\"$1\"\n    if [[ -z \"$chain\" ]]; then\n        return 2\n    fi\n    # Check if the chain given is defualt chain. If yes, ignore it\n    set -- $iptablesIgnoreChains\n    while [ -n \"$1\" ]; do\n        if [ \"$1\" == \"$chain\" ]; then\n            return 0\n        fi\n        shift\n    done\n\n    # Check if chain is already present\n    if [[ -e \"$HLAPI2_CACHE_FILE\" ]]; then\n        val=$(grep -w \"${chain}\"  ${HLAPI2_CACHE_FILE})\n        if [ \"$val\" == \"$chain\" ]; then\n            return 0\n        fi\n    fi\n    echo \"$chain\">>$HLAPI2_CACHE_FILE\n}\n\nfunction removeChainFromCache()\n{\n    chain=\"$1\"\n    if [[ -z \"$chain\" ]]; then\n        return 2\n    fi\n    # Check if chain is already present\n    if [[ -e \"$HLAPI2_CACHE_FILE\" ]]; then\n        $(sed -i \"/$chain/d\" ${HLAPI2_CACHE_FILE})\n    fi\n}\n\nfunction readAndUpdateChainNames()\n{\n    while read line;\n    do\n        if [[ \"${line:0:1}\" == \":\" ]]; then\n            chain=\"${line#:}\"\n            set -- $chain\n            chainName=\"$1\"\n            addChainToCache \"$chainName\"\n        fi\n    done < \"$1\"\n}\n\nfunction isWhiteListed ()\n{\n    cmd=\"$1\"\n    args=\"$2\"\n\n    set -- $whitelist\n    while [ -n \"$1\" ]; do\n        if [ \"$1\" == \"$cmd\" ]; then\n\n            # ipset input check\n            if [ $cmd == \"ipset\" ]; then\n\n                # Check that args is not empty\n                if [ -z \"$args\" ]; then\n                    return 2;\n                fi\n\n                # Check if there is an invalid arg\n                set -- $ipsetInvalidArgs\n                while [ $# -gt 0 ]; do\n                    if [ -z \"${args##*$1*}\" ]; then\n                        return 2\n                    fi\n                    shift\n                done\n\n                set -- $args\n                ipsetCommand=\"$1\"\n                ipsetName=\"$2\"\n                numberOfArgs=$#\n                validIpsetCmd=0\n                \n                # Check if first arg, is a valid ipset command\n                set -- $ipsetValidCommands\n                while [ $# -gt 0 ]; do\n                    if [[ \"$1\" == \"$ipsetCommand\" ]]; then\n                        validIpsetCmd=1\n                        break\n                    fi\n                    shift\n                done\n\n                if [[ $validIpsetCmd -eq 0 ]]; then\n                    return 2\n                fi\n\n                # Check number of arguments\n                requiredNumOfArgs=3\n                if [[ \" $ipsetCommandsWithExtraArg \" != *\" $ipsetCommand \"* ]]; then\n                    requiredNumOfArgs=2\n                fi\n\n                if [ $requiredNumOfArgs -ne $numberOfArgs ]; then\n                    return 2\n                fi\n\n                # ipset name prefix must be valid (i.e. of the form \"<valid_prefix_><name>\")\n                isValidName=0\n                for validPrefix in $ipsetValidPrefixes; do\n                    if [[ \"$validPrefix\" == \"${ipsetName%${ipsetName#$validPrefix}}\" ]]; then\n                        isValidName=1\n                        break\n                    fi\n                done\n                if [[ $isValidName == 0 ]]; then\n                    return 2\n                fi\n\n                return 0\n            fi\n\n            if [[ \"$cmd\" == \"insmod\" || \"$cmd\" == \"rmmod\" ]]; then\n\n                #args cannot be more than 1\n                set -- $args\n                if [ $# -ne 1 ]; then\n                    return 2;\n                fi\n\n                # return 2 if args contains invalid argument\n                set -- $modinvalidargs\n                while [ $# -gt 0 ]; do\n                    if [ -z \"${args##*$1*}\" ]; then\n                        return 2\n                    fi\n                    shift\n                done\n\n                # Ensure the first word in args matches one of the modValidArgs\n                set -- $modValidArgs\n                while [[ $# -gt 0 ]]; do\n                    current_module=\"$1\"\n                    if [[ \"${args}\" == \"$current_module\" ]]; then\n                        return 0\n                    fi\n                    shift\n                done\n                return 2;\n            fi\n\n            if [ -z \"$args\" ]; then\n                return 0;\n            fi\n\n            if [ \"$cmd\" == \"date\" ]; then\n                set -- $dateinvalidargs\n                while [ -n \"$1\" ]; do\n                    if [ -z \"${args##*$1*}\" ]; then\n                        return 2\n                    fi\n                    shift\n                done\n            fi\n\n            if [[ \"$cmd\" == \"iptables-restore\" || \"$cmd\" == \"ip6tables-restore\" ]]; then\n                # Check if any of the flush related argument is present or not\n                noFlush=\"false\"\n                fileName=\"\"\n                for x in ${args}; do\n                    if [[ -f \"$x\" ]]; then\n                        fileName=\"$x\"\n                    fi\n                    if [[ \"$x\" == \"-n\" || \"$x\" == \"-nv\" || \"$x\" == \"-vn\" ]]; then\n                        noFlush=\"true\"\n                    fi\n                    shift\n                done\n                # If noFlush is not present, return error\n                if [[ \"$noFlush\" != \"true\" ]]; then\n                   return 2\n                fi\n\n                if [[ \"$fileName\" != \"\"  && \"$noFlush\" == \"true\" ]]; then\n                    readAndUpdateChainNames \"$fileName\"\n                fi\n            fi\n\n            if [[ \"$cmd\" == \"iptables\" || \"$cmd\" == \"ip6tables\" ]]; then\n                set -- $iptablesinvalidargs\n                while [ -n \"$1\" ]; do\n                    if [ -z \"${args##*$1*}\" ]; then\n                        return 2\n                    fi\n                    shift\n                done\n\n                # Look for chain creation or deletion and update the cache\n                set -- $args\n                while [ -n \"$1\" ]; do\n                    if [[ \"-N\" = \"$1\"  || \"--new\" = \"$1\" ]]; then\n                        shift\n                        addChainToCache \"$1\"\n                    fi\n                    if [[ \"-X\" == \"$1\" || \"--delete-chain\" = \"$1\" ]]; then\n                        shift\n                        pendingRemoveChain=\"$1\"\n                    fi\n                    shift\n                done\n\n                set -- $iptablesflushargs\n                flushPresent=\"false\"\n                while [ -n \"$1\" ]; do\n                   # Check if any of the flush related argument is present or not\n                   for x in $args; do\n                       if [ \"$x\" = \"$1\" ]; then\n                           # Reached here means FLUSH argument is present\n                           flushPresent=\"true\"\n                           break\n                       fi\n                    done\n                    if [ \"$1\" == \"\" ]; then\n                        break\n                    fi\n                    shift\n                done\n                if [ \"$flushPresent\" == \"true\" ]; then\n                     chainPresent=\"false\"\n                     set -- $args\n                     while [ -n \"$1\" ]; do\n                         chainName=\"$1\"\n                         if [[ \"${chainName:0:1}\" == \"-\" ]]; then\n                             shift\n                             continue\n                         fi\n                         val=$(grep -w ${chainName} ${HLAPI2_CACHE_FILE})\n                         if [ \"$val\" == \"$chainName\" ]; then\n                              chainPresent=\"true\"\n                         fi\n                         shift\n                      done\n                      if [ $chainPresent != \"true\" ]; then\n                          return 2\n                      fi\n                fi\n\n                # We reach here means, the non-nokia chain might have been used.\n                # We are expecting a chain name after FLUSH arg and -v, -t or\n                # -vt will not be allowed after FLUSH arg\n                argscopy=\"$args\"\n                set -- $argscopy\n                while [ -n \"$argscopy\" ]; do\n                    if [[ \"$1\" == \"--flush\" || \"$1\" == \"-F\" || \"$1\" == \"-vF\" ]]; then\n                        shift\n                        if [ -z \"$1\" ]; then\n                            return 2\n                        fi\n                        if [ \"$1\" == \"-v\" ]; then\n                            return 2\n                        fi\n                        if [ \"$1\" == \"-t\" ]; then\n                            return 2\n                        fi\n                        if [ \"$1\" == \"-vt\" ]; then\n                            return 2\n                        fi\n                        if [ \"$1\" == \"\" ]; then\n                            break\n                        fi\n                    fi\n                    if [ \"$1\" == \"\" ]; then\n                        break\n                    fi\n                    shift\n                done\n            fi\n            return 0\n        fi\n        shift\n    done\n\n    return 1\n}\n\nfunction modAdjustArguments ()\n{\n    local command argument replacement current_module res\n    command=\"$1\"\n    argument=\"$2\"\n\n    if [[ \"$command\" == \"insmod\" ]]; then\n        set -- $modModulesPath\n        while [[ $# -gt 0 ]]; do\n            replacement=\"$1\"\n            if [[ \"$replacement\" == *\"/$argument.ko\" ]]; then\n                res=\"$replacement\"\n                break\n            fi\n            shift\n        done\n        echo \"$res\"\n\n    elif [[ \"$command\" == \"rmmod\" ]]; then\n        echo \"$argument\"\n    fi\n}\n\nfunction adjustArguments ()\n{\n    local command arguments \n\n    command=\"$1\"\n    arguments=\"$2\"\n\n    case \"$command\" in\n        \"insmod\"|\"rmmod\")\n            echo $(modAdjustArguments \"$command\" \"$arguments\")\n            ;;\n        *)\n            echo \"$arguments\"\n            ;;\n    esac\n}\n\ncase \"$1\" in\n    list)\n        echo '{\"command\": {\"cmd\": \"str\", \"args\": \"str\"} }'\n        ;;\n    call)\n        case \"$2\" in\n            command)\n                read input;\n                json_load \"$input\"\n                json_get_var var1 cmd\n                json_get_var var2 args\n\n                if [ -z \"$var1\" ];\n                then\n                    json_init\n                    json_add_string \"returnCode\" \"254\"\n                    json_add_string \"returnString\" \"Command not supported\"\n                    json_dump\n                    exit\n                fi\n\n                isWhiteListed \"$var1\" \"$var2\"\n                ret=$?\n                if [[ 1 -eq \"$ret\" ]];\n                then\n                    json_init\n                    json_add_string \"returnCode\" \"254\"\n                    json_add_string \"returnString\" \"Command not supported\"\n                    json_dump\n                    exit\n                fi\n                if [[ 2 -eq \"$ret\" ]];\n                then\n                    json_init\n                    json_add_string \"returnCode\" \"255\"\n                    json_add_string \"returnString\" \"Argument not supported\"\n                    json_dump\n                    exit\n                fi\n\n                var2=$(adjustArguments \"$var1\" \"$var2\")\n\n                if [[ -z \"$var2\" ]];\n                then\n                    cmdOut=`$var1 > /tmp/com.nokia.api.system.output.log 2>/tmp/com.nokia.api.system.err.log`\n                else\n                    cmdOut=`$var1 $var2 > /tmp/com.nokia.api.system.output.log 2>/tmp/com.nokia.api.system.err.log`\n                fi\n                #echo '{\"'$var1'\":\"'$var2'\"}'\n\n                if [[ -s \"/tmp/com.nokia.api.system.output.log\" ]];\n                then\n                    json_init\n                    json_add_string \"returnCode\" \"0\"\n                    output=`cat /tmp/com.nokia.api.system.output.log`\n                    json_add_string \"returnString\" \"$output\"\n                    rm -f /tmp/com.nokia.api.system.output.log /tmp/com.nokia.api.system.err.log\n                    if [ \"$pendingRemoveChain\" != \"\" ]; then\n                        removeChainFromCache \"$pendingRemoveChain\"\n                    fi\n                    json_dump\n                    exit\n                else\n                    if [[ -s \"/tmp/com.nokia.api.system.err.log\" ]];\n                    then\n                        errStr=`cat /tmp/com.nokia.api.system.err.log`\n                        $var1 $var2\n                        cmdOut=$?\n                        json_init\n                        json_add_string \"returnCode\" \"$cmdOut\"\n                        json_add_string \"returnString\" \"$errStr\"\n                        rm -f /tmp/com.nokia.api.system.output.log /tmp/com.nokia.api.system.err.log\n                        json_dump\n                        exit\n                    else\n                        # Both output and err logs are empty which means command is success\n                        json_init\n                        json_add_string \"returnCode\" \"0\"\n                        json_add_string \"returnString\" \"\"\n                        rm -f /tmp/com.nokia.api.system.output.log /tmp/com.nokia.api.system.err.log\n                        if [ \"$pendingRemoveChain\" != \"\" ]; then\n                            removeChainFromCache \"$pendingRemoveChain\"\n                        fi\n                        json_dump\n                        exit\n                    fi\n                fi\n                ;;\n        esac\n        ;;\nesac\n\n",
+        "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+      },
+      {
+        "source": "private-source://PROFILE-B9-JJM/usr/libexec/rpcd/cust/hlapi-event-notify",
+        "present": true,
+        "bytes": 20722,
+        "sha256": "e706f6941b5b9f008895db92e9ec37b5169ab9d29af549b856924ec6fd276ee8"
+      },
+      {
+        "source": "private-source://PROFILE-B9-JJM/etc/config/rpcd",
+        "present": true,
+        "bytes": 162,
+        "sha256": "81a24774226d42c6ea53b531992335cc910094a7e17f80a803e680e2eededd4f",
+        "content": "config rpcd\n\toption socket /var/run/ubus.sock\n\toption timeout 30\n\nconfig login\n\toption username 'root'\n\toption password '$p$root'\n\tlist read '*'\n\tlist write '*'\n\n",
+        "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+      },
+      {
+        "source": "private-source://PROFILE-B9-JJM/usr/config/lraccess.conf",
+        "present": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,172 @@
+0000669c: fd7bbea9  stp x29, x30, [sp, #-0x20]!
+000066a0: fd030091  mov x29, sp
+000066a4: a00f00f9  str x0, [x29, #0x18]
+000066a8: a10b00f9  str x1, [x29, #0x10]
+000066ac: 20000090  adrp x0, #0xa000
+000066b0: 00e03591  add x0, x0, #0xd78
+000066b4: a20b40f9  ldr x2, [x29, #0x10]
+000066b8: e10300aa  mov x1, x0
+000066bc: a00f40f9  ldr x0, [x29, #0x18]
+000066c0: 2cf3ff97  bl #0x3370 ; heuristic json_object_object_add@plt {"x1": "in"}
+000066c4: 1f2003d5  nop 
+000066c8: fd7bc2a8  ldp x29, x30, [sp], #0x20
+000066cc: c0035fd6  ret 
+000066d0: fd7bbea9  stp x29, x30, [sp, #-0x20]!
+000066d4: fd030091  mov x29, sp
+000066d8: a00f00f9  str x0, [x29, #0x18]
+000066dc: 20000090  adrp x0, #0xa000
+000066e0: 00e03591  add x0, x0, #0xd78
+000066e4: e10300aa  mov x1, x0
+000066e8: a00f40f9  ldr x0, [x29, #0x18]
+000066ec: bdf3ff97  bl #0x35e0 ; heuristic rjson_get_json_object_with_short_key@plt {"x1": "in"}
+000066f0: fd7bc2a8  ldp x29, x30, [sp], #0x20
+000066f4: c0035fd6  ret 
+000066f8: fd7bbea9  stp x29, x30, [sp, #-0x20]!
+000066fc: fd030091  mov x29, sp
+00006700: a00f00f9  str x0, [x29, #0x18]
+00006704: a10b00f9  str x1, [x29, #0x10]
+00006708: 20000090  adrp x0, #0xa000
+0000670c: 00003691  add x0, x0, #0xd80
+00006710: a20b40f9  ldr x2, [x29, #0x10]
+00006714: e10300aa  mov x1, x0
+00006718: a00f40f9  ldr x0, [x29, #0x18]
+0000671c: 15f3ff97  bl #0x3370 ; heuristic json_object_object_add@plt {"x1": "out"}
+00006720: 1f2003d5  nop 
+00006724: fd7bc2a8  ldp x29, x30, [sp], #0x20
+00006728: c0035fd6  ret 
+0000672c: fd7bbea9  stp x29, x30, [sp, #-0x20]!
+00006730: fd030091  mov x29, sp
+00006734: a00f00f9  str x0, [x29, #0x18]
+00006738: 20000090  adrp x0, #0xa000
+0000673c: 00003691  add x0, x0, #0xd80
+00006740: e10300aa  mov x1, x0
+00006744: a00f40f9  ldr x0, [x29, #0x18]
+00006748: a6f3ff97  bl #0x35e0 ; heuristic rjson_get_json_object_with_short_key@plt {"x1": "out"}
+0000674c: fd7bc2a8  ldp x29, x30, [sp], #0x20
+00006750: c0035fd6  ret 
+
+rjson_get_json_ret:
+00006754: fd7bbda9  stp x29, x30, [sp, #-0x30]!
+00006758: fd030091  mov x29, sp
+0000675c: a00f00f9  str x0, [x29, #0x18]
+00006760: bf2f00b9  str wzr, [x29, #0x2c]
+00006764: a1b30091  add x1, x29, #0x2c
+00006768: 20000090  adrp x0, #0xa000
+0000676c: 00203691  add x0, x0, #0xd88
+00006770: e20301aa  mov x2, x1
+00006774: e10300aa  mov x1, x0
+00006778: a00f40f9  ldr x0, [x29, #0x18]
+0000677c: b5f3ff97  bl #0x3650 ; heuristic rjson_get_json_int32_with_short_key@plt {"x1": "ret"}
+00006780: 1f000071  cmp w0, #0
+00006784: 61000054  b.ne #0x6790
+00006788: a02f40b9  ldr w0, [x29, #0x2c]
+0000678c: 02000014  b #0x6794
+00006790: c0338012  mov w0, #-0x19f
+00006794: fd7bc3a8  ldp x29, x30, [sp], #0x30
+00006798: c0035fd6  ret 
+0000679c: fd7bbea9  stp x29, x30, [sp, #-0x20]!
+000067a0: fd030091  mov x29, sp
+000067a4: a00f00f9  str x0, [x29, #0x18]
+000067a8: a10b00f9  str x1, [x29, #0x10]
+000067ac: 20000090  adrp x0, #0xa000
+000067b0: 00403691  add x0, x0, #0xd90
+000067b4: a20b40f9  ldr x2, [x29, #0x10]
+000067b8: e10300aa  mov x1, x0
+000067bc: a00f40f9  ldr x0, [x29, #0x18]
+000067c0: e0f3ff97  bl #0x3740 ; heuristic rjson_add_json_str_with_short_key@plt {"x1": "msg"}
+000067c4: 1f2003d5  nop 
+000067c8: fd7bc2a8  ldp x29, x30, [sp], #0x20
+000067cc: c0035fd6  ret 
+000067d0: fd7bbea9  stp x29, x30, [sp, #-0x20]!
+000067d4: fd030091  mov x29, sp
+000067d8: a00f00f9  str x0, [x29, #0x18]
+000067dc: 20000090  adrp x0, #0xa000
+000067e0: 00403691  add x0, x0, #0xd90
+000067e4: e10300aa  mov x1, x0
+000067e8: a00f40f9  ldr x0, [x29, #0x18]
+000067ec: f5f3ff97  bl #0x37c0 ; heuristic rjson_get_json_str_with_short_key@plt {"x1": "msg"}
+000067f0: fd7bc2a8  ldp x29, x30, [sp], #0x20
+000067f4: c0035fd6  ret 
+000067f8: fd7bbea9  stp x29, x30, [sp, #-0x20]!
+000067fc: fd030091  mov x29, sp
+00006800: a00f00f9  str x0, [x29, #0x18]
+00006804: a10b00f9  str x1, [x29, #0x10]
+00006808: 20000090  adrp x0, #0xa000
+0000680c: 00403691  add x0, x0, #0xd90
+00006810: a20b40f9  ldr x2, [x29, #0x10]
+00006814: e10300aa  mov x1, x0
+00006818: a00f40f9  ldr x0, [x29, #0x18]
+0000681c: c9f3ff97  bl #0x3740 ; heuristic rjson_add_json_str_with_short_key@plt {"x1": "msg"}
+00006820: 1f2003d5  nop 
+00006824: fd7bc2a8  ldp x29, x30, [sp], #0x20
+00006828: c0035fd6  ret 
+0000682c: fd7bbea9  stp x29, x30, [sp, #-0x20]!
+00006830: fd030091  mov x29, sp
+00006834: a00f00f9  str x0, [x29, #0x18]
+00006838: 20000090  adrp x0, #0xa000
+0000683c: 00403691  add x0, x0, #0xd90
+00006840: e10300aa  mov x1, x0
+00006844: a00f40f9  ldr x0, [x29, #0x18]
+00006848: def3ff97  bl #0x37c0 ; heuristic rjson_get_json_str_with_short_key@plt {"x1": "msg"}
+0000684c: fd7bc2a8  ldp x29, x30, [sp], #0x20
+00006850: c0035fd6  ret 
+00006854: fd7bbea9  stp x29, x30, [sp, #-0x20]!
+00006858: fd030091  mov x29, sp
+0000685c: a00f00f9  str x0, [x29, #0x18]
+00006860: a10b00f9  str x1, [x29, #0x10]
+00006864: 20000090  adrp x0, #0xa000
+00006868: 00603691  add x0, x0, #0xd98
+0000686c: a20b40f9  ldr x2, [x29, #0x10]
+00006870: e10300aa  mov x1, x0
+00006874: a00f40f9  ldr x0, [x29, #0x18]
+00006878: b2f3ff97  bl #0x3740 ; heuristic rjson_add_json_str_with_short_key@plt {"x1": "api"}
+0000687c: 1f2003d5  nop 
+00006880: fd7bc2a8  ldp x29, x30, [sp], #0x20
+00006884: c0035fd6  ret 
+00006888: fd7bbea9  stp x29, x30, [sp, #-0x20]!
+0000688c: fd030091  mov x29, sp
+00006890: a00f00f9  str x0, [x29, #0x18]
+00006894: 20000090  adrp x0, #0xa000
+00006898: 00603691  add x0, x0, #0xd98
+0000689c: e10300aa  mov x1, x0
+000068a0: a00f40f9  ldr x0, [x29, #0x18]
+000068a4: c7f3ff97  bl #0x37c0 ; heuristic rjson_get_json_str_with_short_key@plt {"x1": "api"}
+000068a8: fd7bc2a8  ldp x29, x30, [sp], #0x20
+000068ac: c0035fd6  ret 
+
+rjson_build_ndk_method_request:
+000068b0: fd7bbca9  stp x29, x30, [sp, #-0x40]!
+000068b4: fd030091  mov x29, sp
+000068b8: a01700f9  str x0, [x29, #0x28]
+000068bc: a11300f9  str x1, [x29, #0x20]
+000068c0: a20f00f9  str x2, [x29, #0x18]
+000068c4: a30b00f9  str x3, [x29, #0x10]
+000068c8: aef3ff97  bl #0x3780 ; heuristic json_object_new_object@plt {}
+000068cc: a01f00f9  str x0, [x29, #0x38]
+000068d0: a11740f9  ldr x1, [x29, #0x28]
+000068d4: a01f40f9  ldr x0, [x29, #0x38]
+000068d8: dfffff97  bl #0x6854 ; heuristic 0x6854 {}
+000068dc: a01340f9  ldr x0, [x29, #0x20]
+000068e0: 1f0000f1  cmp x0, #0
+000068e4: 61000054  b.ne #0x68f0
+000068e8: a6f3ff97  bl #0x3780 ; heuristic json_object_new_object@plt {}
+000068ec: 02000014  b #0x68f4
+000068f0: a01340f9  ldr x0, [x29, #0x20]
+000068f4: e10300aa  mov x1, x0
+000068f8: a01f40f9  ldr x0, [x29, #0x38]
+000068fc: 68ffff97  bl #0x669c ; heuristic 0x669c {}
+00006900: a01f40f9  ldr x0, [x29, #0x38]
+00006904: dff2ff97  bl #0x3480 ; heuristic rjson_get_plain_json_str@plt {}
+00006908: e10300aa  mov x1, x0
+0000690c: 20000090  adrp x0, #0xa000
+00006910: 00803691  add x0, x0, #0xda0
+00006914: e30301aa  mov x3, x1
+00006918: e20300aa  mov x2, x0
+0000691c: a10b40f9  ldr x1, [x29, #0x10]
+00006920: a00f40f9  ldr x0, [x29, #0x18]
+00006924: 67f2ff97  bl #0x32c0 ; heuristic snprintf@plt {"x2": "%s"}
+00006928: a01f40f9  ldr x0, [x29, #0x38]
+0000692c: 11f3ff97  bl #0x3570 ; heuristic json_object_put@plt {}
+00006930: 1f2003d5  nop 
+00006934: fd7bc4a8  ldp x29, x30, [sp], #0x40
+00006938: c0035fd6  ret 

@@ -7,13 +7,13 @@ The second Beacon G6 looked like a chance to find an older firmware. It was manu
 files told the same story. The older build turned up when we read the other firmware bank in the 
 NAND dump.
 
-That gave us two different G6 builds to compare on the same model. A Beacon 9, two VDQA
+The initial dumps gave us two G6 builds to compare on the same model. G6-A later received a third, `LJN.I17p05`, from R26.01. A Beacon 9, two VDQA
 XS-2426X-A fibre ONTs and three older XS-2426G-B images broaden the comparison across related Nokia software releases. The device 
 names below follow the [project's capture aliases](../README.md#device-aliases).
 
 ## How to read a Nokia firmware version
 
-The same G6 firmware appears under several names. For the build running on all six captured G6s, 
+The same G6 firmware appears under several names. For the HJL build initially running on all six captured G6s, 
 these are the useful ones.
 
 | Where it appears                                              | Example            | What it identifies                                                            |
@@ -42,9 +42,14 @@ A **firmware bank** is a slot in flash that holds a bootable image. The WebUI re
 | XS-2426X-A | `3FE49940JJLK24` | `JJL.K24p02`     | R24.03      | 2024-11-15 |
 | XS-2426X-A | `3FE49940JJLK67` | `JJL.K67p02`     | R24.03      | 2025-02-25 |
 | XS-2426X-A | `3FE49940KJLK50` | `KJL.K50p01`     | R24.03      | 2025-09-04 |
+| Beacon 10  | `3TN00367JJLK67` | `JJL.K67p02`     | R24.03      | 2025-02-25 |
+| Beacon 10  | `3TN00367KJLK50` | `KJL.K50p01`     | R24.03      | 2025-09-04 |
 | Beacon 9   | `3TN01100JJMK44` | `JJM.K44p01`     | R25.03      | 2025-11-13 |
+| Beacon G6  | `3FE49996LJNI17` | `LJN.I17p05`     | R26.01      | 2026-08-14 |
 
-All six G6s were running HJL.L91p01 when captured. G6-B, G6-D and G6-F retained IJL.J03p01 in bank 0. Both raw banks of G6-F match G6-B and G6-D byte for byte. G6-A, G6-C and G6-E had HJL in both banks. [Sixth capture evidence](resources/g6-f-capture.json). The HJL download from Nokia matched the saved kernel container, root filesystem and Wi-Fi firmware payloads, so it adds another source for the same build. The July 2024 date of the inactive image leaves G6-B's original shipping version unknown. [G6 capture comparison](../comparing-other-g6-routers/README.md) · [Nokia OTA downloads](../ota-firmware-downloads/README.md).
+All six G6s were running HJL.L91p01 in their initial captures. G6-A's updated dump now selects LJNI in bank 1 and retains HJL in bank 0. LJNI names `BBDR2601OpenWrtBQatar` and numerical version `1.2601.517`; its literal `HOMEOSVERSION=1.1.0` conflicts with that corroborated R26.01 identity. [Same-model R26.01 comparison](../g6-homeos-26-01/README.md). G6-B, G6-D and G6-F retained IJL.J03p01 in bank 0. Both raw banks of G6-F match G6-B and G6-D byte for byte. G6-A, G6-C and G6-E had HJL in both banks. [Sixth capture evidence](resources/g6-f-capture.json). The HJL download from Nokia matched the saved kernel container, root filesystem and Wi-Fi firmware payloads, so it adds another source for the same build. The July 2024 date of the inactive image leaves G6-B's original shipping version unknown. [G6 capture comparison](../comparing-other-g6-routers/README.md) · [Nokia OTA downloads](../ota-firmware-downloads/README.md).
+
+The Beacon 10 runs KJL.K50p01 and retains JJL.K67p02. Its product image prefix is `3TN00367`, while the ONTs use `3FE49940`. Even the numerical versions `1.2403.567` and `1.2403.650` are reused across these products: an archive needs the model or product image ID as well as the numerical version. Its factory operator is NKBU, so the matching versions do not make it a VDQA capture. [Beacon 10 comparison](../beacon10-24-03-comparison/README.md).
 
 Both ONTs were running KJL.K50p01. ONT-A kept JJL.K67p02 in its other bank, while ONT-B preserved the earlier JJL.K24p02. Both Beacon 9 banks held the same compressed root filesystem. These comparisons cover the saved firmware bytes. Each unit also has its own factory data and writable configuration. [ONT comparison](../xs2426xa-24-03-comparison/README.md).
 
@@ -56,10 +61,12 @@ On the G6, R24.02 and R24.04 both report OpenWrt 19.07.3 and Linux 4.14.275. The
 
 G6-B's differences show up in the boot code that passes console settings to Linux and in the LED definitions built into U-Boot. The other five G6 captures share one complete bootloader partition. Both ONTs share its executable code and device-tree settings, with 2 KiB less zero padding at the end of the device tree. The Beacon 9 uses a separate Qualcomm bootloader build. [Bootloader comparison](../secure-boot/README.md#comparing-the-saved-bootloader-variants).
 
-The Beacon 9 sample changes both the release family and the hardware platform. It uses Qualcomm's SDK and Linux 5.4.213, while the G6 and ONT use Cortina's SDK. The normal `ONTUSER` creation routine is inactive in the captured Beacon 9 build and implemented in the earlier G6 and ONT-A builds. To find out whether the G6 changed in the same way, we would need a G6 image from the newer family. The ONT already shows that some mechanisms first noticed on Beacon 9 were present in R24.03. [Release and account comparison](25.03-account-comparison.md).
+The Beacon 9 sample changes both the release family and the hardware platform. It uses Qualcomm's SDK and Linux 5.4.213, while the G6 and ONT use Cortina's SDK. The normal `ONTUSER` creation routine is inactive in the captured Beacon 9 and both Beacon 10 builds, including the latter's R24.03 images, while implemented in the G6 and ONT-A builds. The captured G6 R26.01 image retains an implemented creator in `productdm_handler` and a live ONTUSER account. The Beacon 9 behavior therefore is not universal across newer releases; the G6 R25.03 binary itself remains unavailable. The ONT already shows that some mechanisms first noticed on Beacon 9 were present in R24.03. [Release and account comparison](25.03-account-comparison.md).
 
 ## What we know about a G6 on R25.03
 
 Nokia lists the Beacon G6 in its CVE-2025-9974 advisory and says the fix shipped in BBDR2503 and later. Nokia's documentation also lists a G6 guide for R25.03. We have the guide's public listing, but we still lack the exact G6 image ID and a firmware file to inspect. The OTA queries in this project returned no newer downloadable G6 image for the tested profiles. The Beacon 9 capture belongs to the same release family, and the advisory does not list that model. [Nokia security advisory](https://www.nokia.com/we-are-nokia/security/product-security-advisory/cve-2025-9974/) · [Documented G6 and Beacon 9 releases](documented-releases.md) · [OTA query results](../ota-firmware-downloads/README.md).
+
+The [firmware archive](../../firmware-by-version/README.md) includes the updated G6 R26.01 bank and both Beacon 10 R24.03 component sets. Beacon 10 uses model subfolders where its numerical versions collide with the existing ONT entries. These are dump-derived images with exact buildinfo and checksums, rather than original signed OTA downloads.
 
 If you're identifying another capture, start with the full `IMAGEVERSION` and `SOFTWAREVERSION`, then record which bank supplied them. The [capture checklist](new-capture-checklist.md) covers what else to save. Exact build fields, package versions, payload hashes, bootloader comparisons and tentative version leads are in the [research knowledgebase](../../knowledgebases/firmware-versions-and-builds.md).

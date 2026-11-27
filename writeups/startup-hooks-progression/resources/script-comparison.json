@@ -1,0 +1,2085 @@
+{
+  "scope": "Static recovered-root examination; literal binary matches are not proven callers. Large files >32MiB excluded and recorded. No live router execution.",
+  "profiles": [
+    {
+      "profile": "XSGB-R21",
+      "image": "3FE49544JJIL12",
+      "software": "JJI.L12p01",
+      "numeric": "1.2104.612",
+      "build_date": "20220116",
+      "literal_references": {},
+      "scripts": {
+        "etc/init.d/startup": {
+          "sha256": "cce079d215467a89973f54f6cdc675fb8747d5b7f67ff4e085dfb3f7eefe775c",
+          "bytes": 7898,
+          "witnesses": [
+            {
+              "line": 3,
+              "text": "START=00"
+            }
+          ]
+        },
+        "etc/init.d/platform": {
+          "sha256": "eb929be5388bfebc6b12aed563867acd9854576d1864eaa864af2a2c3b026840",
+          "bytes": 4572,
+          "witnesses": [
+            {
+              "line": 3,
+              "text": "START=11"
+            }
+          ]
+        },
+        "etc/init.d/wifi_fw_mount": {
+          "sha256": "62cd5ed91fadbdea4188610515e8b077ba08a75e38eed7bc8c85b7f7d2ce8a71",
+          "bytes": 16356,
+          "witnesses": [
+            {
+              "line": 16,
+              "text": "START=00"
+            }
+          ]
+        },
+        "etc/init.d/commit_image": {
+          "sha256": "55d24017403a1e60f4de5c7d04c676b5278f800f33b93a9a4ffd83134e501735",
+          "bytes": 319,
+          "witnesses": [
+            {
+              "line": 7,
+              "text": "START=99"
+            },
+            {
+              "line": 12,
+              "text": "\tsleep 30 && /sbin/image_commit.sh && echo \"**** commit image ****\" > /dev/console 2>&1 &"
+            },
+            {
+              "line": 13,
+              "text": "\t[ -x /configs/pre_app_boot.sh ] && sh /configs/pre_app_boot.sh &"
+            }
+          ]
+        }
+      },
+      "rc_links": [
+        {
+          "name": "K95wifi_fw_mount",
+          "target": "../init.d/wifi_fw_mount"
+        },
+        {
+          "name": "K99platform",
+          "target": "../init.d/platform"
+        },
+        {
+          "name": "K99startup",
+          "target": "../init.d/startup"
+        },
+        {
+          "name": "S00startup",
+          "target": "../init.d/startup"
+        },
+        {
+          "name": "S00wifi_fw_mount",
+          "target": "../init.d/wifi_fw_mount"
+        },
+        {
+          "name": "S11platform",
+          "target": "../init.d/platform"
+        },
+        {
+          "name": "S99commit_image",
+          "target": "../init.d/commit_image"
+        }
+      ],
+      "skipped_large": []
+    },
+    {
+      "profile": "XSGB-R23-402",
+      "image": "3FE49544IJKK02",
+      "software": "IJK.K02p03",
+      "numeric": "1.2303.402",
+      "build_date": "20230927",
+      "literal_references": {},
+      "scripts": {
+        "etc/init.d/startup": {
+          "sha256": "46e6a8f939beff76f6f322b3c10ff3c851b041720dbd9cb7b4f5d0f590a0f3d3",
+          "bytes": 13853,
+          "witnesses": [
+            {
+              "line": 3,
+              "text": "START=00"
+            }
+          ]
+        },
+        "etc/init.d/platform": {
+          "sha256": "451a1d62c15bc39674876764f6a391fe02c43fb9e1c9ccba607b5e70500dc0fd",
+          "bytes": 5134,
+          "witnesses": [
+            {
+              "line": 3,
+              "text": "START=11"
+            }
+          ]
+        },
+        "etc/init.d/wifi_fw_mount": {
+          "sha256": "62cd5ed91fadbdea4188610515e8b077ba08a75e38eed7bc8c85b7f7d2ce8a71",
+          "bytes": 16356,
+          "witnesses": [
+            {
+              "line": 16,
+              "text": "START=00"
+            }
+          ]
+        },
+        "etc/init.d/commit_image": {
+          "sha256": "f878f3fd98d63e67823500edc770f3232a0ae4d51b748053c9e18788f6f4f9ee",
+          "bytes": 281,
+          "witnesses": [
+            {
+              "line": 4,
+              "text": "START=99"
+            },
+            {
+              "line": 9,
+              "text": "\t# sleep 30 && /sbin/image_commit.sh && echo \"**** commit image ****\" > /dev/console 2>&1 &"
+            },
+            {
+              "line": 10,
+              "text": "\t[ -x /configs/pre_app_boot.sh ] && sh /configs/pre_app_boot.sh &"
+            }
+          ]
+        }
+      },
+      "rc_links": [
+        {
+          "name": "K95wifi_fw_mount",
+          "target": "../init.d/wifi_fw_mount"
+        },
+        {
+          "name": "K99platform",
+          "target": "../init.d/platform"
+        },
+        {
+          "name": "K99startup",
+          "target": "../init.d/startup"
+        },
+        {
+          "name": "S00startup",
+          "target": "../init.d/startup"
+        },
+        {
+          "name": "S00wifi_fw_mount",
+          "target": "../init.d/wifi_fw_mount"
+        },
+        {
+          "name": "S11platform",
+          "target": "../init.d/platform"
+        },
+        {
+          "name": "S99commit_image",
+          "target": "../init.d/commit_image"
+        }
+      ],
+      "skipped_large": []
+    },
+    {
+      "profile": "XSGB-R23-544",
+      "image": "3FE49544JJKK44",
+      "software": "JJK.K44p03",
+      "numeric": "1.2303.544",
+      "build_date": "20240702",
+      "literal_references": {},
+      "scripts": {
+        "etc/init.d/startup": {
+          "sha256": "46e6a8f939beff76f6f322b3c10ff3c851b041720dbd9cb7b4f5d0f590a0f3d3",
+          "bytes": 13853,
+          "witnesses": [
+            {
+              "line": 3,
+              "text": "START=00"
+            }
+          ]
+        },
+        "etc/init.d/platform": {
+          "sha256": "451a1d62c15bc39674876764f6a391fe02c43fb9e1c9ccba607b5e70500dc0fd",
+          "bytes": 5134,
+          "witnesses": [
+            {
+              "line": 3,
+              "text": "START=11"
+            }
+          ]
+        },
+        "etc/init.d/wifi_fw_mount": {
+          "sha256": "62cd5ed91fadbdea4188610515e8b077ba08a75e38eed7bc8c85b7f7d2ce8a71",
+          "bytes": 16356,
+          "witnesses": [
+            {
+              "line": 16,
+              "text": "START=00"
+            }
+          ]
+        },
+        "etc/init.d/commit_image": {
+          "sha256": "f878f3fd98d63e67823500edc770f3232a0ae4d51b748053c9e18788f6f4f9ee",
+          "bytes": 281,
+          "witnesses": [
+            {
+              "line": 4,
+              "text": "START=99"
+            },
+            {
+              "line": 9,
+              "text": "\t# sleep 30 && /sbin/image_commit.sh && echo \"**** commit image ****\" > /dev/console 2>&1 &"
+            },
+            {
+              "line": 10,
+              "text": "\t[ -x /configs/pre_app_boot.sh ] && sh /configs/pre_app_boot.sh &"
+            }
+          ]
+        }
+      },
+      "rc_links": [
+        {
+          "name": "K95wifi_fw_mount",
+          "target": "../init.d/wifi_fw_mount"
+        },
+        {
+          "name": "K99platform",
+          "target": "../init.d/platform"
+        },
+        {
+          "name": "K99startup",
+          "target": "../init.d/startup"
+        },
+        {
+          "name": "S00startup",
+          "target": "../init.d/startup"
+        },
+        {
+          "name": "S00wifi_fw_mount",
+          "target": "../init.d/wifi_fw_mount"
+        },
+        {
+          "name": "S11platform",
+          "target": "../init.d/platform"
+        },
+        {
+          "name": "S99commit_image",
+          "target": "../init.d/commit_image"
+        }
+      ],
+      "skipped_large": []
+    },
+    {
+      "profile": "G6-IJL",
+      "image": "3FE49996IJLJ03",
+      "software": "IJL.J03p01",
+      "numeric": "1.2402.303",
+      "build_date": "20240702",
+      "literal_references": {},
+      "scripts": {
+        "etc/init.d/startup": {
+          "sha256": "8c7ba632ba5e360cf20a63f5a8e8adab7cf150079b64a59d8ede3e6d738e67be",
+          "bytes": 14282,
+          "witnesses": [
+            {
+              "line": 3,
+              "text": "START=00"
+            }
+          ]
+        },
+        "etc/init.d/platform": {
+          "sha256": "8610ee322d2ae80c731e73159fcb65f52b1719e74779c8787b08997b7fcc5b82",
+          "bytes": 6337,
+          "witnesses": [
+            {
+              "line": 3,
+              "text": "START=11"
+            }
+          ]
+        },
+        "etc/init.d/wifi_fw_mount": {
+          "sha256": "62cd5ed91fadbdea4188610515e8b077ba08a75e38eed7bc8c85b7f7d2ce8a71",
+          "bytes": 16356,
+          "witnesses": [
+            {
+              "line": 16,
+              "text": "START=00"
+            }
+          ]
+        },
+        "etc/init.d/commit_image": {
+          "sha256": "f878f3fd98d63e67823500edc770f3232a0ae4d51b748053c9e18788f6f4f9ee",
+          "bytes": 281,
+          "witnesses": [
+            {
+              "line": 4,
+              "text": "START=99"
+            },
+            {
+              "line": 9,
+              "text": "\t# sleep 30 && /sbin/image_commit.sh && echo \"**** commit image ****\" > /dev/console 2>&1 &"
+            },
+            {
+              "line": 10,
+              "text": "\t[ -x /configs/pre_app_boot.sh ] && sh /configs/pre_app_boot.sh &"
+            }
+          ]
+        }
+      },
+      "rc_links": [
+        {
+          "name": "K95wifi_fw_mount",
+          "target": "../init.d/wifi_fw_mount"
+        },
+        {
+          "name": "K99platform",
+          "target": "../init.d/platform"
+        },
+        {
+          "name": "K99startup",
+          "target": "../init.d/startup"
+        },
+        {
+          "name": "S00startup",
+          "target": "../init.d/startup"
+        },
+        {
+          "name": "S00wifi_fw_mount",
+          "target": "../init.d/wifi_fw_mount"
+        },
+        {
+          "name": "S11platform",
+          "target": "../init.d/platform"
+        },
+        {
+          "name": "S99commit_image",
+          "target": "../init.d/commit_image"
+        }
+      ],
+      "skipped_large": []
+    },
+    {
+      "profile": "ONT-K24",
+      "image": "3FE49940JJLK24",
+      "software": "JJL.K24p02",
+      "numeric": "1.2403.524",
+      "build_date": "20241115",
+      "literal_references": {},
+      "scripts": {
+        "etc/init.d/startup": {
+          "sha256": "30f1ac39511173075d1b2094795df2ce4b46c1eb0ae360b647bd1b5223c9fc93",
+          "bytes": 14363,
+          "witnesses": [
+            {
+              "line": 3,
+              "text": "START=00"
+            },
+            {
+              "line": 178,
+              "text": "\tif [ -x /usr/exe/post_script.sh ]; then"
+            },
+            {
+              "line": 179,
+              "text": "\t\tsh /usr/exe/post_script.sh mount"
+            }
+          ]
+        },
+        "etc/init.d/platform": {
+          "sha256": "9b7972d1d38a54417b67550366786314145e77f76ead1f16206e9cb1bf45596c",
+          "bytes": 5299,
+          "witnesses": [
+            {
+              "line": 3,
+              "text": "START=11"
+            },
+            {
+              "line": 144,
+              "text": "post_script()"
+            },
+            {
+              "line": 147,
+              "text": "    if [ -e /usr/exe/post_script.sh ]; then"
+            },
+            {
+              "line": 148,
+              "text": "        sh /usr/exe/post_script.sh app"
+            },
+            {
+              "line": 149,
+              "text": "        sh /usr/exe/post_script.sh driver"
+            },
+            {
+              "line": 159,
+              "text": "\tpost_script"
+            }
+          ]
+        },
+        "etc/init.d/wifi_fw_mount": {
+          "sha256": "62cd5ed91fadbdea4188610515e8b077ba08a75e38eed7bc8c85b7f7d2ce8a71",
+          "bytes": 16356,
+          "witnesses": [
+            {
+              "line": 16,
+              "text": "START=00"
+            }
+          ]
+        },
+        "etc/init.d/commit_image": {
+          "sha256": "f878f3fd98d63e67823500edc770f3232a0ae4d51b748053c9e18788f6f4f9ee",
+          "bytes": 281,
+          "witnesses": [
+            {
+              "line": 4,
+              "text": "START=99"
+            },
+            {
+              "line": 9,
+              "text": "\t# sleep 30 && /sbin/image_commit.sh && echo \"**** commit image ****\" > /dev/console 2>&1 &"
+            },
+            {
+              "line": 10,
+              "text": "\t[ -x /configs/pre_app_boot.sh ] && sh /configs/pre_app_boot.sh &"
+            }
+          ]
+        },
+        "usr/exe/post_script.sh": {
+          "sha256": "6f1df4227776b7b38e884cb467c52bb9ccf0370ac005bfd46e9de36004bbc46a",
+          "bytes": 1773,
+          "witnesses": [
+            {
+              "line": 9,
+              "text": "\techo \"post_script.sh mount/driver/app\""
+            },
+            {
+              "line": 15,
+              "text": "if [ ! -f \"/configs/${prefix}_post_script.sh\" ];then"
+            },
+            {
+              "line": 16,
+              "text": "\techo \"the post_script.sh is not exit , do not need to do anything byebye!\""
+            },
+            {
+              "line": 20,
+              "text": "count=`cat /configs/${prefix}_post_script.sh |grep  count |awk -F \"=\" '{print $2}'`"
+            },
+            {
+              "line": 21,
+              "text": "background=`cat /configs/${prefix}_post_script.sh |grep background|awk -F \"=\" '{print $2}'`"
+            },
+            {
+              "line": 30,
+              "text": "      chmod +x /tmp/${prefix}_post_script.sh"
+            },
+            {
+              "line": 32,
+              "text": "\t\t/sbin/saferun /tmp/${prefix}_post_script.sh &"
+            },
+            {
+              "line": 34,
+              "text": "\t\t/sbin/saferun /tmp/${prefix}_post_script.sh"
+            },
+            {
+              "line": 38,
+              "text": "\tcp -rfd /configs/${prefix}_post_script.sh /tmp/"
+            },
+            {
+              "line": 40,
+              "text": "\trm -rf /configs/${prefix}_post_script.sh "
+            },
+            {
+              "line": 41,
+              "text": "\tchmod 755 /tmp/${prefix}_post_script.sh"
+            },
+            {
+              "line": 43,
+              "text": "\techo \"run once ${prefix}_post_script.sh >> /logs/reboot.log\""
+            },
+            {
+              "line": 46,
+              "text": "\tif [ -f \"/configs/${prefix}_post_script_count\" ];then"
+            },
+            {
+              "line": 47,
+              "text": "\t\tcount=`cat /configs/${prefix}_post_script_count|grep count|awk -F \"=\" '{print $2}'`"
+            },
+            {
+              "line": 53,
+              "text": "\t\techo \"count=$count\" > /configs/${prefix}_post_script_count"
+            },
+            {
+              "line": 54,
+              "text": "\t\techo \"run $count times ${prefix}_post_script.sh >> /logs/reboot.log\""
+            },
+            {
+              "line": 56,
+              "text": "\t\trm -rf /configs/${prefix}_post_script.sh"
+            },
+            {
+              "line": 57,
+              "text": "\t\trm -rf /configs/${prefix}_post_script_count"
+            },
+            {
+              "line": 58,
+              "text": "\t\techo \"run done the ${prefix}_post_script.sh >> /logs/reboot.log\""
+            },
+            {
+              "line": 63,
+              "text": "\techo \"run again the ${prefix}_post_script.sh >> /logs/reboot.log\""
+            }
+          ]
+        }
+      },
+      "rc_links": [
+        {
+          "name": "K95wifi_fw_mount",
+          "target": "../init.d/wifi_fw_mount"
+        },
+        {
+          "name": "K99platform",
+          "target": "../init.d/platform"
+        },
+        {
+          "name": "K99startup",
+          "target": "../init.d/startup"
+        },
+        {
+          "name": "S00startup",
+          "target": "../init.d/startup"
+        },
+        {
+          "name": "S00wifi_fw_mount",
+          "target": "../init.d/wifi_fw_mount"
+        },
+        {
+          "name": "S11platform",
+          "target": "../init.d/platform"
+        },
+        {
+          "name": "S99commit_image",
+          "target": "../init.d/commit_image"
+        }
+      ],
+      "skipped_large": []
+    },
+    {
+      "profile": "ONT-K67",
+      "image": "3FE49940JJLK67",
+      "software": "JJL.K67p02",
+      "numeric": "1.2403.567",
+      "build_date": "20250225",
+      "literal_references": {},
+      "scripts": {
+        "etc/init.d/startup": {
+          "sha256": "30f1ac39511173075d1b2094795df2ce4b46c1eb0ae360b647bd1b5223c9fc93",
+          "bytes": 14363,
+          "witnesses": [
+            {
+              "line": 3,
+              "text": "START=00"
+            },
+            {
+              "line": 178,
+              "text": "\tif [ -x /usr/exe/post_script.sh ]; then"
+            },
+            {
+              "line": 179,
+              "text": "\t\tsh /usr/exe/post_script.sh mount"
+            }
+          ]
+        },
+        "etc/init.d/platform": {
+          "sha256": "9b7972d1d38a54417b67550366786314145e77f76ead1f16206e9cb1bf45596c",
+          "bytes": 5299,
+          "witnesses": [
+            {
+              "line": 3,
+              "text": "START=11"
+            },
+            {
+              "line": 144,
+              "text": "post_script()"
+            },
+            {
+              "line": 147,
+              "text": "    if [ -e /usr/exe/post_script.sh ]; then"
+            },
+            {
+              "line": 148,
+              "text": "        sh /usr/exe/post_script.sh app"
+            },
+            {
+              "line": 149,
+              "text": "        sh /usr/exe/post_script.sh driver"
+            },
+            {
+              "line": 159,
+              "text": "\tpost_script"
+            }
+          ]
+        },
+        "etc/init.d/wifi_fw_mount": {
+          "sha256": "b7318e06f9887df8b7527a74f38c7ccf4d149dc2530d6244e620f65489d785e9",
+          "bytes": 17206,
+          "witnesses": [
+            {
+              "line": 16,
+              "text": "START=00"
+            },
+            {
+              "line": 389,
+              "text": "\tif [ -e \"/configs/debug/replace_with_test.sh\" ]; then"
+            },
+            {
+              "line": 390,
+              "text": "\t\techo \"======/configs/debug/replace_with_test.sh exist======\" > /dev/console 2>&1"
+            },
+            {
+              "line": 391,
+              "text": "\t\tif [ -x \"/configs/debug/replace_with_test.sh\" ]; then"
+            },
+            {
+              "line": 392,
+              "text": "\t\t\techo \"======/configs/debug/replace_with_test.sh executed======\" > /dev/console 2>&1"
+            },
+            {
+              "line": 393,
+              "text": "\t\t\t/configs/debug/replace_with_test.sh"
+            }
+          ]
+        },
+        "etc/init.d/commit_image": {
+          "sha256": "f878f3fd98d63e67823500edc770f3232a0ae4d51b748053c9e18788f6f4f9ee",
+          "bytes": 281,
+          "witnesses": [
+            {
+              "line": 4,
+              "text": "START=99"
+            },
+            {
+              "line": 9,
+              "text": "\t# sleep 30 && /sbin/image_commit.sh && echo \"**** commit image ****\" > /dev/console 2>&1 &"
+            },
+            {
+              "line": 10,
+              "text": "\t[ -x /configs/pre_app_boot.sh ] && sh /configs/pre_app_boot.sh &"
+            }
+          ]
+        },
+        "usr/exe/post_script.sh": {
+          "sha256": "6f1df4227776b7b38e884cb467c52bb9ccf0370ac005bfd46e9de36004bbc46a",
+          "bytes": 1773,
+          "witnesses": [
+            {
+              "line": 9,
+              "text": "\techo \"post_script.sh mount/driver/app\""
+            },
+            {
+              "line": 15,
+              "text": "if [ ! -f \"/configs/${prefix}_post_script.sh\" ];then"
+            },
+            {
+              "line": 16,
+              "text": "\techo \"the post_script.sh is not exit , do not need to do anything byebye!\""
+            },
+            {
+              "line": 20,
+              "text": "count=`cat /configs/${prefix}_post_script.sh |grep  count |awk -F \"=\" '{print $2}'`"
+            },
+            {
+              "line": 21,
+              "text": "background=`cat /configs/${prefix}_post_script.sh |grep background|awk -F \"=\" '{print $2}'`"
+            },
+            {
+              "line": 30,
+              "text": "      chmod +x /tmp/${prefix}_post_script.sh"
+            },
+            {
+              "line": 32,
+              "text": "\t\t/sbin/saferun /tmp/${prefix}_post_script.sh &"
+            },
+            {
+              "line": 34,
+              "text": "\t\t/sbin/saferun /tmp/${prefix}_post_script.sh"
+            },
+            {
+              "line": 38,
+              "text": "\tcp -rfd /configs/${prefix}_post_script.sh /tmp/"
+            },
+            {
+              "line": 40,
+              "text": "\trm -rf /configs/${prefix}_post_script.sh "
+            },
+            {
+              "line": 41,
+              "text": "\tchmod 755 /tmp/${prefix}_post_script.sh"
+            },
+            {
+              "line": 43,
+              "text": "\techo \"run once ${prefix}_post_script.sh >> /logs/reboot.log\""
+            },
+            {
+              "line": 46,
+              "text": "\tif [ -f \"/configs/${prefix}_post_script_count\" ];then"
+            },
+            {
+              "line": 47,
+              "text": "\t\tcount=`cat /configs/${prefix}_post_script_count|grep count|awk -F \"=\" '{print $2}'`"
+            },
+            {
+              "line": 53,
+              "text": "\t\techo \"count=$count\" > /configs/${prefix}_post_script_count"
+            },
+            {
+              "line": 54,
+              "text": "\t\techo \"run $count times ${prefix}_post_script.sh >> /logs/reboot.log\""
+            },
+            {
+              "line": 56,
+              "text": "\t\trm -rf /configs/${prefix}_post_script.sh"
+            },
+            {
+              "line": 57,
+              "text": "\t\trm -rf /configs/${prefix}_post_script_count"
+            },
+            {
+              "line": 58,
+              "text": "\t\techo \"run done the ${prefix}_post_script.sh >> /logs/reboot.log\""
+            },
+            {
+              "line": 63,
+              "text": "\techo \"run again the ${prefix}_post_script.sh >> /logs/reboot.log\""
+            }
+          ]
+        }
+      },
+      "rc_links": [
+        {
+          "name": "K95wifi_fw_mount",
+          "target": "../init.d/wifi_fw_mount"
+        },
+        {
+          "name": "K99platform",
+          "target": "../init.d/platform"
+        },
+        {
+          "name": "K99startup",
+          "target": "../init.d/startup"
+        },
+        {
+          "name": "S00startup",
+          "target": "../init.d/startup"
+        },
+        {
+          "name": "S00wifi_fw_mount",
+          "target": "../init.d/wifi_fw_mount"
+        },
+        {
+          "name": "S11platform",
+          "target": "../init.d/platform"
+        },
+        {
+          "name": "S99commit_image",
+          "target": "../init.d/commit_image"
+        }
+      ],
+      "skipped_large": []
+    },
+    {
+      "profile": "ONT-K50",
+      "image": "3FE49940KJLK50",
+      "software": "KJL.K50p01",
+      "numeric": "1.2403.650",
+      "build_date": "20250904",
+      "literal_references": {},
+      "scripts": {
+        "etc/init.d/startup": {
+          "sha256": "16c5927186522e24b484a891f655221bf0cf359fc2a8ef39438809d02c1aacb2",
+          "bytes": 14316,
+          "witnesses": [
+            {
+              "line": 3,
+              "text": "START=00"
+            },
+            {
+              "line": 178,
+              "text": "\tif [ -x /usr/exe/post_script.sh ]; then"
+            },
+            {
+              "line": 179,
+              "text": "\t\tsh /usr/exe/post_script.sh mount"
+            }
+          ]
+        },
+        "etc/init.d/platform": {
+          "sha256": "9b7972d1d38a54417b67550366786314145e77f76ead1f16206e9cb1bf45596c",
+          "bytes": 5299,
+          "witnesses": [
+            {
+              "line": 3,
+              "text": "START=11"
+            },
+            {
+              "line": 144,
+              "text": "post_script()"
+            },
+            {
+              "line": 147,
+              "text": "    if [ -e /usr/exe/post_script.sh ]; then"
+            },
+            {
+              "line": 148,
+              "text": "        sh /usr/exe/post_script.sh app"
+            },
+            {
+              "line": 149,
+              "text": "        sh /usr/exe/post_script.sh driver"
+            },
+            {
+              "line": 159,
+              "text": "\tpost_script"
+            }
+          ]
+        },
+        "etc/init.d/wifi_fw_mount": {
+          "sha256": "b7318e06f9887df8b7527a74f38c7ccf4d149dc2530d6244e620f65489d785e9",
+          "bytes": 17206,
+          "witnesses": [
+            {
+              "line": 16,
+              "text": "START=00"
+            },
+            {
+              "line": 389,
+              "text": "\tif [ -e \"/configs/debug/replace_with_test.sh\" ]; then"
+            },
+            {
+              "line": 390,
+              "text": "\t\techo \"======/configs/debug/replace_with_test.sh exist======\" > /dev/console 2>&1"
+            },
+            {
+              "line": 391,
+              "text": "\t\tif [ -x \"/configs/debug/replace_with_test.sh\" ]; then"
+            },
+            {
+              "line": 392,
+              "text": "\t\t\techo \"======/configs/debug/replace_with_test.sh executed======\" > /dev/console 2>&1"
+            },
+            {
+              "line": 393,
+              "text": "\t\t\t/configs/debug/replace_with_test.sh"
+            }
+          ]
+        },
+        "etc/init.d/commit_image": {
+          "sha256": "f878f3fd98d63e67823500edc770f3232a0ae4d51b748053c9e18788f6f4f9ee",
+          "bytes": 281,
+          "witnesses": [
+            {
+              "line": 4,
+              "text": "START=99"
+            },
+            {
+              "line": 9,
+              "text": "\t# sleep 30 && /sbin/image_commit.sh && echo \"**** commit image ****\" > /dev/console 2>&1 &"
+            },
+            {
+              "line": 10,
+              "text": "\t[ -x /configs/pre_app_boot.sh ] && sh /configs/pre_app_boot.sh &"
+            }
+          ]
+        },
+        "usr/exe/post_script.sh": {
+          "sha256": "6f1df4227776b7b38e884cb467c52bb9ccf0370ac005bfd46e9de36004bbc46a",
+          "bytes": 1773,
+          "witnesses": [
+            {
+              "line": 9,
+              "text": "\techo \"post_script.sh mount/driver/app\""
+            },
+            {
+              "line": 15,
+              "text": "if [ ! -f \"/configs/${prefix}_post_script.sh\" ];then"
+            },
+            {
+              "line": 16,
+              "text": "\techo \"the post_script.sh is not exit , do not need to do anything byebye!\""
+            },
+            {
+              "line": 20,
+              "text": "count=`cat /configs/${prefix}_post_script.sh |grep  count |awk -F \"=\" '{print $2}'`"
+            },
+            {
+              "line": 21,
+              "text": "background=`cat /configs/${prefix}_post_script.sh |grep background|awk -F \"=\" '{print $2}'`"
+            },
+            {
+              "line": 30,
+              "text": "      chmod +x /tmp/${prefix}_post_script.sh"
+            },
+            {
+              "line": 32,
+              "text": "\t\t/sbin/saferun /tmp/${prefix}_post_script.sh &"
+            },
+            {
+              "line": 34,
+              "text": "\t\t/sbin/saferun /tmp/${prefix}_post_script.sh"
+            },
+            {
+              "line": 38,
+              "text": "\tcp -rfd /configs/${prefix}_post_script.sh /tmp/"
+            },
+            {
+              "line": 40,
+              "text": "\trm -rf /configs/${prefix}_post_script.sh "
+            },
+            {
+              "line": 41,
+              "text": "\tchmod 755 /tmp/${prefix}_post_script.sh"
+            },
+            {
+              "line": 43,
+              "text": "\techo \"run once ${prefix}_post_script.sh >> /logs/reboot.log\""
+            },
+            {
+              "line": 46,
+              "text": "\tif [ -f \"/configs/${prefix}_post_script_count\" ];then"
+            },
+            {
+              "line": 47,
+              "text": "\t\tcount=`cat /configs/${prefix}_post_script_count|grep count|awk -F \"=\" '{print $2}'`"
+            },
+            {
+              "line": 53,
+              "text": "\t\techo \"count=$count\" > /configs/${prefix}_post_script_count"
+            },
+            {
+              "line": 54,
+              "text": "\t\techo \"run $count times ${prefix}_post_script.sh >> /logs/reboot.log\""
+            },
+            {
+              "line": 56,
+              "text": "\t\trm -rf /configs/${prefix}_post_script.sh"
+            },
+            {
+              "line": 57,
+              "text": "\t\trm -rf /configs/${prefix}_post_script_count"
+            },
+            {
+              "line": 58,
+              "text": "\t\techo \"run done the ${prefix}_post_script.sh >> /logs/reboot.log\""
+            },
+            {
+              "line": 63,
+              "text": "\techo \"run again the ${prefix}_post_script.sh >> /logs/reboot.log\""
+            }
+          ]
+        }
+      },
+      "rc_links": [
+        {
+          "name": "K95wifi_fw_mount",
+          "target": "../init.d/wifi_fw_mount"
+        },
+        {
+          "name": "K99platform",
+          "target": "../init.d/platform"
+        },
+        {
+          "name": "K99startup",
+          "target": "../init.d/startup"
+        },
+        {
+          "name": "S00startup",
+          "target": "../init.d/startup"
+        },
+        {
+          "name": "S00wifi_fw_mount",
+          "target": "../init.d/wifi_fw_mount"
+        },
+        {
+          "name": "S11platform",
+          "target": "../init.d/platform"
+        },
+        {
+          "name": "S99commit_image",
+          "target": "../init.d/commit_image"
+        }
+      ],
+      "skipped_large": []
+    },
+    {
+      "profile": "B10-K67",
+      "image": "3TN00367JJLK67",
+      "software": "JJL.K67p02",
+      "numeric": "1.2403.567",
+      "build_date": "20250225",
+      "literal_references": {},
+      "scripts": {
+        "etc/init.d/startup": {
+          "sha256": "375615152b0108c2a8159f1d61a540e063636705dbe183cd04b0f81c9b7c493b",
+          "bytes": 10870,
+          "witnesses": [
+            {
+              "line": 3,
+              "text": "START=00"
+            },
+            {
+              "line": 180,
+              "text": "    if [ -x /usr/exe/post_script.sh ]; then"
+            },
+            {
+              "line": 181,
+              "text": "        sh /usr/exe/post_script.sh mount"
+            }
+          ]
+        },
+        "etc/init.d/platform": {
+          "sha256": "22d6249b95fcfa12dc436388aad12ce590540331b3d1954643b00d2cad9bc8b3",
+          "bytes": 3643,
+          "witnesses": [
+            {
+              "line": 3,
+              "text": "START=11"
+            },
+            {
+              "line": 105,
+              "text": "post_script()"
+            },
+            {
+              "line": 108,
+              "text": "\tif [ -e /usr/exe/post_script.sh ]; then"
+            },
+            {
+              "line": 109,
+              "text": "        sh /usr/exe/post_script.sh app"
+            },
+            {
+              "line": 110,
+              "text": "        sh /usr/exe/post_script.sh driver"
+            },
+            {
+              "line": 121,
+              "text": "    post_script"
+            }
+          ]
+        },
+        "etc/init.d/wifi_fw_mount": {
+          "sha256": "e1e38be4606f70ae6bbac403370ff5f60651a201aaf2ee605e532e62e999e9fc",
+          "bytes": 19143,
+          "witnesses": [
+            {
+              "line": 16,
+              "text": "START=00"
+            }
+          ]
+        },
+        "etc/init.d/commit_image": {
+          "sha256": "aea4f31667f8e5aee815027c422f664970dec5d870265fa600b41ed262158611",
+          "bytes": 296,
+          "witnesses": [
+            {
+              "line": 6,
+              "text": "START=99"
+            },
+            {
+              "line": 11,
+              "text": "\tsleep 60 && /usr/exe/swug -c && echo \"**** commit image ****\" > /dev/console 2>&1 &"
+            },
+            {
+              "line": 12,
+              "text": "\t[ -x /configs/pre_app_boot.sh ] && sh /configs/pre_app_boot.sh &"
+            }
+          ]
+        },
+        "usr/exe/post_script.sh": {
+          "sha256": "6f1df4227776b7b38e884cb467c52bb9ccf0370ac005bfd46e9de36004bbc46a",
+          "bytes": 1773,
+          "witnesses": [
+            {
+              "line": 9,
+              "text": "\techo \"post_script.sh mount/driver/app\""
+            },
+            {
+              "line": 15,
+              "text": "if [ ! -f \"/configs/${prefix}_post_script.sh\" ];then"
+            },
+            {
+              "line": 16,
+              "text": "\techo \"the post_script.sh is not exit , do not need to do anything byebye!\""
+            },
+            {
+              "line": 20,
+              "text": "count=`cat /configs/${prefix}_post_script.sh |grep  count |awk -F \"=\" '{print $2}'`"
+            },
+            {
+              "line": 21,
+              "text": "background=`cat /configs/${prefix}_post_script.sh |grep background|awk -F \"=\" '{print $2}'`"
+            },
+            {
+              "line": 30,
+              "text": "      chmod +x /tmp/${prefix}_post_script.sh"
+            },
+            {
+              "line": 32,
+              "text": "\t\t/sbin/saferun /tmp/${prefix}_post_script.sh &"
+            },
+            {
+              "line": 34,
+              "text": "\t\t/sbin/saferun /tmp/${prefix}_post_script.sh"
+            },
+            {
+              "line": 38,
+              "text": "\tcp -rfd /configs/${prefix}_post_script.sh /tmp/"
+            },
+            {
+              "line": 40,
+              "text": "\trm -rf /configs/${prefix}_post_script.sh "
+            },
+            {
+              "line": 41,
+              "text": "\tchmod 755 /tmp/${prefix}_post_script.sh"
+            },
+            {
+              "line": 43,
+              "text": "\techo \"run once ${prefix}_post_script.sh >> /logs/reboot.log\""
+            },
+            {
+              "line": 46,
+              "text": "\tif [ -f \"/configs/${prefix}_post_script_count\" ];then"
+            },
+            {
+              "line": 47,
+              "text": "\t\tcount=`cat /configs/${prefix}_post_script_count|grep count|awk -F \"=\" '{print $2}'`"
+            },
+            {
+              "line": 53,
+              "text": "\t\techo \"count=$count\" > /configs/${prefix}_post_script_count"
+            },
+            {
+              "line": 54,
+              "text": "\t\techo \"run $count times ${prefix}_post_script.sh >> /logs/reboot.log\""
+            },
+            {
+              "line": 56,
+              "text": "\t\trm -rf /configs/${prefix}_post_script.sh"
+            },
+            {
+              "line": 57,
+              "text": "\t\trm -rf /configs/${prefix}_post_script_count"
+            },
+            {
+              "line": 58,
+              "text": "\t\techo \"run done the ${prefix}_post_script.sh >> /logs/reboot.log\""
+            },
+            {
+              "line": 63,
+              "text": "\techo \"run again the ${prefix}_post_script.sh >> /logs/reboot.log\""
+            }
+          ]
+        }
+      },
+      "rc_links": [
+        {
+          "name": "K95wifi_fw_mount",
+          "target": "../init.d/wifi_fw_mount"
+        },
+        {
+          "name": "K99platform",
+          "target": "../init.d/platform"
+        },
+        {
+          "name": "K99startup",
+          "target": "../init.d/startup"
+        },
+        {
+          "name": "S00startup",
+          "target": "../init.d/startup"
+        },
+        {
+          "name": "S00wifi_fw_mount",
+          "target": "../init.d/wifi_fw_mount"
+        },
+        {
+          "name": "S11platform",
+          "target": "../init.d/platform"
+        },
+        {
+          "name": "S99commit_image",
+          "target": "../init.d/commit_image"
+        }
+      ],
+      "skipped_large": []
+    },
+    {
+      "profile": "B10-K50",
+      "image": "3TN00367KJLK50",
+      "software": "KJL.K50p01",
+      "numeric": "1.2403.650",
+      "build_date": "20250904",
+      "literal_references": {},
+      "scripts": {
+        "etc/init.d/startup": {
+          "sha256": "9ffdcc996d308c11a4ed746419a0ae911fa9256c39c2dc56323f31a8001d32fd",
+          "bytes": 10829,
+          "witnesses": [
+            {
+              "line": 3,
+              "text": "START=00"
+            },
+            {
+              "line": 180,
+              "text": "    if [ -x /usr/exe/post_script.sh ]; then"
+            },
+            {
+              "line": 181,
+              "text": "        sh /usr/exe/post_script.sh mount"
+            }
+          ]
+        },
+        "etc/init.d/platform": {
+          "sha256": "22d6249b95fcfa12dc436388aad12ce590540331b3d1954643b00d2cad9bc8b3",
+          "bytes": 3643,
+          "witnesses": [
+            {
+              "line": 3,
+              "text": "START=11"
+            },
+            {
+              "line": 105,
+              "text": "post_script()"
+            },
+            {
+              "line": 108,
+              "text": "\tif [ -e /usr/exe/post_script.sh ]; then"
+            },
+            {
+              "line": 109,
+              "text": "        sh /usr/exe/post_script.sh app"
+            },
+            {
+              "line": 110,
+              "text": "        sh /usr/exe/post_script.sh driver"
+            },
+            {
+              "line": 121,
+              "text": "    post_script"
+            }
+          ]
+        },
+        "etc/init.d/wifi_fw_mount": {
+          "sha256": "e1e38be4606f70ae6bbac403370ff5f60651a201aaf2ee605e532e62e999e9fc",
+          "bytes": 19143,
+          "witnesses": [
+            {
+              "line": 16,
+              "text": "START=00"
+            }
+          ]
+        },
+        "etc/init.d/commit_image": {
+          "sha256": "aea4f31667f8e5aee815027c422f664970dec5d870265fa600b41ed262158611",
+          "bytes": 296,
+          "witnesses": [
+            {
+              "line": 6,
+              "text": "START=99"
+            },
+            {
+              "line": 11,
+              "text": "\tsleep 60 && /usr/exe/swug -c && echo \"**** commit image ****\" > /dev/console 2>&1 &"
+            },
+            {
+              "line": 12,
+              "text": "\t[ -x /configs/pre_app_boot.sh ] && sh /configs/pre_app_boot.sh &"
+            }
+          ]
+        },
+        "usr/exe/post_script.sh": {
+          "sha256": "6f1df4227776b7b38e884cb467c52bb9ccf0370ac005bfd46e9de36004bbc46a",
+          "bytes": 1773,
+          "witnesses": [
+            {
+              "line": 9,
+              "text": "\techo \"post_script.sh mount/driver/app\""
+            },
+            {
+              "line": 15,
+              "text": "if [ ! -f \"/configs/${prefix}_post_script.sh\" ];then"
+            },
+            {
+              "line": 16,
+              "text": "\techo \"the post_script.sh is not exit , do not need to do anything byebye!\""
+            },
+            {
+              "line": 20,
+              "text": "count=`cat /configs/${prefix}_post_script.sh |grep  count |awk -F \"=\" '{print $2}'`"
+            },
+            {
+              "line": 21,
+              "text": "background=`cat /configs/${prefix}_post_script.sh |grep background|awk -F \"=\" '{print $2}'`"
+            },
+            {
+              "line": 30,
+              "text": "      chmod +x /tmp/${prefix}_post_script.sh"
+            },
+            {
+              "line": 32,
+              "text": "\t\t/sbin/saferun /tmp/${prefix}_post_script.sh &"
+            },
+            {
+              "line": 34,
+              "text": "\t\t/sbin/saferun /tmp/${prefix}_post_script.sh"
+            },
+            {
+              "line": 38,
+              "text": "\tcp -rfd /configs/${prefix}_post_script.sh /tmp/"
+            },
+            {
+              "line": 40,
+              "text": "\trm -rf /configs/${prefix}_post_script.sh "
+            },
+            {
+              "line": 41,
+              "text": "\tchmod 755 /tmp/${prefix}_post_script.sh"
+            },
+            {
+              "line": 43,
+              "text": "\techo \"run once ${prefix}_post_script.sh >> /logs/reboot.log\""
+            },
+            {
+              "line": 46,
+              "text": "\tif [ -f \"/configs/${prefix}_post_script_count\" ];then"
+            },
+            {
+              "line": 47,
+              "text": "\t\tcount=`cat /configs/${prefix}_post_script_count|grep count|awk -F \"=\" '{print $2}'`"
+            },
+            {
+              "line": 53,
+              "text": "\t\techo \"count=$count\" > /configs/${prefix}_post_script_count"
+            },
+            {
+              "line": 54,
+              "text": "\t\techo \"run $count times ${prefix}_post_script.sh >> /logs/reboot.log\""
+            },
+            {
+              "line": 56,
+              "text": "\t\trm -rf /configs/${prefix}_post_script.sh"
+            },
+            {
+              "line": 57,
+              "text": "\t\trm -rf /configs/${prefix}_post_script_count"
+            },
+            {
+              "line": 58,
+              "text": "\t\techo \"run done the ${prefix}_post_script.sh >> /logs/reboot.log\""
+            },
+            {
+              "line": 63,
+              "text": "\techo \"run again the ${prefix}_post_script.sh >> /logs/reboot.log\""
+            }
+          ]
+        }
+      },
+      "rc_links": [
+        {
+          "name": "K95wifi_fw_mount",
+          "target": "../init.d/wifi_fw_mount"
+        },
+        {
+          "name": "K99platform",
+          "target": "../init.d/platform"
+        },
+        {
+          "name": "K99startup",
+          "target": "../init.d/startup"
+        },
+        {
+          "name": "S00startup",
+          "target": "../init.d/startup"
+        },
+        {
+          "name": "S00wifi_fw_mount",
+          "target": "../init.d/wifi_fw_mount"
+        },
+        {
+          "name": "S11platform",
+          "target": "../init.d/platform"
+        },
+        {
+          "name": "S99commit_image",
+          "target": "../init.d/commit_image"
+        }
+      ],
+      "skipped_large": []
+    },
+    {
+      "profile": "G6-HJL",
+      "image": "3FE49996HJLL91",
+      "software": "HJL.L91p01",
+      "numeric": "1.2404.491",
+      "build_date": "20241227",
+      "literal_references": {},
+      "scripts": {
+        "etc/init.d/startup": {
+          "sha256": "1e469b41e96b364a82313f087ccc59396bdae4292eceb5bfc3721b51ee901288",
+          "bytes": 14705,
+          "witnesses": [
+            {
+              "line": 3,
+              "text": "START=00"
+            },
+            {
+              "line": 178,
+              "text": "\tif [ -x /usr/exe/post_script.sh ]; then"
+            },
+            {
+              "line": 179,
+              "text": "\t\tsh /usr/exe/post_script.sh mount"
+            }
+          ]
+        },
+        "etc/init.d/platform": {
+          "sha256": "4563a5096d80a9ba26af5b3f24b0d609f928e28a8540446377df71540fbd2f62",
+          "bytes": 6502,
+          "witnesses": [
+            {
+              "line": 3,
+              "text": "START=11"
+            },
+            {
+              "line": 191,
+              "text": "post_script()"
+            },
+            {
+              "line": 194,
+              "text": "    if [ -e /usr/exe/post_script.sh ]; then"
+            },
+            {
+              "line": 195,
+              "text": "        sh /usr/exe/post_script.sh app"
+            },
+            {
+              "line": 196,
+              "text": "        sh /usr/exe/post_script.sh driver"
+            },
+            {
+              "line": 207,
+              "text": "\tpost_script"
+            }
+          ]
+        },
+        "etc/init.d/wifi_fw_mount": {
+          "sha256": "65cbc8b6108b4e361891b68d43c91abe344c8e3efa1ec885358e1662193907ae",
+          "bytes": 17063,
+          "witnesses": [
+            {
+              "line": 16,
+              "text": "START=00"
+            },
+            {
+              "line": 383,
+              "text": "\tif [ -e \"/configs/debug/replace_with_test.sh\" ]; then"
+            },
+            {
+              "line": 384,
+              "text": "\t\techo \"======/configs/debug/replace_with_test.sh exist======\" > /dev/console 2>&1"
+            },
+            {
+              "line": 385,
+              "text": "\t\tif [ -x \"/configs/debug/replace_with_test.sh\" ]; then"
+            },
+            {
+              "line": 386,
+              "text": "\t\t\techo \"======/configs/debug/replace_with_test.sh executed======\" > /dev/console 2>&1"
+            },
+            {
+              "line": 387,
+              "text": "\t\t\t/configs/debug/replace_with_test.sh"
+            }
+          ]
+        },
+        "etc/init.d/commit_image": {
+          "sha256": "f878f3fd98d63e67823500edc770f3232a0ae4d51b748053c9e18788f6f4f9ee",
+          "bytes": 281,
+          "witnesses": [
+            {
+              "line": 4,
+              "text": "START=99"
+            },
+            {
+              "line": 9,
+              "text": "\t# sleep 30 && /sbin/image_commit.sh && echo \"**** commit image ****\" > /dev/console 2>&1 &"
+            },
+            {
+              "line": 10,
+              "text": "\t[ -x /configs/pre_app_boot.sh ] && sh /configs/pre_app_boot.sh &"
+            }
+          ]
+        },
+        "usr/exe/post_script.sh": {
+          "sha256": "6f1df4227776b7b38e884cb467c52bb9ccf0370ac005bfd46e9de36004bbc46a",
+          "bytes": 1773,
+          "witnesses": [
+            {
+              "line": 9,
+              "text": "\techo \"post_script.sh mount/driver/app\""
+            },
+            {
+              "line": 15,
+              "text": "if [ ! -f \"/configs/${prefix}_post_script.sh\" ];then"
+            },
+            {
+              "line": 16,
+              "text": "\techo \"the post_script.sh is not exit , do not need to do anything byebye!\""
+            },
+            {
+              "line": 20,
+              "text": "count=`cat /configs/${prefix}_post_script.sh |grep  count |awk -F \"=\" '{print $2}'`"
+            },
+            {
+              "line": 21,
+              "text": "background=`cat /configs/${prefix}_post_script.sh |grep background|awk -F \"=\" '{print $2}'`"
+            },
+            {
+              "line": 30,
+              "text": "      chmod +x /tmp/${prefix}_post_script.sh"
+            },
+            {
+              "line": 32,
+              "text": "\t\t/sbin/saferun /tmp/${prefix}_post_script.sh &"
+            },
+            {
+              "line": 34,
+              "text": "\t\t/sbin/saferun /tmp/${prefix}_post_script.sh"
+            },
+            {
+              "line": 38,
+              "text": "\tcp -rfd /configs/${prefix}_post_script.sh /tmp/"
+            },
+            {
+              "line": 40,
+              "text": "\trm -rf /configs/${prefix}_post_script.sh "
+            },
+            {
+              "line": 41,
+              "text": "\tchmod 755 /tmp/${prefix}_post_script.sh"
+            },
+            {
+              "line": 43,
+              "text": "\techo \"run once ${prefix}_post_script.sh >> /logs/reboot.log\""
+            },
+            {
+              "line": 46,
+              "text": "\tif [ -f \"/configs/${prefix}_post_script_count\" ];then"
+            },
+            {
+              "line": 47,
+              "text": "\t\tcount=`cat /configs/${prefix}_post_script_count|grep count|awk -F \"=\" '{print $2}'`"
+            },
+            {
+              "line": 53,
+              "text": "\t\techo \"count=$count\" > /configs/${prefix}_post_script_count"
+            },
+            {
+              "line": 54,
+              "text": "\t\techo \"run $count times ${prefix}_post_script.sh >> /logs/reboot.log\""
+            },
+            {
+              "line": 56,
+              "text": "\t\trm -rf /configs/${prefix}_post_script.sh"
+            },
+            {
+              "line": 57,
+              "text": "\t\trm -rf /configs/${prefix}_post_script_count"
+            },
+            {
+              "line": 58,
+              "text": "\t\techo \"run done the ${prefix}_post_script.sh >> /logs/reboot.log\""
+            },
+            {
+              "line": 63,
+              "text": "\techo \"run again the ${prefix}_post_script.sh >> /logs/reboot.log\""
+            }
+          ]
+        }
+      },
+      "rc_links": [
+        {
+          "name": "K95wifi_fw_mount",
+          "target": "../init.d/wifi_fw_mount"
+        },
+        {
+          "name": "K99platform",
+          "target": "../init.d/platform"
+        },
+        {
+          "name": "K99startup",
+          "target": "../init.d/startup"
+        },
+        {
+          "name": "S00startup",
+          "target": "../init.d/startup"
+        },
+        {
+          "name": "S00wifi_fw_mount",
+          "target": "../init.d/wifi_fw_mount"
+        },
+        {
+          "name": "S11platform",
+          "target": "../init.d/platform"
+        },
+        {
+          "name": "S99commit_image",
+          "target": "../init.d/commit_image"
+        }
+      ],
+      "skipped_large": []
+    },
+    {
+      "profile": "B9-K44",
+      "image": "3TN01100JJMK44",
+      "software": "JJM.K44p01",
+      "numeric": "1.2503.544",
+      "build_date": "20251113",
+      "literal_references": {},
+      "scripts": {
+        "etc/init.d/startup": {
+          "sha256": "1aa6787e36c8364cc2208b2ef347368eade7f50c44d2e4b6130b7f4d2921a5a8",
+          "bytes": 12894,
+          "witnesses": [
+            {
+              "line": 3,
+              "text": "START=00"
+            },
+            {
+              "line": 191,
+              "text": "\tif [ -x /usr/exe/post_script.sh ]; then"
+            },
+            {
+              "line": 192,
+              "text": "\t\tsh /usr/exe/post_script.sh mount"
+            }
+          ]
+        },
+        "etc/init.d/platform": {
+          "sha256": "b146d002d6540867309f06c263bf52a13a2a99a62556f63c47a218cf4398d927",
+          "bytes": 8623,
+          "witnesses": [
+            {
+              "line": 3,
+              "text": "START=11"
+            },
+            {
+              "line": 232,
+              "text": "post_script()"
+            },
+            {
+              "line": 234,
+              "text": "\tif [ -e /usr/exe/post_script.sh ]; then"
+            },
+            {
+              "line": 235,
+              "text": "\t\tsh /usr/exe/post_script.sh app"
+            },
+            {
+              "line": 236,
+              "text": "\t\tsh /usr/exe/post_script.sh driver"
+            },
+            {
+              "line": 248,
+              "text": "\tpost_script"
+            }
+          ]
+        },
+        "etc/init.d/wifi_fw_mount": {
+          "sha256": "22a90943e676d5085963b545d0facc16a31087819a0dc96698856f55dde0cfe3",
+          "bytes": 21749,
+          "witnesses": [
+            {
+              "line": 16,
+              "text": "START=00"
+            },
+            {
+              "line": 486,
+              "text": "    if [ -e \"/configs/debug/wifi_test.sh\" ]; then"
+            },
+            {
+              "line": 487,
+              "text": "        echo \"======/configs/debug/wifi_test.sh exist======\" > /dev/console 2>&1"
+            },
+            {
+              "line": 488,
+              "text": "        if [ -x \"/configs/debug/wifi_test.sh\" ]; then"
+            },
+            {
+              "line": 489,
+              "text": "            echo \"======/configs/debug/wifi_test.sh executed======\" > /dev/console 2>&1"
+            },
+            {
+              "line": 490,
+              "text": "            /configs/debug/wifi_test.sh"
+            }
+          ]
+        },
+        "etc/init.d/commit_image": {
+          "sha256": "95d77e6b58dbb3292cead7b2464bd33be691d5779449ca8e123cc7812898b1c3",
+          "bytes": 439,
+          "witnesses": [
+            {
+              "line": 6,
+              "text": "START=99"
+            },
+            {
+              "line": 12,
+              "text": "\tsleep 60 && /usr/exe/swug -c && echo \"**** commit image ****\" > /dev/console 2>&1 &"
+            },
+            {
+              "line": 13,
+              "text": "\t[ -x /configs/pre_app_boot.sh ] && sh /configs/pre_app_boot.sh &"
+            }
+          ]
+        },
+        "usr/exe/post_script.sh": {
+          "sha256": "6f1df4227776b7b38e884cb467c52bb9ccf0370ac005bfd46e9de36004bbc46a",
+          "bytes": 1773,
+          "witnesses": [
+            {
+              "line": 9,
+              "text": "\techo \"post_script.sh mount/driver/app\""
+            },
+            {
+              "line": 15,
+              "text": "if [ ! -f \"/configs/${prefix}_post_script.sh\" ];then"
+            },
+            {
+              "line": 16,
+              "text": "\techo \"the post_script.sh is not exit , do not need to do anything byebye!\""
+            },
+            {
+              "line": 20,
+              "text": "count=`cat /configs/${prefix}_post_script.sh |grep  count |awk -F \"=\" '{print $2}'`"
+            },
+            {
+              "line": 21,
+              "text": "background=`cat /configs/${prefix}_post_script.sh |grep background|awk -F \"=\" '{print $2}'`"
+            },
+            {
+              "line": 30,
+              "text": "      chmod +x /tmp/${prefix}_post_script.sh"
+            },
+            {
+              "line": 32,
+              "text": "\t\t/sbin/saferun /tmp/${prefix}_post_script.sh &"
+            },
+            {
+              "line": 34,
+              "text": "\t\t/sbin/saferun /tmp/${prefix}_post_script.sh"
+            },
+            {
+              "line": 38,
+              "text": "\tcp -rfd /configs/${prefix}_post_script.sh /tmp/"
+            },
+            {
+              "line": 40,
+              "text": "\trm -rf /configs/${prefix}_post_script.sh "
+            },
+            {
+              "line": 41,
+              "text": "\tchmod 755 /tmp/${prefix}_post_script.sh"
+            },
+            {
+              "line": 43,
+              "text": "\techo \"run once ${prefix}_post_script.sh >> /logs/reboot.log\""
+            },
+            {
+              "line": 46,
+              "text": "\tif [ -f \"/configs/${prefix}_post_script_count\" ];then"
+            },
+            {
+              "line": 47,
+              "text": "\t\tcount=`cat /configs/${prefix}_post_script_count|grep count|awk -F \"=\" '{print $2}'`"
+            },
+            {
+              "line": 53,
+              "text": "\t\techo \"count=$count\" > /configs/${prefix}_post_script_count"
+            },
+            {
+              "line": 54,
+              "text": "\t\techo \"run $count times ${prefix}_post_script.sh >> /logs/reboot.log\""
+            },
+            {
+              "line": 56,
+              "text": "\t\trm -rf /configs/${prefix}_post_script.sh"
+            },
+            {
+              "line": 57,
+              "text": "\t\trm -rf /configs/${prefix}_post_script_count"
+            },
+            {
+              "line": 58,
+              "text": "\t\techo \"run done the ${prefix}_post_script.sh >> /logs/reboot.log\""
+            },
+            {
+              "line": 63,
+              "text": "\techo \"run again the ${prefix}_post_script.sh >> /logs/reboot.log\""
+            }
+          ]
+        }
+      },
+      "rc_links": [
+        {
+          "name": "K95wifi_fw_mount",
+          "target": "../init.d/wifi_fw_mount"
+        },
+        {
+          "name": "K99platform",
+          "target": "../init.d/platform"
+        },
+        {
+          "name": "K99startup",
+          "target": "../init.d/startup"
+        },
+        {
+          "name": "S00startup",
+          "target": "../init.d/startup"
+        },
+        {
+          "name": "S00wifi_fw_mount",
+          "target": "../init.d/wifi_fw_mount"
+        },
+        {
+          "name": "S11platform",
+          "target": "../init.d/platform"
+        },
+        {
+          "name": "S99commit_image",
+          "target": "../init.d/commit_image"
+        }
+      ],
+      "skipped_large": []
+    },
+    {
+      "profile": "G6-LJNI",
+      "image": "3FE49996LJNI17",
+      "software": "LJN.I17p05",
+      "numeric": "1.2601.517",
+      "build_date": "20260814",
+      "literal_references": {},
+      "scripts": {
+        "etc/init.d/startup": {
+          "sha256": "e5b92ac4d54afa04d64ec55228641687b334b50ac5553530f011154acba4443e",
+          "bytes": 17908,
+          "witnesses": [
+            {
+              "line": 3,
+              "text": "START=00"
+            },
+            {
+              "line": 194,
+              "text": "\tif [ -x /usr/exe/post_script.sh ]; then"
+            },
+            {
+              "line": 195,
+              "text": "\t\tsh /usr/exe/post_script.sh mount"
+            }
+          ]
+        },
+        "etc/init.d/platform": {
+          "sha256": "4563a5096d80a9ba26af5b3f24b0d609f928e28a8540446377df71540fbd2f62",
+          "bytes": 6502,
+          "witnesses": [
+            {
+              "line": 3,
+              "text": "START=11"
+            },
+            {
+              "line": 191,
+              "text": "post_script()"
+            },
+            {
+              "line": 194,
+              "text": "    if [ -e /usr/exe/post_script.sh ]; then"
+            },
+            {
+              "line": 195,
+              "text": "        sh /usr/exe/post_script.sh app"
+            },
+            {
+              "line": 196,
+              "text": "        sh /usr/exe/post_script.sh driver"
+            },
+            {
+              "line": 207,
+              "text": "\tpost_script"
+            }
+          ]
+        },
+        "etc/init.d/wifi_fw_mount": {
+          "sha256": "b7318e06f9887df8b7527a74f38c7ccf4d149dc2530d6244e620f65489d785e9",
+          "bytes": 17206,
+          "witnesses": [
+            {
+              "line": 16,
+              "text": "START=00"
+            },
+            {
+              "line": 389,
+              "text": "\tif [ -e \"/configs/debug/replace_with_test.sh\" ]; then"
+            },
+            {
+              "line": 390,
+              "text": "\t\techo \"======/configs/debug/replace_with_test.sh exist======\" > /dev/console 2>&1"
+            },
+            {
+              "line": 391,
+              "text": "\t\tif [ -x \"/configs/debug/replace_with_test.sh\" ]; then"
+            },
+            {
+              "line": 392,
+              "text": "\t\t\techo \"======/configs/debug/replace_with_test.sh executed======\" > /dev/console 2>&1"
+            },
+            {
+              "line": 393,
+              "text": "\t\t\t/configs/debug/replace_with_test.sh"
+            }
+          ]
+        },
+        "etc/init.d/commit_image": {
+          "sha256": "f878f3fd98d63e67823500edc770f3232a0ae4d51b748053c9e18788f6f4f9ee",
+          "bytes": 281,
+          "witnesses": [
+            {
+              "line": 4,
+              "text": "START=99"
+            },
+            {
+              "line": 9,
+              "text": "\t# sleep 30 && /sbin/image_commit.sh && echo \"**** commit image ****\" > /dev/console 2>&1 &"
+            },
+            {
+              "line": 10,
+              "text": "\t[ -x /configs/pre_app_boot.sh ] && sh /configs/pre_app_boot.sh &"
+            }
+          ]
+        },
+        "usr/exe/post_script.sh": {
+          "sha256": "6f1df4227776b7b38e884cb467c52bb9ccf0370ac005bfd46e9de36004bbc46a",
+          "bytes": 1773,
+          "witnesses": [
+            {
+              "line": 9,
+              "text": "\techo \"post_script.sh mount/driver/app\""
+            },
+            {
+              "line": 15,
+              "text": "if [ ! -f \"/configs/${prefix}_post_script.sh\" ];then"
+            },
+            {
+              "line": 16,
+              "text": "\techo \"the post_script.sh is not exit , do not need to do anything byebye!\""
+            },
+            {
+              "line": 20,
+              "text": "count=`cat /configs/${prefix}_post_script.sh |grep  count |awk -F \"=\" '{print $2}'`"
+            },
+            {
+              "line": 21,
+              "text": "background=`cat /configs/${prefix}_post_script.sh |grep background|awk -F \"=\" '{print $2}'`"
+            },
+            {
+              "line": 30,
+              "text": "      chmod +x /tmp/${prefix}_post_script.sh"
+            },
+            {
+              "line": 32,
+              "text": "\t\t/sbin/saferun /tmp/${prefix}_post_script.sh &"
+            },
+            {
+              "line": 34,
+              "text": "\t\t/sbin/saferun /tmp/${prefix}_post_script.sh"
+            },
+            {
+              "line": 38,
+              "text": "\tcp -rfd /configs/${prefix}_post_script.sh /tmp/"
+            },
+            {
+              "line": 40,
+              "text": "\trm -rf /configs/${prefix}_post_script.sh "
+            },
+            {
+              "line": 41,
+              "text": "\tchmod 755 /tmp/${prefix}_post_script.sh"
+            },
+            {
+              "line": 43,
+              "text": "\techo \"run once ${prefix}_post_script.sh >> /logs/reboot.log\""
+            },
+            {
+              "line": 46,
+              "text": "\tif [ -f \"/configs/${prefix}_post_script_count\" ];then"
+            },
+            {
+              "line": 47,
+              "text": "\t\tcount=`cat /configs/${prefix}_post_script_count|grep count|awk -F \"=\" '{print $2}'`"
+            },
+            {
+              "line": 53,
+              "text": "\t\techo \"count=$count\" > /configs/${prefix}_post_script_count"
+            },
+            {
+              "line": 54,
+              "text": "\t\techo \"run $count times ${prefix}_post_script.sh >> /logs/reboot.log\""
+            },
+            {
+              "line": 56,
+              "text": "\t\trm -rf /configs/${prefix}_post_script.sh"
+            },
+            {
+              "line": 57,
+              "text": "\t\trm -rf /configs/${prefix}_post_script_count"
+            },
+            {
+              "line": 58,
+              "text": "\t\techo \"run done the ${prefix}_post_script.sh >> /logs/reboot.log\""
+            },
+            {
+              "line": 63,
+              "text": "\techo \"run again the ${prefix}_post_script.sh >> /logs/reboot.log\""
+            }
+          ]
+        }
+      },
+      "rc_links": [
+        {
+          "name": "K95wifi_fw_mount",
+          "target": "../init.d/wifi_fw_mount"
+        },
+        {
+          "name": "K99platform",
+          "target": "../init.d/platform"
+        },
+        {
+          "name": "K99startup",
+          "target": "../init.d/startup"
+        },
+        {
+          "name": "S00startup",
+          "target": "../init.d/startup"
+        },
+        {
+          "name": "S00wifi_fw_mount",
+          "target": "../init.d/wifi_fw_mount"
+        },
+        {
+          "name": "S11platform",
+          "target": "../init.d/platform"
+        },
+        {
+          "name": "S99commit_image",
+          "target": "../init.d/commit_image"
+        }
+      ],
+      "skipped_large": []
+    }
+  ]
+}

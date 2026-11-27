@@ -1,0 +1,37 @@
+
+nwal_setRadioCurChannel:
+000072e4: fd7bbca9  stp x29, x30, [sp, #-0x40]!
+000072e8: c40000d0  adrp x4, #0x21000
+000072ec: 84c02891  add x4, x4, #0xa30
+000072f0: 25948152  mov w5, #0xca1
+000072f4: fd030091  mov x29, sp
+000072f8: f35301a9  stp x19, x20, [sp, #0x10]
+000072fc: 930100f0  adrp x19, #0x3a000
+00007300: 84e00391  add x4, x4, #0xf8
+00007304: e203052a  mov w2, w5
+00007308: 73ee47f9  ldr x19, [x19, #0xfd8]
+0000730c: e3000090  adrp x3, #0x23000
+00007310: 63583091  add x3, x3, #0xc16
+00007314: f40300aa  mov x20, x0
+00007318: 600240f9  ldr x0, [x19]
+0000731c: a01f00f9  str x0, [x29, #0x38]
+00007320: 000080d2  mov x0, #0
+00007324: f51300f9  str x21, [sp, #0x20]
+00007328: e0008052  mov w0, #7
+0000732c: 351c0012  and w21, w1, #0xff
+00007330: e10304aa  mov x1, x4
+00007334: f7f6ff97  bl #0x4f10 ; heuristic 0x4f10 {"x0": 7, "x1": "nwal_setRadioCurChannel", "x2": 3233, "x3": "%s, %d\n", "x4": "nwal_setRadioCurChannel", "x5": 3233}
+00007338: e103152a  mov w1, w21
+0000733c: e00314aa  mov x0, x20
+00007340: c5260094  bl #0x10e54 ; heuristic 0x10e54 {}
+00007344: a21f40f9  ldr x2, [x29, #0x38]
+00007348: 610240f9  ldr x1, [x19]
+0000734c: 410001ca  eor x1, x2, x1
+00007350: 410000b4  cbz x1, #0x7358
+00007354: b3f2ff97  bl #0x3e20 ; heuristic __stack_chk_fail@plt {}
+00007358: 1f000071  cmp w0, #0
+0000735c: f51340f9  ldr x21, [sp, #0x20]
+00007360: f35341a9  ldp x19, x20, [sp, #0x10]
+00007364: e0039f5a  csetm w0, ne
+00007368: fd7bc4a8  ldp x29, x30, [sp], #0x40
+0000736c: c0035fd6  ret 

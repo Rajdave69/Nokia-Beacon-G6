@@ -1,0 +1,73 @@
+{
+  "request_bytes": 8,
+  "fields": [
+    {
+      "offset": 0,
+      "bytes": 1,
+      "name": "channel"
+    },
+    {
+      "offset": 1,
+      "bytes": 3,
+      "name": "zeroed padding in stock CLI"
+    },
+    {
+      "offset": 4,
+      "bytes": 4,
+      "name": "little-endian bandwidth enum"
+    }
+  ],
+  "width_enum_table": [
+    20,
+    40,
+    80,
+    160,
+    -1,
+    320,
+    320
+  ],
+  "CLI_set_width_to_enum": {
+    "20": 0,
+    "40": 1,
+    "80": 2,
+    "160": 3,
+    "3201": 5,
+    "3202": 6
+  },
+  "enum4_setter": "Not selected by this stock CLI width converter; getter table labels it separately.",
+  "bands": [
+    {
+      "index": 0,
+      "branch_target": "0x76a0",
+      "label": "2.4G band"
+    },
+    {
+      "index": 1,
+      "branch_target": "0x7644",
+      "label": "5G Lower band"
+    },
+    {
+      "index": 2,
+      "branch_target": "0x7664",
+      "label": "5G High band"
+    },
+    {
+      "index": 3,
+      "branch_target": "0x7670",
+      "label": "5G All band"
+    },
+    {
+      "index": 4,
+      "branch_target": "0x767c",
+      "label": "60G band"
+    },
+    {
+      "index": 5,
+      "branch_target": "0x7688",
+      "label": "6G band"
+    }
+  ],
+  "band_note": "USSA enum/CLI band indices0..5 are different from ECD52-byte request bit selectors. Labels alone do not establish hardware support.",
+  "getter_status_note": "CLI calls ussa_getChannel then reads/prints its initialized output without checking the API return at that point.",
+  "live_setter_executed": false
+}

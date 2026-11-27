@@ -2,31 +2,33 @@
 
 ## Introduction
 
-During the Beacon G6 reverse-engineering work, one particularly useful discovery was that the stock 
-firmware already contains a development-style startup hook. If the file `/configs/debug/replace_with_test.sh`
-exists and is executable, Nokia's normal boot scripts run it during startup.
+During the Beacon G6 reverse-engineering work, one particularly useful discovery was that the stock
+firmware contains startup hooks. The [startup script system](../setup-startup-script-system/README.md)
+uses the late `/configs/pre_app_boot.sh` hook to run individual scripts from
+`/configs/debug/startup-scripts`.
 
-This early hook is present in the examined `HJL.L91` firmware, but **absent from older `IJL.J03`**, and 
-**absent from newer `25.xx` firmware. If your router runs the older or never firmware version, use the
-[common late-hook migration](../setup-startup-across-firmware-banks/README.md) after installing the payload, as explained in the persistence section.
+The stock firmware calls our dispatcher script during boot; the dispatcher then runs each task in that directory.
+This lets the Telnet task share the hook with other customizations without combining their commands in one file.
+The late caller is present in the examined Beacon G6 HomeOS 24.02 `IJL.J03p01` and 24.04 `HJL.L91p01`
+builds.
 
-That hook is useful because `/configs` is persistent UBIFS storage while the normal root filesystem is a 
+This arrangement is useful because `/configs` is persistent UBIFS storage on the examined G6, while the normal root filesystem is a 
 read-only squashfs with a RAM-backed writable overlay. A file placed only under `/usr` or `/etc` at runtime can 
-disappear after reboot, but a script kept in `/configs` survives and can re-apply development changes every time
-Linux starts.
+disappear after reboot. A script kept in `/configs` can survive and re-apply development changes when
+Linux starts, provided the firmware calls the hook and the configuration partition is retained.
 
-This tutorial uses that existing hook to launch BusyBox `telnetd` on TCP port `2323` with `/bin/sh` as its login 
+This tutorial adds a task to that system to launch BusyBox `telnetd` on TCP port `2323` with `/bin/sh` as its login 
 program.
 
 There is deliberately **no username or password prompt**. The listener is intended as a development convenience 
 on a controlled LAN.
 
-The goal is also more specific than simply “get a root shell.” The existing `ONTUSER` account on the analyzed 
+The goal is also more specific than simply “get a root shell.” The existing `ONTUSER` account on the analyzed BOQA
 firmware has UID 0 but does not use the root group as its primary group; it reports `uid=0(root) gid=102(wheel)`. 
 A process launched normally from that shell therefore inherits GID 102.
 
-The startup hook runs much earlier and can use BusyBox `start-stop-daemon -c 0:0` to request both UID 0 and GID 0 
-for `telnetd`. A shell reached through the listener consequently reports:
+The startup task can use BusyBox `start-stop-daemon -c 0:0` to request both UID 0 and GID 0 
+for `telnetd`. A shell reached through the listener should then report:
 
 ```text
 uid=0(root) gid=0(root)
@@ -35,13 +37,15 @@ uid=0(root) gid=0(root)
 
 ### What you will do
 
-You will confirm that the vendor hook exists, verify that `/configs` is persistent, check that BusyBox can 
-launch a process under UID/GID `0:0`, install the supplied hook script, reboot, connect to TCP/2323 from 
+You will set up the startup script system, verify that `/configs` is persistent, check that BusyBox can 
+launch a process under UID/GID `0:0`, install the supplied script as a startup task, reboot, connect to TCP/2323 from 
 your development machine, and confirm that the shell is running as `uid=0,gid=0`.
 
 ### What you need
 
-You need an existing privileged shell, a trusted development LAN, and the included `replace_with_test.sh`.
+- An existing privileged shell
+- The included `20-root-telnet.sh`
+- The [startup script system](../setup-startup-script-system/README.md) already set up
 
 > [!caution]
 > This configuration intentionally exposes an unauthenticated root shell. Any host that can reach TCP/2323 
@@ -49,29 +53,17 @@ can execute commands as root. Do not expose it through WAN, guest, or other untr
 
 ---
 
-## 1. Confirm that the firmware really has the hook
+## 1. Prepare the startup script system
 
-The hook is invoked by Nokia's stock `wifi_fw_mount` init script. Inspect the relevant section with:
+First follow the [startup script system tutorial](../setup-startup-script-system/README.md). It explains how
+to check the stock late caller, inspect existing hooks and install the dispatcher without overwriting one.
+If an existing hook already performs other work, review and migrate that work as described there before
+continuing.
 
-```shell
-grep -n -A12 -B3 \
-    'test.sh' \
-    /rom/etc/init.d/wifi_fw_mount
-```
-
-> [!NOTE]
-> Newer firmware (25.xx) on newer Nokia Beacon models (Beacon 9) uses `wifi_test.sh` instead. Please verify with the
-above command.  
-> Older firmware (24.02) on the Beacon G6 doesn't have this early startup hook at all. 
-
-You should see code that checks for `/configs/debug/replace_with_test.sh` and executes it when the file is 
-present and executable.
-
-This matters because the persistence technique is **not** an added init-system modification. We are using a 
-call site that already exists in the vendor firmware.
-
-For a deeper explanation of how the startup hooks and persistent storage work, see the 
-[persistent overlays writeup](../../writeups/README.md).
+When finished, `/configs/pre_app_boot.sh` should contain the dispatcher and
+`/configs/debug/startup-scripts` should be available for individual tasks. The dispatcher runs readable
+`.sh` files in that directory, so we can install the Telnet script separately. Keep an independent way into
+the router while testing: a stored task alone does not prove it will run at boot.
 
 ## 2. Confirm why `/configs` survives reboot
 
@@ -91,9 +83,10 @@ The important layout is:
 /configs  persistent UBIFS
 ```
 
-The hook script belongs in `/configs` because that is the part of this arrangement intended to survive a reboot.
+Both the dispatcher and the Telnet task belong in `/configs` because that is the part of this arrangement
+intended to survive a reboot. The following checks confirm the remaining requirements before installing the task.
 
-## 3. Confirm the two programs the hook relies on
+## 3. Confirm the two programs the Telnet task relies on
 
 The script uses BusyBox `start-stop-daemon` to choose the process credentials and BusyBox/Nokia `telnetd` 
 to provide the network shell.
@@ -111,31 +104,29 @@ root GID.
 Then locate `telnetd` with `command -v telnetd`. If that prints nothing, check `/usr/sbin/telnetd`, which 
 is the fallback path used by the supplied script.
 
-## 4. Install the persistent hook
+## 4. Install the Telnet task
 
-Transfer `replace_with_test.sh` to `/tmp/replace_with_test.root-telnet.sh` on the router.
+Transfer the included `20-root-telnet.sh` directly to
+`/configs/debug/startup-scripts/20-root-telnet.sh` on the router. The source file keeps its original
+name in this repository; the destination name identifies its purpose and gives it a `.sh` suffix for the
+dispatcher. Choose an unused filename and do not overwrite an existing task.
 
-Install it as the filename the stock boot script expects:
+After transferring it, inspect the file and check its syntax:
 
-```shell
-mkdir -p /configs/debug
-
-cp /tmp/replace_with_test.root-telnet.sh \
-   /configs/debug/replace_with_test.sh
-
-chmod 700 /configs/debug/replace_with_test.sh
+```sh
+chmod 700 /configs/debug/startup-scripts/20-root-telnet.sh
+sh -n /configs/debug/startup-scripts/20-root-telnet.sh
+cat /configs/debug/startup-scripts/20-root-telnet.sh
 sync
 ```
 
-If `/configs/debug/replace_with_test.sh` already contains Password2 or another development overlay,
-do **not** overwrite it. Merge the Telnet section into the existing script instead. The vendor provides 
-only one hook pathname, so multiple development features need to coexist in that one file.
+The dispatcher runs readable `.sh` files using `sh`; mode 700 protects the task and also allows direct invocation. The dispatcher does not require the task's execute bit.
 
 ## 5. Understand what the supplied script does
 
-Before rebooting, read it with `cat /configs/debug/replace_with_test.sh`.
+Before rebooting, read it with `cat /configs/debug/startup-scripts/20-root-telnet.sh`.
 
-The hook starts a detached shell watchdog through `start-stop-daemon -c 0:0` and returns to the boot scripts. 
+The Telnet task starts a detached shell watchdog through `start-stop-daemon -c 0:0` and returns to the boot scripts. 
 The watchdog immediately starts the listener if needed, then checks it every five seconds. It runs separately
 from `telnetd`: the examined ONT's stock Telnet stop routine uses `killall telnetd`, which can terminate the
 custom listener as well as port 23. The watchdog can recreate port 2323 afterward.
@@ -171,9 +162,12 @@ Run `sync` and `reboot`.
 Allow the router to complete Linux startup. The watchdog starts without a fixed 60-second delay, but a 
 restart or firewall reload during boot may cause a brief interruption before its next check.
 
-If you still have another shell path available, inspect `/configs/debug/telnet-root.log` and
-`/tmp/root-telnet-watchdog.log`. The latter should report the watchdog identity and `listening pid=...`. 
-The launcher return code alone is not a readiness check.
+If you still have another shell path available, inspect `/tmp/startup-scripts.log` to see whether the
+dispatcher ran the Telnet task, then inspect `/configs/debug/telnet-root.log` and
+`/tmp/root-telnet-watchdog.log`. The latter should report the watchdog identity and `listening pid=...`.
+If the task is missing from the dispatcher log, review the startup system setup; if the task ran but the
+listener is absent, check the Telnet logs and the program checks above. The launcher return code alone
+is not a readiness check.
 
 You can also confirm the firewall rule with:
 
@@ -202,18 +196,18 @@ uid=0(root) gid=0(root)
 You can also run `echo $$` to see the shell's process ID. It will be an ordinary positive userspace 
 PID, not PID 0.
 
-At this point you have confirmed all three parts of the mechanism: the persistent vendor hook ran, 
-it started `telnetd`, and `start-stop-daemon -c 0:0` gave the network shell the intended UID/GID.
+A successful connection and `id` check confirm that a listener is reachable and the shell has the intended
+UID/GID. To attribute it to this startup task, also check the dispatcher and watchdog logs after reboot;
+a listener that was already running could otherwise give the same result.
 
 ---
 
 ## Starting the hook manually without rebooting
 
-For quick testing, run `sh /configs/debug/replace_with_test.sh`. This also works when the common late-hook
-migration has deliberately made the payload non-executable. A normal invocation clears a previous temporary
+For quick testing, run `sh /configs/debug/startup-scripts/20-root-telnet.sh`. A normal invocation clears a previous temporary
 stop flag and starts the watchdog if it is not already running.
 
-A reboot remains the cleaner final test because it proves that the stock `wifi_fw_mount` hook, not your 
+A reboot remains the cleaner final test because it proves that the stock late hook and dispatcher, not your
 current interactive shell, is what starts the listener.
 
 Repeated invocations check the supervisor identity and converge on one watchdog. A stale PID file that 
@@ -238,7 +232,7 @@ iptables -I INPUT \
     -j ACCEPT
 ```
 
-If you modify the hook this way, make the corresponding `iptables -C` and removal commands include
+If you modify the Telnet task this way, make the corresponding `iptables -C` and removal commands include
 the same source subnet so that the rule remains idempotent.
 
 Do not create a WAN port-forward to this service. There is no authentication and no transport encryption.
@@ -250,7 +244,7 @@ Do not create a WAN port-forward to this service. There is no authentication and
 Stop the watchdog before stopping its daemon, otherwise it will restart the listener. With this version, use:
 
 ```sh
-sh /configs/debug/replace_with_test.sh --stop
+sh /configs/debug/startup-scripts/20-root-telnet.sh --stop
 ```
 
 This creates `/tmp/root-telnet.disabled`, signals the matching watchdog and managed daemon, and removes the
@@ -258,29 +252,14 @@ matching TCP/2323 INPUT rule. It does not run `killall telnetd` or stop the stoc
 flag lasts until reboot or until you run the hook normally again. The watchdog may take a few seconds to 
 finish stopping.
 
-To disable persistence completely, either remove the Telnet section from `/configs/debug/replace_with_test.sh` 
-or make/remove the entire hook if nothing else uses it.
+To prevent the next boot from restarting it, rename the task so it no longer ends in `.sh`:
 
-If Telnet is the only feature using the hook, the simplest full disable is:
-
-```shell
-chmod -x /configs/debug/replace_with_test.sh
+```sh
+mv /configs/debug/startup-scripts/20-root-telnet.sh /configs/debug/startup-scripts/20-root-telnet.disabled
 sync
-reboot
 ```
 
-If Password2 or another overlay also uses the same hook, edit only the Telnet block instead.
-
----
-
-### Disabling it after the common late-hook migration
-
-The chmod-x command above disables the original executable early hook. After migration, the late wrapper
-deliberately invokes the payload with `sh`, so changing that payload's execute bit no longer disables it.
-Remove only the Telnet action from a shared payload, or, if the entire payload should be disabled, rename
-it away from `/configs/debug/replace_with_test.sh` while retaining a backup. This also disables any UART
-override in the same file. Review the late wrapper and keep another access route before removing it. A 
-process already running must still be stopped separately.
+Stop the running listener separately as above. Changing only its execute bit does not disable it because the dispatcher invokes readable tasks with `sh`. Leave other tasks and the shared dispatcher in place.
 
 ---
 
@@ -302,16 +281,15 @@ That is why the Telnet shell reports both `uid=0` and `gid=0`.
 
 `telnetd` is not persistent by itself. Every reboot destroys the process.
 
-What persists is `/configs/debug/replace_with_test.sh`. During the next boot the stock firmware sees 
-that script, executes it, and the script starts a **new** `telnetd`.
+What persists is the dispatcher and the Telnet task under `/configs`. During the next boot the stock firmware runs the dispatcher, which executes the task to start a **new** `telnetd`.
 
 The full relationship is:
 
 ```text
-persistent /configs/debug/replace_with_test.sh
+stock late hook runs /configs/pre_app_boot.sh
         |
         v
-stock wifi_fw_mount init script executes it
+out dispatcher runs /configs/debug/startup-scripts/20-root-telnet.sh
         |
         v
 start-stop-daemon -c 0:0
@@ -323,20 +301,22 @@ telnetd listens on TCP/2323
 telnetd launches /bin/sh for each connection
 ```
 
-Once this distinction is clear, the startup hook becomes useful for more than Telnet: the same persistent
-script can re-apply runtime overlays such as the custom Password2 public key or `sec_cli` development 
-binary after the read-only stock root filesystem is mounted.
+The same startup system can run separate tasks for other changes, such as restoring a custom Password2
+public key or the `sec_cli` development binary after the read-only stock root filesystem is mounted.
+Those tasks have their own prerequisites and verification steps; see the
+[UART root shell tutorial](../unlock-uart-root-shell/README.MD).
 
 
 ## Persistence across firmware banks and upgrades
 
-The `telnetd` **process** and its firewall rule are ephemeral; the hook must start a new process on each boot.
-The payload under `/configs/debug/replace_with_test.sh` is on persistent UBIFS storage in the examined setup,
-but its execution is **firmware-dependent**. The early `wifi_fw_mount` caller exists on current `HJL.L91` 
-and is **absent** from older `IJL.J03`. Both known banks instead contain the later `/configs/pre_app_boot.sh`
-caller. For operation on either known bank, first finish the original setup, then follow the 
-[shared late-hook migration](../setup-startup-across-firmware-banks/README.md).
+The `telnetd` **process** and its firewall rule are ephemeral; the task must start a new process on each boot.
+The dispatcher and task are stored under persistent `/configs`, but their execution is **firmware-dependent**.
+The examined Beacon G6 HomeOS 24.02 and 24.04 builds both contain the late `/configs/pre_app_boot.sh`
+caller. The dispatcher and its cross-bank behavior have not yet been live-tested. Check the listener,
+firewall and client connection after each boot, and review the [startup system tutorial](../setup-startup-script-system/README.md)
+before changing banks.
 
-That migration runs the existing payload with `sh`, deliberately sets its permissions to mode `600` so the HJL early executable test no longer invokes it, and installs an executable late wrapper. **Do not run `chmod 700 /configs/debug/replace_with_test.sh` after migrating**, and do not assume `chmod -x` will disable it. The actual listener, runtime firewall, and authentication/reachability need separate validation after each boot.
-
-A firmware-bank switch alone need not erase `/configs` on these two devices because their saved `cfg_partition` points to the same `rootfs_data1`, but an upgrade may format that data partition, and reset/migration paths can delete custom files. Even if files survive, the new firmware may not execute their hook. This is **not a guaranteed persistent service** across arbitrary upgrades, nor a safe configuration for any untrusted network.
+A firmware-bank switch alone need not erase `/configs` on the examined devices because their saved
+`cfg_partition` points to the same `rootfs_data1`, but an upgrade may format that data partition, and
+reset or migration paths can delete custom files. Even if files survive, new firmware may not execute
+the hook. Keep backups and an independent access route.

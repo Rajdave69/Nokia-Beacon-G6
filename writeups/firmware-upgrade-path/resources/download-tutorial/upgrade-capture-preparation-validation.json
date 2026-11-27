@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-21",
+  "scope": "Prepared only, no combined monitor activated",
+  "offline_tests": 10,
+  "live_actions": [
+    "read-only status/environment/hash baselines",
+    "restored CWMP on second target and OTA on first",
+    "restored absent /tmp/tr069client_enabled start condition on second target"
+  ],
+  "no_monitor_started": true,
+  "no_external_firmware_query_or_download": true,
+  "limitations": [
+    "Combined pcap pipeline and cleanup not live tested",
+    "Packet loss, TLS uploads and transient staging can defeat capture",
+    "Raw flash backups were not newly acquired; baseline contains env text and hashes"
+  ],
+  "source_sha256": {
+    "tutorials/download-firmware-without-installing/watch-upgrade.py": "9deb4dd80607198c46307e04bf749ffdf938da6c7301b8dcd745466c0761d9dd",
+    "tutorials/download-firmware-without-installing/prepare-upgrade-capture.py": "518a6eaea8869d404d8cb02c1e764c963f1dd9417880966a771c2bad8817620f",
+    "writeups/firmware-upgrade-path/resources/download-tutorial/test-watch-upgrade.py": "dd9771d80c1ffa4d12960f1978bc2b5f68bd41ba552a5ae929a28d7ccb064431"
+  },
+  "no_boot_variable_or_firmware_partition_write": true,
+  "configuration_persisted": true
+}

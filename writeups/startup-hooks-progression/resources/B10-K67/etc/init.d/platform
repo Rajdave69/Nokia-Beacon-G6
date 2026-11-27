@@ -1,0 +1,126 @@
+#!/bin/sh /etc/rc.common
+
+START=11
+STOP=99
+
+. /usr/exe/varset.sh
+
+load_EXTFS_allocate_handler() {
+	if [ -e /lib/modules/5.4.164/extfs_drv.ko ]; then
+		#allocate SECURITY offset at 7th block, BOSA_OFFSET at 10th block
+		ERASE_SIZE=$(cat /proc/mtd | grep extfs | cut -d " " -f3)
+		if [ "$ERASE_SIZE" = "00040000" ]; then
+			SECURITY_OFFSET=1572864     #1572864 ==> 6*256*1024, 256K/block for g2426ga flash
+		else
+			SECURITY_OFFSET=786432      #786432 ==> 6*128*1024, 128K/block for other mtk flash
+		fi
+		/usr/sbin/extfstool newitem SECURITY $SECURITY_OFFSET
+	fi
+}
+
+ethernet_init()
+{
+    mac0=$(ritool get MACAddress | cut -d: -f2 | cut -d" " -f2)
+    newMac0=$(( (0x${mac0} + 6) % 256 ))
+
+    enetNum=$(hcfgtool get ENET.NUMS)
+    for i in $(seq 1 $enetNum)
+    do
+        mac1=$(ritool get MACAddress | cut -d: -f3)
+        mac2=$(ritool get MACAddress | cut -d: -f4)
+        mac3=$(ritool get MACAddress | cut -d: -f5)
+        mac4=$(ritool get MACAddress | cut -d: -f6)
+        mac5=$(ritool get MACAddress | cut -d: -f7)
+
+        newMac5=$(( (0x${mac5} + $i) % 256 ))
+        carry=$(( (0x${mac5} + $i) / 256 ))
+
+        newMac4=$(( (0x${mac4} + $carry) % 256 ))
+        carry=$(( (0x${mac4} + $carry) / 256 ))
+
+        newMac3=$(( (0x${mac3} + $carry) % 256 ))
+        carry=$(( (0x${mac3} + $carry) / 256 ))
+
+        newMac2=$(( (0x${mac2} + $carry) % 256 ))
+        carry=$(( (0x${mac2} + $carry) / 256 ))
+
+        newMac1=$(( (0x${mac1} + $carry) % 256 ))
+        carry=$(( (0x${mac1} + $carry) / 256 ))
+
+        if [ $carry != 0 ]; then
+            logger "New mac error basing on MAC:$(ritool get MACAddress)"
+        fi
+
+        index=$(($i - 1))
+        newMac=$(printf "%02X:%02X:%02X:%02X:%02X:%02X" $newMac0 $newMac1 $newMac2 $newMac3 $newMac4 $newMac5)
+        ifconfig eth$index down
+        ifconfig eth$index hw ether $newMac
+        ifconfig eth$index up
+	if [ $index != 0 ]; then
+#Disabling GRO on LAN intf, For PPPoE WAN case applicable only for SFE mode
+		ethtool -K eth$index gro off 
+	fi
+    done
+}
+
+network_init()
+{
+	ethernet_init
+	OnuType=`ritool dump | grep  Mnemonic: | cut -d: -f2`
+	if [ "$OnuType" == " Beacon 10" ]; then
+		uci del network.lan.ifname
+		uci add_list network.lan.ifname='eth1'
+		uci add_list network.lan.ifname='eth2'
+		uci add_list network.lan.ifname='eth3'
+		uci add_list network.lan.ifname='nva0'
+		uci add_list network.lan.ifname='ecd0'
+
+		uci get network.forwan
+        	if [ '$?' != '0' ];then
+                	uci set network.forwan=interface
+                	uci set network.forwan.ifname='eth0'
+                	uci set network.forwan.force_link='1'
+        	fi
+	fi
+	uci set network.lan.macaddr=`ritool get MACAddress | cut -d" " -f2`
+	uci set network.lan.stp='1'
+	uci commit network
+}
+
+kmsg_init() {
+	if [ -e /logs/reboot.log ]; then
+		filesize=$(cat /logs/reboot.log | wc -c)
+		if [ $filesize -gt 460800 ]; then
+			[ -e /logs/reboot.log.tar.gz ] && rm /logs/reboot.log.tar.gz
+			cd /logs; mv -f reboot.log reboot.bak ; tar zcvf reboot.log.tar.gz  reboot.bak; cd -
+			rm /logs/reboot.bak
+			/bin/cat /etc/buildinfo |tee -a /logs/reboot.log &>/dev/console
+		fi
+	fi
+	if [ -e /lib/modules/*/kmsg.ko ]; then
+		[ -d /sys/firmware/devicetree/base/reserved-memory/kmsg_collect@0x55B00000 ] && insmod /lib/modules/*/kmsg.ko
+	fi
+}
+
+post_script()
+{
+    
+	if [ -e /usr/exe/post_script.sh ]; then
+        sh /usr/exe/post_script.sh app
+        sh /usr/exe/post_script.sh driver
+    fi
+}
+
+
+start() {
+	insmod /lib/modules/5.4.164/nandri.ko
+	insmod /lib/modules/5.4.164/hcfg-core.ko
+	load_EXTFS_allocate_handler
+	network_init
+#	kmsg_init
+    post_script
+}
+
+stop() {
+	echo 3 >/proc/sys/vm/drop_caches
+}

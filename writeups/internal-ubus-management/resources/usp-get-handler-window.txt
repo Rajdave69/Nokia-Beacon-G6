@@ -1,0 +1,81 @@
+0040fbc0: fd7bb9a9  stp x29, x30, [sp, #-0x70]!
+0040fbc4: e00304aa  mov x0, x4
+0040fbc8: fd030091  mov x29, sp
+0040fbcc: f35301a9  stp x19, x20, [sp, #0x10]
+0040fbd0: f40304aa  mov x20, x4
+0040fbd4: f55b02a9  stp x21, x22, [sp, #0x20]
+0040fbd8: f71b00f9  str x23, [sp, #0x30]
+0040fbdc: f70302aa  mov x23, x2
+0040fbe0: bfff04a9  stp xzr, xzr, [x29, #0x48]
+0040fbe4: bfff05a9  stp xzr, xzr, [x29, #0x58]
+0040fbe8: bf3700f9  str xzr, [x29, #0x68]
+0040fbec: dcfeff97  bl #0x40f75c ; heuristic 0x40f75c {}
+0040fbf0: 930000d0  adrp x19, #0x421000
+0040fbf4: 65223391  add x5, x19, #0xcc8
+0040fbf8: e403002a  mov w4, w0
+0040fbfc: 83120091  add x3, x20, #4
+0040fc00: a2230191  add x2, x29, #0x48
+0040fc04: a1008052  mov w1, #5
+0040fc08: a0000291  add x0, x5, #0x80
+0040fc0c: 31d0ff97  bl #0x403cd0 ; heuristic blobmsg_parse@plt {"x0": 4332872, "x1": 5, "x5": 4332744}
+0040fc10: a02740f9  ldr x0, [x29, #0x48]
+0040fc14: 600600b4  cbz x0, #0x40fce0
+0040fc18: 04ffff97  bl #0x40f828 ; heuristic 0x40f828 {}
+0040fc1c: f60300aa  mov x22, x0
+0040fc20: a02f40f9  ldr x0, [x29, #0x58]
+0040fc24: 200300b4  cbz x0, #0x40fc88
+0040fc28: f9feff97  bl #0x40f80c ; heuristic 0x40f80c {}
+0040fc2c: f503002a  mov w21, w0
+0040fc30: 73223391  add x19, x19, #0xcc8
+0040fc34: 820000f0  adrp x2, #0x422000
+0040fc38: 42e01591  add x2, x2, #0x578
+0040fc3c: e403152a  mov w4, w21
+0040fc40: 63420391  add x3, x19, #0xd0
+0040fc44: 01008052  mov w1, #0
+0040fc48: c0008052  mov w0, #6
+0040fc4c: 39cfff97  bl #0x403930 ; heuristic __syslog_chk@plt {"x0": 6, "x1": 0, "x2": "%s, maxdepth=%d\n", "x3": "nuspd_get"}
+0040fc50: d60400b4  cbz x22, #0x40fce8
+0040fc54: 000280d2  mov x0, #0x10
+0040fc58: 4ed0ff97  bl #0x403d90 ; heuristic malloc@plt {"x0": 16}
+0040fc5c: f30300aa  mov x19, x0
+0040fc60: 000100b4  cbz x0, #0x40fc80
+0040fc64: 734e00a9  stp x19, x19, [x19]
+0040fc68: 004580d2  mov x0, #0x228
+0040fc6c: 49d0ff97  bl #0x403d90 ; heuristic malloc@plt {"x0": 552}
+0040fc70: f40300aa  mov x20, x0
+0040fc74: e00000b5  cbnz x0, #0x40fc90
+0040fc78: e00313aa  mov x0, x19
+0040fc7c: 9dd1ff97  bl #0x4042f0 ; heuristic free@plt {}
+0040fc80: 20018052  mov w0, #9
+0040fc84: 12000014  b #0x40fccc
+0040fc88: 15088052  mov w21, #0x40
+0040fc8c: e9ffff17  b #0x40fc30
+0040fc90: 024580d2  mov x2, #0x228
+0040fc94: 01008052  mov w1, #0
+0040fc98: b2cfff97  bl #0x403b60 ; heuristic memset@plt {"x0": 9, "x1": 0, "x2": 552}
+0040fc9c: e23f80d2  mov x2, #0x1ff
+0040fca0: e10316aa  mov x1, x22
+0040fca4: 80420091  add x0, x20, #0x10
+0040fca8: bad0ff97  bl #0x403f90 ; heuristic strncpy@plt {"x2": 511}
+0040fcac: 745200a9  stp x20, x20, [x19]
+0040fcb0: e30313aa  mov x3, x19
+0040fcb4: 934e00a9  stp x19, x19, [x20]
+0040fcb8: 62008052  mov w2, #3
+0040fcbc: 951e02b9  str w21, [x20, #0x21c]
+0040fcc0: 21008052  mov w1, #1
+0040fcc4: e00317aa  mov x0, x23
+0040fcc8: fafeff97  bl #0x40f8b0 ; heuristic 0x40f8b0 {"x1": 1, "x2": 3}
+0040fccc: f35341a9  ldp x19, x20, [sp, #0x10]
+0040fcd0: f55b42a9  ldp x21, x22, [sp, #0x20]
+0040fcd4: f71b40f9  ldr x23, [sp, #0x30]
+0040fcd8: fd7bc7a8  ldp x29, x30, [sp], #0x70
+0040fcdc: c0035fd6  ret 
+0040fce0: 40008052  mov w0, #2
+0040fce4: faffff17  b #0x40fccc
+0040fce8: 00008052  mov w0, #0
+0040fcec: f8ffff17  b #0x40fccc
+0040fcf0: e00302aa  mov x0, x2
+0040fcf4: 030080d2  mov x3, #0
+0040fcf8: 42008052  mov w2, #2
+0040fcfc: 21008052  mov w1, #1
+0040fd00: ecfeff17  b #0x40f8b0

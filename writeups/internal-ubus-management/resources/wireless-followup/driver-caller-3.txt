@@ -1,0 +1,56 @@
+004556f8: ed030054  b.le #0x455774
+004556fc: 08ec45f9  ldr x8, [x0, #0xbd8]
+00455700: bc230291  add x28, x29, #0x88
+00455704: d70000b0  adrp x23, #0x46e000
+00455708: db0000d0  adrp x27, #0x46f000
+0045570c: 880000b5  cbnz x8, #0x45571c
+00455710: 600100d0  adrp x0, #0x483000
+00455714: 00f847f9  ldr x0, [x0, #0xff0]
+00455718: 080040f9  ldr x8, [x0]
+0045571c: a83700f9  str x8, [x29, #0x68]
+00455720: 000080d2  mov x0, #0
+00455724: 93bafe97  bl #0x404170 ; heuristic time@plt {"x0": 0}
+00455728: a04700f9  str x0, [x29, #0x88]
+0045572c: e0031caa  mov x0, x28
+00455730: 38b9fe97  bl #0x403c10 ; heuristic ctime@plt {}
+00455734: a83740f9  ldr x8, [x29, #0x68]
+00455738: 61000090  adrp x1, #0x461000
+0045573c: e20300aa  mov x2, x0
+00455740: e5c23391  add x5, x23, #0xcf0
+00455744: c00000f0  adrp x0, #0x470000
+00455748: 236c0c91  add x3, x1, #0x31b
+0045574c: e703182a  mov w7, w24
+00455750: 015c0d91  add x1, x0, #0x357
+00455754: 46ae8052  mov w6, #0x572
+00455758: a5c00991  add x5, x5, #0x270
+0045575c: 64870a91  add x4, x27, #0x2a1
+00455760: e00308aa  mov x0, x8
+00455764: 0bb9fe97  bl #0x403b90 ; heuristic fprintf@plt {"x1": "USSA > %.19s | %-7s | %-15s | %s:%d |  ussa get channel paramerters, band=%d\n", "x3": "DEBUG", "x4": "ussa_api.c", "x5": "ussa_getChannel", "x6": 1394}
+00455768: 607a47f9  ldr x0, [x19, #0xef0]
+0045576c: 00ec45f9  ldr x0, [x0, #0xbd8]
+00455770: 70bafe97  bl #0x404130 ; heuristic fflush@plt {}
+00455774: e0008052  mov w0, #7
+00455778: a1030591  add x1, x29, #0x140
+0045577c: 200700b9  str w0, [x25, #4]
+00455780: 00918052  mov w0, #0x488
+00455784: 3f030039  strb wzr, [x25]
+00455788: b56a209b  smaddl x21, w21, w0, x26
+0045578c: 3fcc13b8  str wzr, [x1, #-0xc4]!
+00455790: b5e20591  add x21, x21, #0x178
+00455794: e00315aa  mov x0, x21
+00455798: c2bafe97  bl #0x4042a0 ; heuristic nwal_getRadioCurChannel@plt {}
+0045579c: e10316aa  mov x1, x22
+004557a0: f803002a  mov w24, w0
+004557a4: 80a63f91  add x0, x20, #0xfe9
+004557a8: 222d0094  bl #0x460c30 ; heuristic 0x460c30 {}
+004557ac: c0020035  cbnz w0, #0x455804
+004557b0: a07b40f9  ldr x0, [x29, #0xf0]
+004557b4: 1f0044f1  cmp x0, #0x100, lsl #12
+004557b8: 6d020054  b.le #0x455804
+004557bc: 607a47f9  ldr x0, [x19, #0xef0]
+004557c0: 00ec45f9  ldr x0, [x0, #0xbd8]
+004557c4: 400000b4  cbz x0, #0x4557cc
+004557c8: 36b9fe97  bl #0x403ca0 ; heuristic fclose@plt {}
+004557cc: 61000090  adrp x1, #0x461000
+004557d0: 21600091  add x1, x1, #0x18
+004557d4: 97a63f91  add x23, x20, #0xfe9

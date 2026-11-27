@@ -1,5 +1,5 @@
 /*
- * Nokia Beacon G6 EXT_BOOT_PWD updater.
+ * Nokia AArch64 EXT_BOOT_PWD updater (glibc and musl builds).
  *
  * Usage on the router:
  *   ./set_ext_boot_pwd <expected-current-12-char-verifier> <new-12-char-verifier>
@@ -34,7 +34,6 @@ static const char backup_path[] = "/configs/security-before-uboot-password-chang
 static long sc1(long n,long a){register long x8 __asm__("x8")=n;register long x0 __asm__("x0")=a;__asm__ volatile("svc 0":"+r"(x0):"r"(x8):"memory");return x0;}
 static long sc3(long n,long a,long b,long c){register long x8 __asm__("x8")=n;register long x0 __asm__("x0")=a;register long x1 __asm__("x1")=b;register long x2 __asm__("x2")=c;__asm__ volatile("svc 0":"+r"(x0):"r"(x8),"r"(x1),"r"(x2):"memory");return x0;}
 static long sc4(long n,long a,long b,long c,long d){register long x8 __asm__("x8")=n;register long x0 __asm__("x0")=a;register long x1 __asm__("x1")=b;register long x2 __asm__("x2")=c;register long x3 __asm__("x3")=d;__asm__ volatile("svc 0":"+r"(x0):"r"(x8),"r"(x1),"r"(x2),"r"(x3):"memory");return x0;}
-static void ex(int c){register long x8 __asm__("x8")=93;register long x0 __asm__("x0")=c;__asm__ volatile("svc 0"::"r"(x8),"r"(x0):"memory");for(;;){}}
 static size_t sl(const char*s){size_t n=0;while(s&&s[n])n++;return n;}
 static int eq(const char*a,const char*b){while(*a&&*b&&*a==*b){a++;b++;}return *a==*b;}
 static void wrfd(int fd,const char*s){sc3(64,fd,(long)s,(long)sl(s));}
@@ -122,4 +121,4 @@ static int mainx(long argc,char **argv){
 }
 
 __attribute__((used,noinline)) int start_c(long *sp){long argc=sp[0];char **argv=(char**)&sp[1];return mainx(argc,argv);}
-__attribute__((naked)) void _start(void){__asm__ volatile("mov x0, sp\nbl start_c\nmov x8, #93\nsvc #0\n");}
+__asm__(".text\n.global _start\n.type _start, %function\n_start:\nmov x0, sp\nbl start_c\nmov x8, #93\nsvc #0\n.size _start, .-_start\n");

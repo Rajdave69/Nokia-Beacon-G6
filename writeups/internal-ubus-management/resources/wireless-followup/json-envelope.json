@@ -1,0 +1,20 @@
+{
+  "outer_input": {
+    "inJsonMsg": "JSON-encoded string containing api and in"
+  },
+  "inner_request": {
+    "api": "<registered method>",
+    "in": {}
+  },
+  "outer_output": [
+    "return",
+    "outJsonMsg"
+  ],
+  "inner_reply": [
+    "api",
+    "out",
+    "ret"
+  ],
+  "routing": "apps/wan wrapper ->rcsd_ndk_sync_invoke ->registered interface ndkInvoke callback ->rjson_process_ndk_method; app registration and shared router retained.",
+  "note": "No NDK JSON request invoked; method-specific fields/permission/persistence remain unverified. Do not decode this n_bus descriptor as struct ubus_method."
+}

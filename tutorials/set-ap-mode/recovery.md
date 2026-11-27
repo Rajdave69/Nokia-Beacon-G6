@@ -52,9 +52,9 @@ Leave the rewind marker in place until both management access and client forward
 
 Keep the ONT on the LAN jack that works. A direct `brctl addif br-lan veip0` briefly added the interface in a live G6 test, but the laptop never had reliable connectivity. It showed an address once, could not reach the Beacon, and later received no address. The removal command failed until the interface was added again. Use an Ethernet switch on the working LAN if you need more ports.
 
-The stock WAN path manages Cortina VLAN forwarding as well as Linux bridge membership. Saving `veip0` in UCI or repeatedly adding it to the bridge does not resolve the data path. The exact event that detached it was not captured. [WAN interface notes](../../writeups/uplink-vlan-firewall/README.md#why-adding-veip0-did-not-convert-the-wan-jack) · [Wired AP roaming](../../writeups/wired-ap-roaming/README.md).
+The stock WAN path manages Cortina VLAN forwarding as well as Linux bridge membership. Saving `veip0` in UCI or repeatedly adding it to the bridge does not resolve the data path. The exact event that detached it was not captured. [WAN interface notes](../../writeups/wan-port-as-lan/README.md#why-bridge-membership-was-insufficient) · [Wired AP roaming](../../writeups/wired-ap-roaming/README.md).
 
-For a lab test with UART, see the [netifd-managed WAN-jack procedure](../../writeups/uplink-vlan-firewall/resources/ap-mode/wan-jack-follow-up.md). It uses runtime bridge membership and includes rollback and tests for actual forwarding.
+For a lab test with UART, see the [netifd-managed WAN-jack procedure](../../writeups/wan-port-as-lan/resources/investigation.md). It uses runtime bridge membership and includes rollback and tests for actual forwarding.
 
 
 ## AP mode: return to RGW

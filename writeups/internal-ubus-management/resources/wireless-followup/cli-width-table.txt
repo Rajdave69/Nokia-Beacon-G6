@@ -1,0 +1,22 @@
+00007280: fd7bbea9  stp x29, x30, [sp, #-0x20]!
+00007284: a10000f0  adrp x1, #0x1e000
+00007288: 1f180071  cmp w0, #6
+0000728c: fd030091  mov x29, sp
+00007290: 22d847f9  ldr x2, [x1, #0xfb0]
+00007294: 430040f9  ldr x3, [x2]
+00007298: a30f00f9  str x3, [x29, #0x18]
+0000729c: 030080d2  mov x3, #0
+000072a0: 48010054  b.hi #0x72c8
+000072a4: 220000d0  adrp x2, #0xd000
+000072a8: 42e00e91  add x2, x2, #0x3b8
+000072ac: 4058e078  ldrsh w0, [x2, w0, uxtw #1]
+000072b0: 21d847f9  ldr x1, [x1, #0xfb0]
+000072b4: a20f40f9  ldr x2, [x29, #0x18]
+000072b8: 210040f9  ldr x1, [x1]
+000072bc: 410001ca  eor x1, x2, x1
+000072c0: 810000b4  cbz x1, #0x72d0
+000072c4: 4fecff97  bl #0x2400 ; heuristic __stack_chk_fail@plt {"x3": 0}
+000072c8: 00008012  mov w0, #-1
+000072cc: f9ffff17  b #0x72b0
+000072d0: fd7bc2a8  ldp x29, x30, [sp], #0x20
+000072d4: c0035fd6  ret 

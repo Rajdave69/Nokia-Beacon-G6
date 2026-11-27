@@ -1,0 +1,56 @@
+00414a68: 617a47f9  ldr x1, [x19, #0xef0]
+00414a6c: 20ec05f9  str x0, [x1, #0xbd8]
+00414a70: 607a47f9  ldr x0, [x19, #0xef0]
+00414a74: 01f04bb9  ldr w1, [x0, #0xbf0]
+00414a78: 3f140071  cmp w1, #5
+00414a7c: 2d040054  b.le #0x414b00
+00414a80: 08ec45f9  ldr x8, [x0, #0xbd8]
+00414a84: bc830291  add x28, x29, #0xa0
+00414a88: 760200f0  adrp x22, #0x463000
+00414a8c: 9b020090  adrp x27, #0x464000
+00414a90: 880000b5  cbnz x8, #0x414aa0
+00414a94: 600300f0  adrp x0, #0x483000
+00414a98: 00f847f9  ldr x0, [x0, #0xff0]
+00414a9c: 080040f9  ldr x8, [x0]
+00414aa0: a84700f9  str x8, [x29, #0x88]
+00414aa4: 000080d2  mov x0, #0
+00414aa8: b2bdff97  bl #0x404170 ; heuristic time@plt {"x0": 0}
+00414aac: a05300f9  str x0, [x29, #0xa0]
+00414ab0: e0031caa  mov x0, x28
+00414ab4: 57bcff97  bl #0x403c10 ; heuristic ctime@plt {}
+00414ab8: a84740f9  ldr x8, [x29, #0x88]
+00414abc: 610200b0  adrp x1, #0x461000
+00414ac0: f90300b9  str w25, [sp]
+00414ac4: e20300aa  mov x2, x0
+00414ac8: f80b00b9  str w24, [sp, #8]
+00414acc: 80020090  adrp x0, #0x464000
+00414ad0: c5421591  add x5, x22, #0x550
+00414ad4: 23740591  add x3, x1, #0x15d
+00414ad8: e7031a2a  mov w7, w26
+00414adc: 01f03d91  add x1, x0, #0xf7c
+00414ae0: a69e8152  mov w6, #0xcf5
+00414ae4: a5a00691  add x5, x5, #0x1a8
+00414ae8: 64530491  add x4, x27, #0x114
+00414aec: e00308aa  mov x0, x8
+00414af0: 28bcff97  bl #0x403b90 ; heuristic fprintf@plt {"x1": "USSA > %.19s | %-7s | %-15s | %s:%d |  band %d current channel[%d] is invaild for target bandwidth[%d] !!! \n", "x3": "INFO", "x4": "source/ussa_scan.c", "x5": "ussa_check_current_channel_is_invaild", "x6": 3317}
+00414af4: 607a47f9  ldr x0, [x19, #0xef0]
+00414af8: 00ec45f9  ldr x0, [x0, #0xbd8]
+00414afc: 8dbdff97  bl #0x404130 ; heuristic fflush@plt {}
+00414b00: 81625039  ldrb w1, [x20, #0x418]
+00414b04: 80e20591  add x0, x20, #0x178
+00414b08: 16bcff97  bl #0x403b60 ; heuristic nwal_setRadioCurChannel@plt {}
+00414b0c: 800e42f9  ldr x0, [x20, #0x418]
+00414b10: e100c0d2  mov x1, #0x700000000
+00414b14: 009c6092  and x0, x0, #0xffffffff000000ff
+00414b18: 1f0001eb  cmp x0, x1
+00414b1c: 00370054  b.eq #0x4151fc
+00414b20: 811e44b9  ldr w1, [x20, #0x41c]
+00414b24: 760200f0  adrp x22, #0x463000
+00414b28: c0421591  add x0, x22, #0x550
+00414b2c: 82625039  ldrb w2, [x20, #0x418]
+00414b30: 00400791  add x0, x0, #0x1d0
+00414b34: 99e20591  add x25, x20, #0x178
+00414b38: 017861b8  ldr w1, [x0, x1, lsl #2]
+00414b3c: e00319aa  mov x0, x25
+00414b40: b4bbff97  bl #0x403a10 ; heuristic nwal_setRadioChanSpec@plt {}
+00414b44: f803002a  mov w24, w0

@@ -1,0 +1,49 @@
+0043c290: fd7bbca9  stp x29, x30, [sp, #-0x40]!
+0043c294: c0698052  mov w0, #0x34e
+0043c298: fd030091  mov x29, sp
+0043c29c: f35301a9  stp x19, x20, [sp, #0x10]
+0043c2a0: f40302aa  mov x20, x2
+0043c2a4: f55b02a9  stp x21, x22, [sp, #0x20]
+0043c2a8: f60301aa  mov x22, x1
+0043c2ac: d3000090  adrp x19, #0x454000
+0043c2b0: 61220391  add x1, x19, #0xc8
+0043c2b4: f50303aa  mov x21, x3
+0043c2b8: 21c01091  add x1, x1, #0x430
+0043c2bc: c20000b0  adrp x2, #0x455000
+0043c2c0: 42c42a91  add x2, x2, #0xab1
+0043c2c4: 2b22ff97  bl #0x404b70 ; heuristic nbusLogInfoReal@plt {"x0": 846, "x1": "apps_ndk_sync_invoke_handler", "x2": "entering apps_ndk_sync_invoke_handler \n"}
+0043c2c8: a2c30091  add x2, x29, #0x30
+0043c2cc: c10000b0  adrp x1, #0x455000
+0043c2d0: 21642b91  add x1, x1, #0xad9
+0043c2d4: e00316aa  mov x0, x22
+0043c2d8: 3222ff97  bl #0x404ba0 ; heuristic n_bus_ReadParcelStr@plt {"x1": "inJsonMsg"}
+0043c2dc: a01b40f9  ldr x0, [x29, #0x30]
+0043c2e0: a1e30091  add x1, x29, #0x38
+0043c2e4: 6af4ff97  bl #0x43948c ; heuristic 0x43948c {}
+0043c2e8: e203002a  mov w2, w0
+0043c2ec: 21008052  mov w1, #1
+0043c2f0: a1020039  strb w1, [x21]
+0043c2f4: e00314aa  mov x0, x20
+0043c2f8: 210000d0  adrp x1, #0x442000
+0043c2fc: 219c0691  add x1, x1, #0x1a7
+0043c300: 1823ff97  bl #0x404f60 ; heuristic n_bus_WriteParcelInt32@plt {"x1": "return"}
+0043c304: a21f40f9  ldr x2, [x29, #0x38]
+0043c308: e20000b4  cbz x2, #0x43c324
+0043c30c: c10000b0  adrp x1, #0x455000
+0043c310: 218c2b91  add x1, x1, #0xae3
+0043c314: e00314aa  mov x0, x20
+0043c318: 0622ff97  bl #0x404b30 ; heuristic n_bus_WriteParcelStr@plt {"x1": "outJsonMsg"}
+0043c31c: a01f40f9  ldr x0, [x29, #0x38]
+0043c320: e823ff97  bl #0x4052c0 ; heuristic free@plt {}
+0043c324: 73220391  add x19, x19, #0xc8
+0043c328: 606b8052  mov w0, #0x35b
+0043c32c: 61c21091  add x1, x19, #0x430
+0043c330: c20000b0  adrp x2, #0x455000
+0043c334: 42b82b91  add x2, x2, #0xaee
+0043c338: 0e22ff97  bl #0x404b70 ; heuristic nbusLogInfoReal@plt {"x0": 859, "x1": "apps_ndk_sync_invoke_handler", "x2": "exit apps_ndk_sync_invoke_handler \n"}
+0043c33c: f35341a9  ldp x19, x20, [sp, #0x10]
+0043c340: f55b42a9  ldp x21, x22, [sp, #0x20]
+0043c344: fd7bc4a8  ldp x29, x30, [sp], #0x40
+0043c348: c0035fd6  ret 
+0043c34c: ff830dd1  sub sp, sp, #0x360
+0043c350: 80708052  mov w0, #0x384

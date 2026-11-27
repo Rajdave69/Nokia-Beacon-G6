@@ -1,0 +1,144 @@
+
+ussa_setChannel:
+0000a300: fd7bb2a9  stp x29, x30, [sp, #-0xe0]!
+0000a304: 220000f0  adrp x2, #0x11000
+0000a308: 42782691  add x2, x2, #0x99e
+0000a30c: fd030091  mov x29, sp
+0000a310: f55b02a9  stp x21, x22, [sp, #0x20]
+0000a314: d50000b0  adrp x21, #0x23000
+0000a318: f35301a9  stp x19, x20, [sp, #0x10]
+0000a31c: f303002a  mov w19, w0
+0000a320: a0f647f9  ldr x0, [x21, #0xfe8]
+0000a324: 360000b0  adrp x22, #0xf000
+0000a328: d4422291  add x20, x22, #0x890
+0000a32c: f76303a9  stp x23, x24, [sp, #0x30]
+0000a330: 94620091  add x20, x20, #0x18
+0000a334: f80301aa  mov x24, x1
+0000a338: 010040f9  ldr x1, [x0]
+0000a33c: a16f00f9  str x1, [x29, #0xd8]
+0000a340: 010080d2  mov x1, #0
+0000a344: bfff06a9  stp xzr, xzr, [x29, #0x68]
+0000a348: f92300f9  str x25, [sp, #0x40]
+0000a34c: e10314aa  mov x1, x20
+0000a350: 602a8152  mov w0, #0x953
+0000a354: bfff07a9  stp xzr, xzr, [x29, #0x78]
+0000a358: bfff08a9  stp xzr, xzr, [x29, #0x88]
+0000a35c: d90000d0  adrp x25, #0x24000
+0000a360: bfff09a9  stp xzr, xzr, [x29, #0x98]
+0000a364: 37c31191  add x23, x25, #0x470
+0000a368: bfff0aa9  stp xzr, xzr, [x29, #0xa8]
+0000a36c: bfff0ba9  stp xzr, xzr, [x29, #0xb8]
+0000a370: bf5700b9  str wzr, [x29, #0x54]
+0000a374: bf6700f9  str xzr, [x29, #0xc8]
+0000a378: 2edfff97  bl #0x2030 ; heuristic ussa_nubusLogInfoReal@plt {"x0": 2387, "x1": "ussa_setChannel", "x2": "dbus, enter function ussa_setChannel\n"}
+0000a37c: 01008052  mov w1, #0
+0000a380: e00317aa  mov x0, x23
+0000a384: 17dfff97  bl #0x1fe0 ; heuristic blob_buf_init@plt {"x0": 148592, "x1": 0}
+0000a388: 200000b0  adrp x0, #0xf000
+0000a38c: e103132a  mov w1, w19
+0000a390: 009c3f91  add x0, x0, #0xfe7
+0000a394: 58f0ff97  bl #0x64f4 ; heuristic 0x64f4 {"x0": "band"}
+0000a398: 20010034  cbz w0, #0xa3bc
+0000a39c: 220000b0  adrp x2, #0xf000
+0000a3a0: e10314aa  mov x1, x20
+0000a3a4: 42b03f91  add x2, x2, #0xfec
+0000a3a8: f303002a  mov w19, w0
+0000a3ac: e303002a  mov w3, w0
+0000a3b0: a02a8152  mov w0, #0x955
+0000a3b4: 13dfff97  bl #0x2000 ; heuristic ussa_nubusLogFatalReal@plt {"x0": 2389, "x1": "ussa_setChannel", "x2": "blobmsg_add_u32(&b, \"band\", band) fail with %d\n"}
+0000a3b8: 18000014  b #0xa418
+0000a3bc: 04018052  mov w4, #8
+0000a3c0: e30318aa  mov x3, x24
+0000a3c4: 220000f0  adrp x2, #0x11000
+0000a3c8: 01008052  mov w1, #0
+0000a3cc: 42102791  add x2, x2, #0x9c4
+0000a3d0: e00317aa  mov x0, x23
+0000a3d4: 2fdfff97  bl #0x2090 ; heuristic blobmsg_add_field@plt {"x0": 148592, "x1": 0, "x2": "data", "x4": 8}
+0000a3d8: f303002a  mov w19, w0
+0000a3dc: e0000034  cbz w0, #0xa3f8
+0000a3e0: e303002a  mov w3, w0
+0000a3e4: 220000f0  adrp x2, #0x11000
+0000a3e8: e10314aa  mov x1, x20
+0000a3ec: 42242791  add x2, x2, #0x9c9
+0000a3f0: c02a8152  mov w0, #0x956
+0000a3f4: f0ffff17  b #0xa3b4
+0000a3f8: 12dfff97  bl #0x2040 ; heuristic ussa_nubusGetContext@plt {"x0": 2390, "x1": "ussa_setChannel", "x2": "blobmsg_add_field(&b, BLOBMSG_TYPE_UNSPEC, \"data\", (void*)data, sizeof(*data)) fail with %d\n"}
+0000a3fc: f70300aa  mov x23, x0
+0000a400: 000100b5  cbnz x0, #0xa420
+0000a404: 220000b0  adrp x2, #0xf000
+0000a408: e10314aa  mov x1, x20
+0000a40c: 42503291  add x2, x2, #0xc94
+0000a410: 202b8152  mov w0, #0x959
+0000a414: fbdeff97  bl #0x2000 ; heuristic ussa_nubusLogFatalReal@plt {"x0": 2393, "x1": "ussa_setChannel", "x2": "pNubusContext is NULL"}
+0000a418: 2adfff97  bl #0x20c0 ; heuristic ussa_nubusReconnectedFree@plt {}
+0000a41c: 08000014  b #0xa43c
+0000a420: 14dfff97  bl #0x2070 ; heuristic NokiaNwfaUssa_id@plt {}
+0000a424: 80020035  cbnz w0, #0xa474
+0000a428: 220000b0  adrp x2, #0xf000
+0000a42c: e10314aa  mov x1, x20
+0000a430: 42a03491  add x2, x2, #0xd28
+0000a434: e02b8152  mov w0, #0x95f
+0000a438: f2deff97  bl #0x2000 ; heuristic ussa_nubusLogFatalReal@plt {"x0": 2399, "x1": "ussa_setChannel", "x2": "ulNwfaUssaId is invalid"}
+0000a43c: c1422291  add x1, x22, #0x890
+0000a440: 802d8152  mov w0, #0x96c
+0000a444: 21600091  add x1, x1, #0x18
+0000a448: e303132a  mov w3, w19
+0000a44c: 220000f0  adrp x2, #0x11000
+0000a450: 42282a91  add x2, x2, #0xa8a
+0000a454: f7deff97  bl #0x2030 ; heuristic ussa_nubusLogInfoReal@plt {"x0": 2412, "x1": "ussa_setChannel", "x2": "dbus, leave function ussa_setChannel ret=%d\n"}
+0000a458: b5f647f9  ldr x21, [x21, #0xfe8]
+0000a45c: a05740b9  ldr w0, [x29, #0x54]
+0000a460: a26f40f9  ldr x2, [x29, #0xd8]
+0000a464: a10240f9  ldr x1, [x21]
+0000a468: 410001ca  eor x1, x2, x1
+0000a46c: a10500b4  cbz x1, #0xa520
+0000a470: 04dfff97  bl #0x2080 ; heuristic __stack_chk_fail@plt {}
+0000a474: 233b42f9  ldr x3, [x25, #0x470]
+0000a478: b8a30191  add x24, x29, #0x68
+0000a47c: e103002a  mov w1, w0
+0000a480: e40318aa  mov x4, x24
+0000a484: 220000f0  adrp x2, #0x11000
+0000a488: e00317aa  mov x0, x23
+0000a48c: 42982891  add x2, x2, #0xa26
+0000a490: eaefff97  bl #0x6438 ; heuristic 0x6438 {"x2": "setChannel"}
+0000a494: f303002a  mov w19, w0
+0000a498: e0000034  cbz w0, #0xa4b4
+0000a49c: e303002a  mov w3, w0
+0000a4a0: 220000f0  adrp x2, #0x11000
+0000a4a4: e10314aa  mov x1, x20
+0000a4a8: 42c42891  add x2, x2, #0xa31
+0000a4ac: 402c8152  mov w0, #0x962
+0000a4b0: c1ffff17  b #0xa3b4
+0000a4b4: c00000b0  adrp x0, #0x23000
+0000a4b8: e17f60b2  mov x1, #-0x100000000
+0000a4bc: 02f28b52  mov w2, #0x5f90
+0000a4c0: 00fc47f9  ldr x0, [x0, #0xff8]
+0000a4c4: 2200a072  movk w2, #1, lsl #16
+0000a4c8: a05700f9  str x0, [x29, #0xa8]
+0000a4cc: c0ffff90  adrp x0, #0x2000
+0000a4d0: 00801e91  add x0, x0, #0x7a0
+0000a4d4: a05300f9  str x0, [x29, #0xa0]
+0000a4d8: a0830391  add x0, x29, #0xe0
+0000a4dc: 018c17f8  str x1, [x0, #-0x88]!
+0000a4e0: e10318aa  mov x1, x24
+0000a4e4: a06700f9  str x0, [x29, #0xc8]
+0000a4e8: a0430391  add x0, x29, #0xd0
+0000a4ec: a03300f9  str x0, [x29, #0x60]
+0000a4f0: a0530191  add x0, x29, #0x54
+0000a4f4: a06b00f9  str x0, [x29, #0xd0]
+0000a4f8: e00317aa  mov x0, x23
+0000a4fc: e9deff97  bl #0x20a0 ; heuristic ubus_complete_request@plt {"x2": 90000}
+0000a500: f303002a  mov w19, w0
+0000a504: c0f9ff34  cbz w0, #0xa43c
+0000a508: e303002a  mov w3, w0
+0000a50c: 220000b0  adrp x2, #0xf000
+0000a510: e10314aa  mov x1, x20
+0000a514: 42b03691  add x2, x2, #0xdac
+0000a518: 402d8152  mov w0, #0x96a
+0000a51c: a6ffff17  b #0xa3b4
+0000a520: f35341a9  ldp x19, x20, [sp, #0x10]
+0000a524: f55b42a9  ldp x21, x22, [sp, #0x20]
+0000a528: f76343a9  ldp x23, x24, [sp, #0x30]
+0000a52c: f92340f9  ldr x25, [sp, #0x40]
+0000a530: fd7bcea8  ldp x29, x30, [sp], #0xe0
+0000a534: c0035fd6  ret 

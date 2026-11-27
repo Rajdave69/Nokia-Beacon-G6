@@ -2,7 +2,7 @@
  * Nokia Beacon G6 development sec_cli overlay.
  *
  * - `sec_cli startshell ...` asks for Password2 and compares it to the first
- *   line of /configs/debug/password2.txt.
+ *   line of /configs/debug/uart-root-shell/password2.txt.
  * - every other sec_cli invocation is delegated unchanged to /sbin/secmulti.
  * - on successful Password2, execs /bin/sh with argv[0] = "-sh".
  *
@@ -17,13 +17,13 @@ typedef unsigned long size_t;
 #define ECHO 0x00000008
 
 static const char multicall[]="/sbin/secmulti";
-static const char passfile[]="/configs/debug/password2.txt";
+static const char passfile[]="/configs/debug/uart-root-shell/password2.txt";
 static const char shell[]="/bin/sh";
 static const char shell0[]="-sh";
 static const char startshell[]="startshell";
 static const char prompt[]="Password2: ";
 static const char bad[]="Password2 invalid!\n";
-static const char nofile[]="sec_cli overlay: /configs/debug/password2.txt missing/empty\n";
+static const char nofile[]="sec_cli overlay: /configs/debug/uart-root-shell/password2.txt missing/empty\n";
 static const char execmulti[]="sec_cli overlay: exec /sbin/secmulti failed\n";
 static const char execsh[]="sec_cli overlay: exec /bin/sh failed\n";
 
@@ -67,4 +67,4 @@ static int run(long argc,char **argv,char **envp){
 __attribute__((used,noinline)) int start_c(long *sp){
     long argc=sp[0];char **argv=(char**)&sp[1];char **envp=&argv[argc+1];return run(argc,argv,envp);
 }
-__attribute__((naked)) void _start(void){__asm__ volatile("mov x0, sp\nbl start_c\nmov x8, #93\nsvc #0\n");}
+__asm__(".text\n.global _start\n.type _start, %function\n_start:\nmov x0, sp\nbl start_c\nmov x8, #93\nsvc #0\n.size _start, .-_start\n");

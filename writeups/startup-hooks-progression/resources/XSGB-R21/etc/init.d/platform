@@ -1,0 +1,134 @@
+#!/bin/sh /etc/rc.common
+
+START=11
+STOP=99
+
+load_EXTFS_allocate_handler() {
+	if [ -e /lib/modules/4.14.180/extfs_drv.ko ]; then
+		#allocate SECURITY offset at 5th block, BOSA_OFFSET at 6th block
+		ERASE_SIZE=$(cat /proc/mtd | grep extfs | cut -d " " -f3)
+		if [ "$ERASE_SIZE" = "00040000" ]; then
+			SECURITY_OFFSET=1048576     #1048576 ==> 4*256*1024, 256K/block for g2426ga flash
+			BOSA_OFFSET=1310720         #1310720 ==> 5*256*1024, 256K/block for g2426ga flash
+		else
+			SECURITY_OFFSET=524288      #524288 ==> 4*128*1024, 128K/block for other mtk flash
+			BOSA_OFFSET=655360          #655360 ==> 5*128*1024, 128K/block for other mtk flash
+		fi
+		/usr/sbin/extfstool newitem SECURITY $SECURITY_OFFSET
+		/usr/sbin/extfstool newitem BOSA_CAL $BOSA_OFFSET
+	fi
+}
+
+TX_DIS=3
+TX_PWR=8
+optics_shut()
+{
+	echo "[`date '+%F.%T.%Z'`]MSG: disable TX_DIS:$TX_DIS ..." |tee -a /logs/messages &>/dev/console
+        echo $TX_DIS > /sys/class/gpio/export
+        echo "out" > /sys/class/gpio/gpio$TX_DIS/direction
+        echo 1 > /sys/class/gpio/gpio$TX_DIS/value
+#       echo $TX_DIS > /sys/class/gpio/unexport
+        echo "[`date '+%F.%T.%Z'`]MSG: disable TX_PWR:$TX_PWR ..." |tee -a /logs/messages &>/dev/console
+        echo $TX_PWR > /sys/class/gpio/export
+        echo "out" > /sys/class/gpio/gpio$TX_PWR/direction
+        echo 1 > /sys/class/gpio/gpio$TX_PWR/value
+#       echo $TX_PWR > /sys/class/gpio/unexport
+}
+
+bosadev_init()
+{
+	optics_shut
+        echo "[`date '+%F.%T.%Z'`]MSG: enable TX_PWR:$TX_PWR delay 3s ..." |tee -a /logs/messages &>/dev/console
+        echo 0 > /sys/class/gpio/gpio$TX_PWR/value
+	mkdir -p /configs/bosa/
+        sleep 3
+        echo "[`date '+%F.%T.%Z'`]MSG: load bosa driver ..." |tee -a /logs/messages &>/dev/console
+        insmod bosa.ko
+        echo "[`date '+%F.%T.%Z'`]MSG: disable TX_PWR:$TX_PWR ..." |tee -a /logs/messages &>/dev/console
+        echo 1 > /sys/class/gpio/gpio$TX_DIS/value
+        dev_name="/dev/bosa"
+        major=`cat /proc/devices | grep bosa | awk '{print $1}'`
+        minor=0
+        echo "[`date '+%F.%T.%Z'`]MSG: mknod for /dev/bosa ..." |tee -a /logs/messages &>/dev/console
+        mknod $dev_name c $major $minor
+	echo "[`date '+%F.%T.%Z'`]MSG: bosa init completed!" |tee -a /logs/messages &>/dev/console
+}
+
+ethernet_init()
+{
+    mac0=$(ritool get MACAddress | cut -d: -f2 | cut -d" " -f2)
+    newMac0=$(( (0x${mac0} + 6) % 256 ))
+
+    enetNum=$(hcfgtool get ENET.NUMS)
+    for i in $(seq 1 $enetNum)
+    do
+        mac1=$(ritool get MACAddress | cut -d: -f3)
+        mac2=$(ritool get MACAddress | cut -d: -f4)
+        mac3=$(ritool get MACAddress | cut -d: -f5)
+        mac4=$(ritool get MACAddress | cut -d: -f6)
+        mac5=$(ritool get MACAddress | cut -d: -f7)
+
+        newMac5=$(( (0x${mac5} + $i) % 256 ))
+        carry=$(( (0x${mac5} + $i) / 256 ))
+
+        newMac4=$(( (0x${mac4} + $carry) % 256 ))
+        carry=$(( (0x${mac4} + $carry) / 256 ))
+
+        newMac3=$(( (0x${mac3} + $carry) % 256 ))
+        carry=$(( (0x${mac3} + $carry) / 256 ))
+
+        newMac2=$(( (0x${mac2} + $carry) % 256 ))
+        carry=$(( (0x${mac2} + $carry) / 256 ))
+
+        newMac1=$(( (0x${mac1} + $carry) % 256 ))
+        carry=$(( (0x${mac1} + $carry) / 256 ))
+
+        if [ $carry != 0 ]; then
+            logger "New mac error basing on MAC:$(ritool get MACAddress)"
+        fi
+
+        index=$(($i - 1))
+        newMac=$(printf "%02X:%02X:%02X:%02X:%02X:%02X" $newMac0 $newMac1 $newMac2 $newMac3 $newMac4 $newMac5)
+        ifconfig eth$index down
+        ifconfig eth$index hw ether $newMac
+        ifconfig eth$index up
+    done
+}
+
+network_init()
+{
+        ethernet_init
+	uci set network.lan.type='bridge'
+	uci del network.lan.ifname
+    	enetNum=$(hcfgtool get ENET.NUMS)
+    	for i in $(seq 1 $enetNum)
+    	do
+        	index=$(($i - 1))
+        	uci add_list network.lan.ifname="eth$index"
+	done
+	uci add_list network.lan.ifname='ssid1'
+	uci add_list network.lan.ifname='ssid11'
+	uci add_list network.lan.ifname='ssid12'
+	uci add_list network.lan.ifname='ssid13'
+	uci add_list network.lan.ifname='ssid0'
+	uci add_list network.lan.ifname='ssid01'
+	uci add_list network.lan.ifname='ssid02'
+	uci add_list network.lan.ifname='ssid03'
+	uci add_list network.lan.ifname='ssid04'
+	uci add_list network.lan.ifname='ecd0'
+	uci set network.lan.ipaddr='192.168.1.254'
+	uci set network.lan.macaddr=`ritool get MACAddress | cut -d" " -f2`
+	uci commit network
+#	/usr/sbin/batch_upgrade -d
+}
+
+start() {
+	network_init
+	load_EXTFS_allocate_handler
+	bosadev_init
+}
+
+stop() {
+	optics_shut
+	echo 3 >/proc/sys/vm/drop_caches
+}

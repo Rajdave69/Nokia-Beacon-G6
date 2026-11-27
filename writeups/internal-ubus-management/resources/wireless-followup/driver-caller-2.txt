@@ -1,0 +1,56 @@
+0043b774: 807a47f9  ldr x0, [x20, #0xef0]
+0043b778: 00ec45f9  ldr x0, [x0, #0xbd8]
+0043b77c: 6d22ff97  bl #0x404130 ; heuristic fflush@plt {}
+0043b780: e00a40b9  ldr w0, [x23, #8]
+0043b784: e10318aa  mov x1, x24
+0043b788: e622ff97  bl #0x404320 ; heuristic nal_getRadioExcludedChannelList@plt {}
+0043b78c: bf5f00f9  str xzr, [x29, #0xb8]
+0043b790: 200100d0  adrp x0, #0x461000
+0043b794: 00600091  add x0, x0, #0x18
+0043b798: a03b00f9  str x0, [x29, #0x70]
+0043b79c: a0bb40b9  ldr w0, [x29, #0xb8]
+0043b7a0: a44343b9  ldr w4, [x29, #0x340]
+0043b7a4: a09b00b9  str w0, [x29, #0x98]
+0043b7a8: 1f00046b  cmp w0, w4
+0043b7ac: 0b1b0054  b.lt #0x43bb0c
+0043b7b0: e67240b9  ldr w6, [x23, #0x70]
+0043b7b4: e00317aa  mov x0, x23
+0043b7b8: 01008052  mov w1, #0
+0043b7bc: 0200174b  sub w2, w0, w23
+0043b7c0: df00026b  cmp w6, w2
+0043b7c4: 6d250054  b.le #0x43bc70
+0043b7c8: 03d04139  ldrb w3, [x0, #0x74]
+0043b7cc: 020080d2  mov x2, #0
+0043b7d0: 1b010014  b #0x43bc3c
+0043b7d4: bf4f0339  strb wzr, [x29, #0xd3]
+0043b7d8: a9feff17  b #0x43b27c
+0043b7dc: a25f40f9  ldr x2, [x29, #0xb8]
+0043b7e0: 21008052  mov w1, #1
+0043b7e4: 016822b8  str w1, [x0, x2]
+0043b7e8: 60b20091  add x0, x19, #0x2c
+0043b7ec: e20300aa  mov x2, x0
+0043b7f0: 01028052  mov w1, #0x10
+0043b7f4: a05f00f9  str x0, [x29, #0xb8]
+0043b7f8: e00317aa  mov x0, x23
+0043b7fc: dd21ff97  bl #0x403f70 ; heuristic nwal_getRadioChipName@plt {"x1": 16}
+0043b800: 010180d2  mov x1, #8
+0043b804: 60920091  add x0, x19, #0x24
+0043b808: 0a21ff97  bl #0x403c30 ; heuristic nal_getCountryID@plt {"x1": 8}
+0043b80c: 61720091  add x1, x19, #0x1c
+0043b810: e00317aa  mov x0, x23
+0043b814: a322ff97  bl #0x4042a0 ; heuristic nwal_getRadioCurChannel@plt {}
+0043b818: 611e40b9  ldr w1, [x19, #0x1c]
+0043b81c: 600a40b9  ldr w0, [x19, #8]
+0043b820: 36930094  bl #0x4604f8 ; heuristic 0x4604f8 {}
+0043b824: 602200b9  str w0, [x19, #0x20]
+0043b828: c6dcff97  bl #0x432b40 ; heuristic 0x432b40 {}
+0043b82c: 1f1c0072  tst w0, #0xff
+0043b830: e1130054  b.ne #0x43baac
+0043b834: 600a40b9  ldr w0, [x19, #8]
+0043b838: a15740f9  ldr x1, [x29, #0xa8]
+0043b83c: 9920ff97  bl #0x403aa0 ; heuristic nal_getRadioCfg@plt {}
+0043b840: a06f42b9  ldr w0, [x29, #0x26c]
+0043b844: 603e00b9  str w0, [x19, #0x3c]
+0043b848: a0e300b9  str w0, [x29, #0xe0]
+0043b84c: 61520091  add x1, x19, #0x14
+0043b850: e00317aa  mov x0, x23

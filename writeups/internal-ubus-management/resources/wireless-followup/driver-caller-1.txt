@@ -1,0 +1,56 @@
+004366e8: a85f00f9  str x8, [x29, #0xb8]
+004366ec: 000080d2  mov x0, #0
+004366f0: a036ff97  bl #0x404170 ; heuristic time@plt {"x0": 0}
+004366f4: a06700f9  str x0, [x29, #0xc8]
+004366f8: e00319aa  mov x0, x25
+004366fc: 4535ff97  bl #0x403c10 ; heuristic ctime@plt {}
+00436700: 61025b38  ldurb w1, [x19, #-0x50]
+00436704: e20300aa  mov x2, x0
+00436708: a85f40f9  ldr x8, [x29, #0xb8]
+0043670c: a0010090  adrp x0, #0x46a000
+00436710: e10300b9  str w1, [sp]
+00436714: a1010090  adrp x1, #0x46a000
+00436718: 45430e91  add x5, x26, #0x390
+0043671c: 24a42191  add x4, x1, #0x869
+00436720: 410100f0  adrp x1, #0x461000
+00436724: e703182a  mov w7, w24
+00436728: 236c0c91  add x3, x1, #0x31b
+0043672c: c67c8052  mov w6, #0x3e6
+00436730: 01ac3e91  add x1, x0, #0xfab
+00436734: a5600891  add x5, x5, #0x218
+00436738: e00308aa  mov x0, x8
+0043673c: 1535ff97  bl #0x403b90 ; heuristic fprintf@plt {"x1": "USSA > %.19s | %-7s | %-15s | %s:%d |  band=%d, radioInfo[band].state=%d continue\n", "x3": "DEBUG", "x4": "source/ussa_interface.c", "x6": 998}
+00436740: 807a47f9  ldr x0, [x20, #0xef0]
+00436744: 00ec45f9  ldr x0, [x0, #0xbd8]
+00436748: 7a36ff97  bl #0x404130 ; heuristic fflush@plt {}
+0043674c: 73221291  add x19, x19, #0x488
+00436750: 360100b4  cbz x22, #0x436774
+00436754: a04b40f9  ldr x0, [x29, #0x90]
+00436758: 20eeffb4  cbz x0, #0x43651c
+0043675c: 812b4cb9  ldr w1, [x28, #0xc28]
+00436760: 007d8052  mov w0, #0x3e8
+00436764: 217c001b  mul w1, w1, w0
+00436768: a04b40f9  ldr x0, [x29, #0x90]
+0043676c: b135ff97  bl #0x403e30 ; heuristic uloop_timeout_set@plt {}
+00436770: 6bffff17  b #0x43651c
+00436774: 360080d2  mov x22, #1
+00436778: b5ffff17  b #0x43664c
+0043677c: 60a20491  add x0, x19, #0x128
+00436780: a1130391  add x1, x29, #0xc4
+00436784: a05f00f9  str x0, [x29, #0xb8]
+00436788: c636ff97  bl #0x4042a0 ; heuristic nwal_getRadioCurChannel@plt {}
+0043678c: d9f67ed3  lsl x25, x22, #2
+00436790: da0a00b0  adrp x26, #0x58f000
+00436794: 41632e91  add x1, x26, #0xb98
+00436798: ff7e00a9  stp xzr, xzr, [x23]
+0043679c: ff7e01a9  stp xzr, xzr, [x23, #0x10]
+004367a0: ff7e02a9  stp xzr, xzr, [x23, #0x20]
+004367a4: 206b61b8  ldr w0, [x25, x1]
+004367a8: ff1a00f9  str xzr, [x23, #0x30]
+004367ac: 00040011  add w0, w0, #1
+004367b0: 206b21b8  str w0, [x25, x1]
+004367b4: e1031baa  mov x1, x27
+004367b8: a0a63f91  add x0, x21, #0xfe9
+004367bc: 1da90094  bl #0x460c30 ; heuristic 0x460c30 {}
+004367c0: ba5f00f9  str x26, [x29, #0xb8]
+004367c4: c0020035  cbnz w0, #0x43681c

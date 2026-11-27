@@ -1,0 +1,70 @@
+00053324: fd7bbaa9  stp x29, x30, [sp, #-0x60]!
+00053328: fd030091  mov x29, sp
+0005332c: f35301a9  stp x19, x20, [sp, #0x10]
+00053330: 93010090  adrp x19, #0x83000
+00053334: 740100f0  adrp x20, #0x82000
+00053338: f76303a9  stp x23, x24, [sp, #0x30]
+0005333c: 609240f9  ldr x0, [x19, #0x120]
+00053340: f70303aa  mov x23, x3
+00053344: 830a43f9  ldr x3, [x20, #0x610]
+00053348: f80301aa  mov x24, x1
+0005334c: f55b02a9  stp x21, x22, [sp, #0x20]
+00053350: 010040f9  ldr x1, [x0]
+00053354: a12f00f9  str x1, [x29, #0x58]
+00053358: 010080d2  mov x1, #0
+0005335c: d5000090  adrp x21, #0x6b000
+00053360: a1820f91  add x1, x21, #0x3e0
+00053364: f60302aa  mov x22, x2
+00053368: 21800991  add x1, x1, #0x260
+0005336c: a0398052  mov w0, #0x1cd
+00053370: c2000090  adrp x2, #0x6b000
+00053374: 42bc3391  add x2, x2, #0xcef
+00053378: 60003fd6  blr x3 ; heuristic @nbusLogInfoReal {"x0": 461, "x1": "wan_ndk_sync_invoke_handler", "x2": "entering wan_ndk_sync_invoke_handler \n", "x3": "@nbusLogInfoReal"}
+0005337c: 630100f0  adrp x3, #0x82000
+00053380: a2230191  add x2, x29, #0x48
+00053384: c1000090  adrp x1, #0x6b000
+00053388: 21583491  add x1, x1, #0xd16
+0005338c: 635c43f9  ldr x3, [x3, #0x6b8]
+00053390: e00318aa  mov x0, x24
+00053394: 60003fd6  blr x3 ; heuristic @n_bus_ReadParcelStr {"x1": "inJsonMsg", "x3": "@n_bus_ReadParcelStr"}
+00053398: 82010090  adrp x2, #0x83000
+0005339c: a02740f9  ldr x0, [x29, #0x48]
+000533a0: a1430191  add x1, x29, #0x50
+000533a4: 42e042f9  ldr x2, [x2, #0x5c0]
+000533a8: 40003fd6  blr x2 ; heuristic 0xef54 {"x2": 61268}
+000533ac: e203002a  mov w2, w0
+000533b0: 630100f0  adrp x3, #0x82000
+000533b4: 21008052  mov w1, #1
+000533b8: e1020039  strb w1, [x23]
+000533bc: e00316aa  mov x0, x22
+000533c0: 63f046f9  ldr x3, [x3, #0xde0]
+000533c4: c1000090  adrp x1, #0x6b000
+000533c8: 21381c91  add x1, x1, #0x70e
+000533cc: 60003fd6  blr x3 ; heuristic @n_bus_WriteParcelInt32 {"x1": "return", "x3": "@n_bus_WriteParcelInt32"}
+000533d0: a22b40f9  ldr x2, [x29, #0x50]
+000533d4: 620100b4  cbz x2, #0x53400
+000533d8: 630100f0  adrp x3, #0x82000
+000533dc: c1000090  adrp x1, #0x6b000
+000533e0: 21803491  add x1, x1, #0xd20
+000533e4: 63c842f9  ldr x3, [x3, #0x590]
+000533e8: e00316aa  mov x0, x22
+000533ec: 60003fd6  blr x3 ; heuristic @n_bus_WriteParcelStr {"x1": "outJsonMsg", "x3": "@n_bus_WriteParcelStr"}
+000533f0: 81010090  adrp x1, #0x83000
+000533f4: a02b40f9  ldr x0, [x29, #0x50]
+000533f8: 217c42f9  ldr x1, [x1, #0x4f8]
+000533fc: 20003fd6  blr x1 ; heuristic @free {"x1": "@free"}
+00053400: 940a43f9  ldr x20, [x20, #0x610]
+00053404: b5820f91  add x21, x21, #0x3e0
+00053408: a1820991  add x1, x21, #0x260
+0005340c: 403b8052  mov w0, #0x1da
+00053410: c2000090  adrp x2, #0x6b000
+00053414: 42ac3491  add x2, x2, #0xd2b
+00053418: 80023fd6  blr x20 ; heuristic @nbusLogInfoReal {"x0": 474, "x1": "wan_ndk_sync_invoke_handler", "x2": "exit wan_ndk_sync_invoke_handler \n"}
+0005341c: 739240f9  ldr x19, [x19, #0x120]
+00053420: a12f40f9  ldr x1, [x29, #0x58]
+00053424: 600240f9  ldr x0, [x19]
+00053428: 200000ca  eor x0, x1, x0
+0005342c: 800000b4  cbz x0, #0x5343c
+00053430: 80010090  adrp x0, #0x83000
+00053434: 002840f9  ldr x0, [x0, #0x50]
+00053438: 00003fd6  blr x0 ; heuristic @__stack_chk_fail {"x0": "@__stack_chk_fail"}

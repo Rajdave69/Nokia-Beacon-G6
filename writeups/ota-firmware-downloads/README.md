@@ -11,6 +11,8 @@ That worked: advertising the older G6 build obtained an official HJL.L91
 package. It also established a limit. The downloaded payloads were identical
 to our current dump, and country/version experiments exposed no newer image.
 
+The [download tutorial](../../tutorials/download-firmware-without-installing/README.md) includes all operational helpers, credential collection steps and encrypted-payload decoding instructions. It keeps acquiring an image separate from installing it.
+
 ## What the stock updater actually does
 
 The cloud route is handled by `swmgnt` and `libotaSwAgent`. It is separate from

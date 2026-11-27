@@ -1,0 +1,216 @@
+00002be8: fd7bb1a9  stp x29, x30, [sp, #-0xf0]!
+00002bec: 61128052  mov w1, #0x93
+00002bf0: fd030091  mov x29, sp
+00002bf4: f35301a9  stp x19, x20, [sp, #0x10]
+00002bf8: f30304aa  mov x19, x4
+00002bfc: f55b02a9  stp x21, x22, [sp, #0x20]
+00002c00: 360000b0  adrp x22, #0x7000
+00002c04: f92300f9  str x25, [sp, #0x40]
+00002c08: d4822291  add x20, x22, #0x8a0
+00002c0c: f90302aa  mov x25, x2
+00002c10: 220000b0  adrp x2, #0x7000
+00002c14: 42202691  add x2, x2, #0x988
+00002c18: f76303a9  stp x23, x24, [sp, #0x30]
+00002c1c: 97620091  add x23, x20, #0x18
+00002c20: f80300aa  mov x24, x0
+00002c24: bfff09a9  stp xzr, xzr, [x29, #0x98]
+00002c28: e00317aa  mov x0, x23
+00002c2c: bfff0aa9  stp xzr, xzr, [x29, #0xa8]
+00002c30: b5e30291  add x21, x29, #0xb8
+00002c34: bfff0ba9  stp xzr, xzr, [x29, #0xb8]
+00002c38: bfff0ca9  stp xzr, xzr, [x29, #0xc8]
+00002c3c: bfff0da9  stp xzr, xzr, [x29, #0xd8]
+00002c40: bfff08a9  stp xzr, xzr, [x29, #0x88]
+00002c44: bf7700f9  str xzr, [x29, #0xe8]
+00002c48: 92fdff97  bl #0x2290 ; heuristic nalLogDebug@plt {"x0": "handle_command", "x1": 147, "x2": ":raccess: Inside handle_command\n"}
+00002c4c: e00315aa  mov x0, x21
+00002c50: 88feff97  bl #0x2670 ; heuristic initCurlData@plt {}
+00002c54: e30313aa  mov x3, x19
+00002c58: a00000f0  adrp x0, #0x19000
+00002c5c: a2430291  add x2, x29, #0x90
+00002c60: 21008052  mov w1, #1
+00002c64: 00202791  add x0, x0, #0x9c8
+00002c68: 654440b8  ldr w5, [x3], #4
+00002c6c: a508c05a  rev w5, w5
+00002c70: a45c0012  and w4, w5, #0xffffff
+00002c74: 84100051  sub w4, w4, #4
+00002c78: 3efeff97  bl #0x2570 ; heuristic blobmsg_parse@plt {"x0": "X|", "x1": 1}
+00002c7c: a04b40f9  ldr x0, [x29, #0x90]
+00002c80: 800c00b4  cbz x0, #0x2e10
+00002c84: 04008012  mov w4, #-1
+00002c88: 030080d2  mov x3, #0
+00002c8c: 020080d2  mov x2, #0
+00002c90: 21008052  mov w1, #1
+00002c94: bffdff97  bl #0x2390 ; heuristic blobmsg_format_json_with_cb@plt {"x1": 1, "x2": 0, "x3": 0, "x4": -1}
+00002c98: f30300aa  mov x19, x0
+00002c9c: e30313aa  mov x3, x19
+00002ca0: 220000b0  adrp x2, #0x7000
+00002ca4: 42802791  add x2, x2, #0x9e0
+00002ca8: 01148052  mov w1, #0xa0
+00002cac: e00317aa  mov x0, x23
+00002cb0: 78fdff97  bl #0x2290 ; heuristic nalLogDebug@plt {"x0": "handle_command", "x1": 160, "x2": ":raccess: Command received, payload: %s..."}
+00002cb4: e00313aa  mov x0, x19
+00002cb8: 72fdff97  bl #0x2280 ; heuristic json_tokener_parse@plt {}
+00002cbc: f40300aa  mov x20, x0
+00002cc0: 800900b4  cbz x0, #0x2df0
+00002cc4: cbfeff97  bl #0x27f0 ; heuristic json_object_get_type@plt {}
+00002cc8: 1f100071  cmp w0, #4
+00002ccc: 20030054  b.eq #0x2d30
+00002cd0: e00314aa  mov x0, x20
+00002cd4: c7feff97  bl #0x27f0 ; heuristic json_object_get_type@plt {}
+00002cd8: 220000b0  adrp x2, #0x7000
+00002cdc: e303002a  mov w3, w0
+00002ce0: 42e02891  add x2, x2, #0xa38
+00002ce4: 61158052  mov w1, #0xab
+00002ce8: e00317aa  mov x0, x23
+00002cec: 69fdff97  bl #0x2290 ; heuristic nalLogDebug@plt {"x0": "handle_command", "x1": 171, "x2": ":raccess: Invalid JSON message, err = %d\n"}
+00002cf0: e00315aa  mov x0, x21
+00002cf4: 5bfeff97  bl #0x2660 ; heuristic freeCurlData@plt {}
+00002cf8: e00314aa  mov x0, x20
+00002cfc: adfdff97  bl #0x23b0 ; heuristic json_object_put@plt {}
+00002d00: 730600b4  cbz x19, #0x2dcc
+00002d04: e00313aa  mov x0, x19
+00002d08: 37018052  mov w23, #9
+00002d0c: bdfdff97  bl #0x2400 ; heuristic free@plt {}
+00002d10: e003172a  mov w0, w23
+00002d14: f92340f9  ldr x25, [sp, #0x40]
+00002d18: f35341a9  ldp x19, x20, [sp, #0x10]
+00002d1c: f55b42a9  ldp x21, x22, [sp, #0x20]
+00002d20: f76343a9  ldp x23, x24, [sp, #0x30]
+00002d24: fd7bcfa8  ldp x29, x30, [sp], #0xf0
+00002d28: c0035fd6  ret 
+00002d2c: 1f2003d5  nop 
+00002d30: e10315aa  mov x1, x21
+00002d34: e00314aa  mov x0, x20
+00002d38: e2fdff97  bl #0x24c0 ; heuristic json_parse@plt {}
+00002d3c: a0130035  cbnz w0, #0x2fb0
+00002d40: ba2700f9  str x26, [x29, #0x48]
+00002d44: 210000b0  adrp x1, #0x7000
+00002d48: ba6340f9  ldr x26, [x29, #0xc0]
+00002d4c: 21202a91  add x1, x1, #0xa88
+00002d50: e0031aaa  mov x0, x26
+00002d54: 53fdff97  bl #0x22a0 ; heuristic strstr@plt {"x1": "cgi"}
+00002d58: 801300b4  cbz x0, #0x2fc8
+00002d5c: 220000b0  adrp x2, #0x7000
+00002d60: 42402a91  add x2, x2, #0xa90
+00002d64: e00317aa  mov x0, x23
+00002d68: 41188052  mov w1, #0xc2
+00002d6c: 49fdff97  bl #0x2290 ; heuristic nalLogDebug@plt {"x1": 194, "x2": ":raccess: Processing for raccess_handleCommand"}
+00002d70: a1230291  add x1, x29, #0x88
+00002d74: e00313aa  mov x0, x19
+00002d78: defdff97  bl #0x24f0 ; heuristic raccess_handleCommand@plt {}
+00002d7c: f703002a  mov w23, w0
+00002d80: a34740f9  ldr x3, [x29, #0x88]
+00002d84: 37060034  cbz w23, #0x2e48
+00002d88: 830000b4  cbz x3, #0x2d98
+00002d8c: e00303aa  mov x0, x3
+00002d90: 9cfdff97  bl #0x2400 ; heuristic free@plt {}
+00002d94: bf4700f9  str xzr, [x29, #0x88]
+00002d98: 220000b0  adrp x2, #0x7000
+00002d9c: e303172a  mov w3, w23
+00002da0: 42002e91  add x2, x2, #0xb80
+00002da4: a11b8052  mov w1, #0xdd
+00002da8: c0822291  add x0, x22, #0x8a0
+00002dac: 00600091  add x0, x0, #0x18
+00002db0: 3cfeff97  bl #0x26a0 ; heuristic nalLogError@plt {"x1": 221, "x2": " :raccess: ERR: Outside handle_command, err = %d\n"}
+00002db4: e00315aa  mov x0, x21
+00002db8: 2afeff97  bl #0x2660 ; heuristic freeCurlData@plt {}
+00002dbc: e00314aa  mov x0, x20
+00002dc0: 7cfdff97  bl #0x23b0 ; heuristic json_object_put@plt {}
+00002dc4: 331200b5  cbnz x19, #0x3008
+00002dc8: ba2740f9  ldr x26, [x29, #0x48]
+00002dcc: 37018052  mov w23, #9
+00002dd0: e003172a  mov w0, w23
+00002dd4: f92340f9  ldr x25, [sp, #0x40]
+00002dd8: f35341a9  ldp x19, x20, [sp, #0x10]
+00002ddc: f55b42a9  ldp x21, x22, [sp, #0x20]
+00002de0: f76343a9  ldp x23, x24, [sp, #0x30]
+00002de4: fd7bcfa8  ldp x29, x30, [sp], #0xf0
+00002de8: c0035fd6  ret 
+00002dec: 1f2003d5  nop 
+00002df0: 220000b0  adrp x2, #0x7000
+00002df4: a1148052  mov w1, #0xa5
+00002df8: 42402891  add x2, x2, #0xa10
+00002dfc: e00317aa  mov x0, x23
+00002e00: 28feff97  bl #0x26a0 ; heuristic nalLogError@plt {"x1": 165, "x2": " :raccess: Invalid JSON, Req is NULL\n"}
+00002e04: 13f8ffb5  cbnz x19, #0x2d04
+00002e08: 37018052  mov w23, #9
+00002e0c: f1ffff17  b #0x2dd0
+00002e10: 83a20091  add x3, x20, #0x28
+00002e14: e00317aa  mov x0, x23
+00002e18: 41138052  mov w1, #0x9a
+00002e1c: 57008052  mov w23, #2
+00002e20: 220000b0  adrp x2, #0x7000
+00002e24: 42c02691  add x2, x2, #0x9b0
+00002e28: 1efeff97  bl #0x26a0 ; heuristic nalLogError@plt {"x0": 9, "x1": 154, "x2": " :raccess: [%s]Invalid command received..."}
+00002e2c: f92340f9  ldr x25, [sp, #0x40]
+00002e30: e003172a  mov w0, w23
+00002e34: f35341a9  ldp x19, x20, [sp, #0x10]
+00002e38: f55b42a9  ldp x21, x22, [sp, #0x20]
+00002e3c: f76343a9  ldp x23, x24, [sp, #0x30]
+00002e40: fd7bcfa8  ldp x29, x30, [sp], #0xf0
+00002e44: c0035fd6  ret 
+00002e48: c31000b4  cbz x3, #0x3060
+00002e4c: da822291  add x26, x22, #0x8a0
+00002e50: bb2b00f9  str x27, [x29, #0x50]
+00002e54: 5b630091  add x27, x26, #0x18
+00002e58: 211d8052  mov w1, #0xe9
+00002e5c: e0031baa  mov x0, x27
+00002e60: 220000b0  adrp x2, #0x7000
+00002e64: 42e02e91  add x2, x2, #0xbb8
+00002e68: 0afdff97  bl #0x2290 ; heuristic nalLogDebug@plt {"x1": 233, "x2": ":raccess: Resp to command: %s\n"}
+00002e6c: a04740f9  ldr x0, [x29, #0x88]
+00002e70: 04fdff97  bl #0x2280 ; heuristic json_tokener_parse@plt {}
+00002e74: a03b00f9  str x0, [x29, #0x70]
+00002e78: 401100b4  cbz x0, #0x30a0
+00002e7c: bc2f00f9  str x28, [x29, #0x58]
+00002e80: 58feff97  bl #0x27e0 ; heuristic json_object_to_json_string@plt {}
+00002e84: 220000b0  adrp x2, #0x7000
+00002e88: e30300aa  mov x3, x0
+00002e8c: 42003191  add x2, x2, #0xc40
+00002e90: 40e30091  add x0, x26, #0x38
+00002e94: a1048052  mov w1, #0x25
+00002e98: ba630291  add x26, x29, #0x98
+00002e9c: fdfcff97  bl #0x2290 ; heuristic nalLogDebug@plt {"x1": 37, "x2": ":raccess: jobjStr : %s\n"}
+00002ea0: 01008052  mov w1, #0
+00002ea4: e0031aaa  mov x0, x26
+00002ea8: eefcff97  bl #0x2260 ; heuristic blob_buf_init@plt {"x1": 0}
+00002eac: 02008052  mov w2, #0
+00002eb0: 210000b0  adrp x1, #0x7000
+00002eb4: e0031aaa  mov x0, x26
+00002eb8: 21603191  add x1, x1, #0xc58
+00002ebc: 01feff97  bl #0x26c0 ; heuristic blobmsg_open_nested@plt {"x1": "payload", "x2": 0}
+00002ec0: a03700f9  str x0, [x29, #0x68]
+00002ec4: a03b40f9  ldr x0, [x29, #0x70]
+00002ec8: 72fdff97  bl #0x2490 ; heuristic json_object_get_object@plt {}
+00002ecc: 1c0440f9  ldr x28, [x0, #8]
+00002ed0: a0130291  add x0, x29, #0x84
+00002ed4: a03300f9  str x0, [x29, #0x60]
+00002ed8: dc0200b4  cbz x28, #0x2f30
+00002edc: 800340f9  ldr x0, [x28]
+00002ee0: 9b7341a9  ldp x27, x28, [x28, #0x10]
+00002ee4: a03f00f9  str x0, [x29, #0x78]
+00002ee8: e0031baa  mov x0, x27
+00002eec: 41feff97  bl #0x27f0 ; heuristic json_object_get_type@plt {}
+00002ef0: e203002a  mov w2, w0
+00002ef4: e0031baa  mov x0, x27
+00002ef8: 5f0c0071  cmp w2, #3
+00002efc: e00b0054  b.eq #0x3078
+00002f00: 5f180071  cmp w2, #6
+00002f04: 41010054  b.ne #0x2f2c
+00002f08: a6fdff97  bl #0x25a0 ; heuristic json_object_get_string@plt {}
+00002f0c: fb0300aa  mov x27, x0
+00002f10: fcfcff97  bl #0x2300 ; heuristic strlen@plt {}
+00002f14: 04040011  add w4, w0, #1
+00002f18: a23f40f9  ldr x2, [x29, #0x78]
+00002f1c: e3031baa  mov x3, x27
+00002f20: 61008052  mov w1, #3
+00002f24: e0031aaa  mov x0, x26
+00002f28: b6fdff97  bl #0x2600 ; heuristic blobmsg_add_field@plt {"x1": 3}
+00002f2c: 9cfdffb5  cbnz x28, #0x2edc
+00002f30: a03b40f9  ldr x0, [x29, #0x70]
+00002f34: 1ffdff97  bl #0x23b0 ; heuristic json_object_put@plt {}
+00002f38: a13740f9  ldr x1, [x29, #0x68]
+00002f3c: e0031aaa  mov x0, x26
+00002f40: 2cfdff97  bl #0x23f0 ; heuristic blob_nest_end@plt {}
+00002f44: a24f40f9  ldr x2, [x29, #0x98]

@@ -1,0 +1,40 @@
+00005c78: fd7bbba9  stp x29, x30, [sp, #-0x50]!
+00005c7c: fd030091  mov x29, sp
+00005c80: f35301a9  stp x19, x20, [sp, #0x10]
+00005c84: d30000b0  adrp x19, #0x1e000
+00005c88: f55b02a9  stp x21, x22, [sp, #0x20]
+00005c8c: 73da47f9  ldr x19, [x19, #0xfb0]
+00005c90: 610240f9  ldr x1, [x19]
+00005c94: a12700f9  str x1, [x29, #0x48]
+00005c98: 010080d2  mov x1, #0
+00005c9c: f71b00f9  str x23, [sp, #0x30]
+00005ca0: a1430191  add x1, x29, #0x50
+00005ca4: f703002a  mov w23, w0
+00005ca8: 3f0c1ff8  str xzr, [x1, #-0x10]!
+00005cac: 6df2ff97  bl #0x2660 ; heuristic ussa_getChannel@plt {}
+00005cb0: b5034139  ldrb w21, [x29, #0x40]
+00005cb4: c00000b0  adrp x0, #0x1e000
+00005cb8: 00fc47f9  ldr x0, [x0, #0xff8]
+00005cbc: 140040f9  ldr x20, [x0]
+00005cc0: a04740b9  ldr w0, [x29, #0x44]
+00005cc4: 6f050094  bl #0x7280 ; heuristic 0x7280 {}
+00005cc8: f603002a  mov w22, w0
+00005ccc: e003172a  mov w0, w23
+00005cd0: 4e060094  bl #0x7608 ; heuristic 0x7608 {}
+00005cd4: e303162a  mov w3, w22
+00005cd8: e40300aa  mov x4, x0
+00005cdc: e203152a  mov w2, w21
+00005ce0: 210000d0  adrp x1, #0xb000
+00005ce4: e00314aa  mov x0, x20
+00005ce8: 21741791  add x1, x1, #0x5dd
+00005cec: bdf1ff97  bl #0x23e0 ; heuristic fprintf@plt {"x1": "Channel and Bandwidth:\n         Channel            : %d\n         Bandwidth          : %d\n         Band               : %s\n"}
+00005cf0: a12740f9  ldr x1, [x29, #0x48]
+00005cf4: 600240f9  ldr x0, [x19]
+00005cf8: 200000ca  eor x0, x1, x0
+00005cfc: 400000b4  cbz x0, #0x5d04
+00005d00: c0f1ff97  bl #0x2400 ; heuristic __stack_chk_fail@plt {}
+00005d04: f35341a9  ldp x19, x20, [sp, #0x10]
+00005d08: f55b42a9  ldp x21, x22, [sp, #0x20]
+00005d0c: f71b40f9  ldr x23, [sp, #0x30]
+00005d10: fd7bc5a8  ldp x29, x30, [sp], #0x50
+00005d14: c0035fd6  ret 

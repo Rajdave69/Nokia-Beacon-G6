@@ -1,0 +1,14 @@
+00003aac: 410000b0  adrp x1, #0xc000
+00003ab0: e00314aa  mov x0, x20
+00003ab4: 21043791  add x1, x1, #0xdc1
+00003ab8: 32fbff97  bl #0x2780 ; heuristic strcmp@plt {"x1": "channel"}
+00003abc: 40010035  cbnz w0, #0x3ae4
+00003ac0: d6000034  cbz w22, #0x3ad8
+00003ac4: a2af40b9  ldr w2, [x29, #0xac]
+00003ac8: e1031a2a  mov w1, w26
+00003acc: e003172a  mov w0, w23
+00003ad0: 36080094  bl #0x5ba8 ; heuristic 0x5ba8 {}
+00003ad4: dffeff17  b #0x3650
+00003ad8: e003172a  mov w0, w23
+00003adc: 67080094  bl #0x5c78 ; heuristic 0x5c78 {}
+00003ae0: dcfeff17  b #0x3650

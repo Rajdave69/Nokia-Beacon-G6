@@ -1,0 +1,604 @@
+[
+  {
+    "bytes": 3152,
+    "sha256": "ad127216ce107486974ec1da149a3e8c9b7aafe6bdc2cbcb42c0d8726db25a00",
+    "content": "# Incl ude a rule file\n#INCLUDE = filename.pcd\n\n################### Start of a rule block #############################\n# Index of the rule\n#RULE = GROUPNAME_RULENAME\nRULE = service_ndk_wand\n\n# Condition to start rule, existence of one of the following\n#\n# NONE - No start condition, application is spawn immediately\n# FILE filename - The existence of a file\n# RULE_COMPLETED id - Rule id completed successfully\n# NETDEVICE netdev - The existence of a networking device\n# IPC_OWNER owner - The existence of an IPC destination point\n# ENV_VAR name, value - Value of a variable\n#\n#START_COND = { NONE; FILE filename; PNAME pname; RULE_COMPLETED id; NETDEVICE netdev; IPC_OWNER owner, STATUS script, status }\nSTART_COND = RULE_COMPLETED service_msgmgr service_ndk_xiptmgr service_ndk_evtmgr service_ndk_appsd\n\n# Command with parameters, NONE for sync point\n#COMMAND = cmd parameters...\nCOMMAND = /sbin/ndk_wand\n\n# Scheduling (priority) of the process\n#SCHED = { NICE value; FIFO value }\nSCHED = NICE 0\n\n# Daemon flag \\xa8C Process must not end\n#DAEMON = { YES, NO }\nDAEMON = NO\n\n# Condition to end rule and move to next rule, wait for one of the following:\n#\n# NONE - No monitor on the result, just spawn application and continue.\n# FILE filename - The existence of a file\n# EXIT status - The application exited with status. Other statuses are considered failure\n# NETDEVICE netdev - The existence of a networking device\n# IPC_OWNER owner - The existence of an IPC destination point\n# PROCESS_READY \\xa8C The process sent a READY event though PCD API.\n# WAIT msecs - Delay, ignore END_COND_TIMEOUT\n#\n#END_COND = { NONE; FILE filename; EXIT status; NETDEVICE netdev; IPC_OWNER owner; WAIT msecs; PROCESS_READY }\nEND_COND = NONE\n\n# Timeout for end condition. Fail if timeout expires. -1 if not relevant.\n#END_COND_TIMEOUT = msecs\nEND_COND_TIMEOUT = -1\n\n# Action upon failure, do one of the following actions upon failure\n# NONE \\xa8C Do not take any action\n# REBOOT - Reboot the system\n# RESTART - Restart the rule\n# EXEC_RULE id - Execute a rule\n#\n#FAILURE_ACTION = { NONE, REBOOT, RESTART, EXEC_RULE id }\nFAILURE_ACTION = REBOOT\n\n# if RESTART is followed by a number, it will the number of restart allowed in FAILURE_RESET_COUNT hour(s). After this number of fail, the action will be definitively NONE.\n# Action upon second failure (only if the first one is RESTART), do one of the following actions upon failure \n# FAILURE_ACTION2 = {NONE | REBOOT | RESTART | EXEC_RULE} \n# Action upon next failures (only if the second one is RESTART), do one of the following actions upon failure \n# FAILURE_ACTION_NEXT = {NONE | REBOOT | RESTART | EXEC_RULE} \n# Interval in seconds between a failure and the next failure action.\n# FAILURE_INTERVAL = (0..4294967)\n# Time in hours before resetting the failure counter. 0: use only the first failure action.\n# FAILURE_RESET_COUNT = (0..1193)\n\n# Rule is Active or not (To be activated later by PCD API)\n#ACTIVE = { YES, NO }\nACTIVE = YES\n\n# User id for the process\n# USER = { UID | User name }\n\n# ping time out ,Fail if timeout expires.\n# ALIVE_TIMEOUT = 10000\n################### End of a rule block #############################\n",
+    "source": "private-source://PROFILE-G6-HJL/etc/pcd/ndk_wand.pcd",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 3137,
+    "sha256": "542fe7fa75249c6b1b85a4e914032bf50c67a334c7f88d346dcc00d3b9dc0def",
+    "content": "# Incl ude a rule file\n#INCLUDE = filename.pcd\n\n################### Start of a rule block #############################\n# Index of the rule\n#RULE = GROUPNAME_RULENAME\nRULE = service_ubus_session\n\n# Condition to start rule, existence of one of the following\n#\n# NONE - No start condition, application is spawn immediately\n# FILE filename - The existence of a file\n# RULE_COMPLETED id - Rule id completed successfully\n# NETDEVICE netdev - The existence of a networking device\n# IPC_OWNER owner - The existence of an IPC destination point\n# ENV_VAR name, value - Value of a variable\n#\n#START_COND = { NONE; FILE filename; PNAME pname; RULE_COMPLETED id; NETDEVICE netdev; IPC_OWNER owner, STATUS script, status }\nSTART_COND = RULE_COMPLETED service_system_init\n\n# Command with parameters, NONE for sync point\n#COMMAND = cmd parameters...\nCOMMAND = /sbin/ubusd -s /var/run/ubus-session/ubus.sock\n\n# Scheduling (priority) of the process\n#SCHED = { NICE value; FIFO value }\nSCHED = NICE 0\n\n# Daemon flag \\xa8C Process must not end\n#DAEMON = { YES, NO }\nDAEMON = NO\n\n# Condition to end rule and move to next rule, wait for one of the following:\n#\n# NONE - No monitor on the result, just spawn application and continue.\n# FILE filename - The existence of a file\n# EXIT status - The application exited with status. Other statuses are considered failure\n# NETDEVICE netdev - The existence of a networking device\n# IPC_OWNER owner - The existence of an IPC destination point\n# PROCESS_READY \\xa8C The process sent a READY event though PCD API.\n# WAIT msecs - Delay, ignore END_COND_TIMEOUT\n#\n#END_COND = { NONE; FILE filename; EXIT status; NETDEVICE netdev; IPC_OWNER owner; WAIT msecs; PROCESS_READY }\nEND_COND = NONE\n\n# Timeout for end condition. Fail if timeout expires. -1 if not relevant.\n#END_COND_TIMEOUT = msecs\nEND_COND_TIMEOUT = -1\n\n# Action upon failure, do one of the following actions upon failure\n# NONE \\xa8C Do not take any action\n# REBOOT - Reboot the system\n# RESTART - Restart the rule\n# EXEC_RULE id - Execute a rule\n#\n#FAILURE_ACTION = { NONE, REBOOT, RESTART, EXEC_RULE id }\nFAILURE_ACTION = RESTART\n\n# if RESTART is followed by a number, it will the number of restart allowed in FAILURE_RESET_COUNT hour(s). After this number of fail, the action will be definitively NONE.\n# Action upon second failure (only if the first one is RESTART), do one of the following actions upon failure \n# FAILURE_ACTION2 = {NONE | REBOOT | RESTART | EXEC_RULE} \n# Action upon next failures (only if the second one is RESTART), do one of the following actions upon failure \n# FAILURE_ACTION_NEXT = {NONE | REBOOT | RESTART | EXEC_RULE} \n# Interval in seconds between a failure and the next failure action.\n# FAILURE_INTERVAL = (0..4294967)\n# Time in hours before resetting the failure counter. 0: use only the first failure action.\n# FAILURE_RESET_COUNT = (0..1193)\n\n# Rule is Active or not (To be activated later by PCD API)\n#ACTIVE = { YES, NO }\nACTIVE = YES\n\n# User id for the process\n# USER = { UID | User name }\n\n# ping time out ,Fail if timeout expires.\n# ALIVE_TIMEOUT = 10000\n################### End of a rule block #############################\n",
+    "source": "private-source://PROFILE-G6-HJL/etc/pcd/ubus_session.pcd",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 3123,
+    "sha256": "c252f4e46f5415065208171eab019749bdce094570805b6dac48eb7fdeb35d84",
+    "content": "# Incl ude a rule file\n#INCLUDE = filename.pcd\n\n################### Start of a rule block #############################\n# Index of the rule\n#RULE = GROUPNAME_RULENAME\nRULE = service_rpcd\n\n# Condition to start rule, existence of one of the following\n#\n# NONE - No start condition, application is spawn immediately\n# FILE filename - The existence of a file\n# RULE_COMPLETED id - Rule id completed successfully\n# NETDEVICE netdev - The existence of a networking device\n# IPC_OWNER owner - The existence of an IPC destination point\n# ENV_VAR name, value - Value of a variable\n#\n#START_COND = { NONE; FILE filename; PNAME pname; RULE_COMPLETED id; NETDEVICE netdev; IPC_OWNER owner, STATUS script, status }\nSTART_COND = FILE /tmp/.boot.finish /var/run/ubus-session/ubus.sock\n\n# Command with parameters, NONE for sync point\n#COMMAND = cmd parameters...\nCOMMAND = /sbin/rpcd -t 30\n\n# Scheduling (priority) of the process\n#SCHED = { NICE value; FIFO value }\nSCHED = NICE 0\n\n# Daemon flag \u00a8C Process must not end\n#DAEMON = { YES, NO }\nDAEMON = YES\n\n# Condition to end rule and move to next rule, wait for one of the following:\n#\n# NONE - No monitor on the result, just spawn application and continue.\n# FILE filename - The existence of a file\n# EXIT status - The application exited with status. Other statuses are considered failure\n# NETDEVICE netdev - The existence of a networking device\n# IPC_OWNER owner - The existence of an IPC destination point\n# PROCESS_READY \u00a8C The process sent a READY event though PCD API.\n# WAIT msecs - Delay, ignore END_COND_TIMEOUT\n#\n#END_COND = { NONE; FILE filename; EXIT status; NETDEVICE netdev; IPC_OWNER owner; WAIT msecs; PROCESS_READY }\nEND_COND = NONE\n\n# Timeout for end condition. Fail if timeout expires. -1 if not relevant.\n#END_COND_TIMEOUT = msecs\nEND_COND_TIMEOUT = -1\n\n# Action upon failure, do one of the following actions upon failure\n# NONE \u00a8C Do not take any action\n# REBOOT - Reboot the system\n# RESTART - Restart the rule\n# EXEC_RULE id - Execute a rule\n#\n#FAILURE_ACTION = { NONE, REBOOT, RESTART, EXEC_RULE id }\nFAILURE_ACTION = RESTART\n\n# if RESTART is followed by a number, it will the number of restart allowed in FAILURE_RESET_COUNT hour(s). After this number of fail, the action will be definitively NONE.\n# Action upon second failure (only if the first one is RESTART), do one of the following actions upon failure \n# FAILURE_ACTION2 = {NONE | REBOOT | RESTART | EXEC_RULE} \n# Action upon next failures (only if the second one is RESTART), do one of the following actions upon failure \n# FAILURE_ACTION_NEXT = {NONE | REBOOT | RESTART | EXEC_RULE} \n# Interval in seconds between a failure and the next failure action.\n# FAILURE_INTERVAL = (0..4294967)\n# Time in hours before resetting the failure counter. 0: use only the first failure action.\n# FAILURE_RESET_COUNT = (0..1193)\n\n# Rule is Active or not (To be activated later by PCD API)\n#ACTIVE = { YES, NO }\nACTIVE = YES\n\n# User id for the process\n# USER = { UID | User name }\n\n# ping time out ,Fail if timeout expires.\n# ALIVE_TIMEOUT = 10000\n################### End of a rule block #############################\n",
+    "source": "private-source://PROFILE-G6-HJL/etc/pcd/rpcd.pcd",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 3099,
+    "sha256": "efbfe8e1c6ec8116460cbbb87704e3c5cc2272c58484e485238fd1de9868fae5",
+    "content": "# Incl ude a rule file\n#INCLUDE = filename.pcd\n\n################### Start of a rule block #############################\n# Index of the rule\n#RULE = GROUPNAME_RULENAME\nRULE = service_raccess\n\n# Condition to start rule, existence of one of the following\n#\n# NONE - No start condition, application is spawn immediately\n# FILE filename - The existence of a file\n# RULE_COMPLETED id - Rule id completed successfully\n# NETDEVICE netdev - The existence of a networking device\n# IPC_OWNER owner - The existence of an IPC destination point\n# ENV_VAR name, value - Value of a variable\n#\n#START_COND = { NONE; FILE filename; PNAME pname; RULE_COMPLETED id; NETDEVICE netdev; IPC_OWNER owner, STATUS script, status }\nSTART_COND = RULE_COMPLETED service_cfgmgr \n\n# Command with parameters, NONE for sync point\n#COMMAND = cmd parameters...\nCOMMAND = /usr/bin/raccess\n\n# Scheduling (priority) of the process\n#SCHED = { NICE value; FIFO value }\nSCHED = NICE 0\n\n# Daemon flag \\xa8C Process must not end\n#DAEMON = { YES, NO }\nDAEMON = YES\n\n# Condition to end rule and move to next rule, wait for one of the following:\n#\n# NONE - No monitor on the result, just spawn application and continue.\n# FILE filename - The existence of a file\n# EXIT status - The application exited with status. Other statuses are considered failure\n# NETDEVICE netdev - The existence of a networking device\n# IPC_OWNER owner - The existence of an IPC destination point\n# PROCESS_READY \\xa8C The process sent a READY event though PCD API.\n# WAIT msecs - Delay, ignore END_COND_TIMEOUT\n#\n#END_COND = { NONE; FILE filename; EXIT status; NETDEVICE netdev; IPC_OWNER owner; WAIT msecs; PROCESS_READY }\nEND_COND = NONE\n\n# Timeout for end condition. Fail if timeout expires. -1 if not relevant.\n#END_COND_TIMEOUT = msecs\nEND_COND_TIMEOUT = -1\n\n# Action upon failure, do one of the following actions upon failure\n# NONE \\xa8C Do not take any action\n# REBOOT - Reboot the system\n# RESTART - Restart the rule\n# EXEC_RULE id - Execute a rule\n#\n#FAILURE_ACTION = { NONE, REBOOT, RESTART, EXEC_RULE id }\nFAILURE_ACTION = RESTART\n\n# if RESTART is followed by a number, it will the number of restart allowed in FAILURE_RESET_COUNT hour(s). After this number of fail, the action will be definitively NONE.\n# Action upon second failure (only if the first one is RESTART), do one of the following actions upon failure \n# FAILURE_ACTION2 = {NONE | REBOOT | RESTART | EXEC_RULE} \n# Action upon next failures (only if the second one is RESTART), do one of the following actions upon failure \n# FAILURE_ACTION_NEXT = {NONE | REBOOT | RESTART | EXEC_RULE} \n# Interval in seconds between a failure and the next failure action.\n# FAILURE_INTERVAL = (0..4294967)\n# Time in hours before resetting the failure counter. 0: use only the first failure action.\n# FAILURE_RESET_COUNT = (0..1193)\n\n# Rule is Active or not (To be activated later by PCD API)\n#ACTIVE = { YES, NO }\nACTIVE = YES\n\n# User id for the process\n# USER = { UID | User name }\n\n# ping time out ,Fail if timeout expires.\n# ALIVE_TIMEOUT = 10000\n################### End of a rule block #############################\n",
+    "source": "private-source://PROFILE-G6-HJL/etc/pcd/raccess.pcd",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 3117,
+    "sha256": "0055067bc4b4e720fd5026c346d73ce231732ae0ac9a0cb0f9b41ebbccf2851f",
+    "content": "# Incl ude a rule file\n#INCLUDE = filename.pcd\n\n################### Start of a rule block #############################\n# Index of the rule\n#RULE = GROUPNAME_RULENAME\nRULE = service_USSA\n\n# Condition to start rule, existence of one of the following\n#\n# NONE - No start condition, application is spawn immediately\n# FILE filename - The existence of a file\n# RULE_COMPLETED id - Rule id completed successfully\n# NETDEVICE netdev - The existence of a networking device\n# IPC_OWNER owner - The existence of an IPC destination point\n# ENV_VAR name, value - Value of a variable\n#\n#START_COND = { NONE; FILE filename; PNAME pname; RULE_COMPLETED id; NETDEVICE netdev; IPC_OWNER owner, STATUS script, status }\nSTART_COND = RULE_COMPLETED service_cfgmgr\n\n# Command with parameters, NONE for sync point\n#COMMAND = cmd parameters...\nCOMMAND = /usr/bin/run_ussa.sh > /dev/console\n\n# Scheduling (priority) of the process\n#SCHED = { NICE value; FIFO value }\nSCHED = NICE 0\n\n# Daemon flag \\xa1\\xa7C Process must not end\n#DAEMON = { YES, NO }\nDAEMON = YES\n\n# Condition to end rule and move to next rule, wait for one of the following:\n#\n# NONE - No monitor on the result, just spawn application and continue.\n# FILE filename - The existence of a file\n# EXIT status - The application exited with status. Other statuses are considered failure\n# NETDEVICE netdev - The existence of a networking device\n# IPC_OWNER owner - The existence of an IPC destination point\n# PROCESS_READY \\xa1\\xa7C The process sent a READY event though PCD API.\n# WAIT msecs - Delay, ignore END_COND_TIMEOUT\n#\n#END_COND = { NONE; FILE filename; EXIT status; NETDEVICE netdev; IPC_OWNER owner; WAIT msecs; PROCESS_READY }\nEND_COND = NONE\n\n# Timeout for end condition. Fail if timeout expires. -1 if not relevant.\n#END_COND_TIMEOUT = msecs\nEND_COND_TIMEOUT = -1\n\n# Action upon failure, do one of the following actions upon failure\n# NONE \\xa1\\xa7C Do not take any action\n# REBOOT - Reboot the system\n# RESTART - Restart the rule\n# EXEC_RULE id - Execute a rule\n#\n#FAILURE_ACTION = { NONE, REBOOT, RESTART, EXEC_RULE id }\nFAILURE_ACTION = RESTART\n\n# if RESTART is followed by a number, it will the number of restart allowed in FAILURE_RESET_COUNT hour(s). After this number of fail, the action will be definitively NONE.\n# Action upon second failure (only if the first one is RESTART), do one of the following actions upon failure \n# FAILURE_ACTION2 = {NONE | REBOOT | RESTART | EXEC_RULE} \n# Action upon next failures (only if the second one is RESTART), do one of the following actions upon failure \n# FAILURE_ACTION_NEXT = {NONE | REBOOT | RESTART | EXEC_RULE} \n# Interval in seconds between a failure and the next failure action.\n# FAILURE_INTERVAL = (0..4294967)\n# Time in hours before resetting the failure counter. 0: use only the first failure action.\n# FAILURE_RESET_COUNT = (0..1193)\n\n# Rule is Active or not (To be activated later by PCD API)\n#ACTIVE = { YES, NO }\nACTIVE = YES\n\n# User id for the process\n# USER = { UID | User name }\n\n# ping time out ,Fail if timeout expires.\n# ALIVE_TIMEOUT = 10000\n################### End of a rule block #############################\n",
+    "source": "private-source://PROFILE-G6-HJL/etc/pcd/USSA.pcd",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 3273,
+    "sha256": "4461b99fc90987f858742640ee3de83f2b3730412e8d2684b60d0c314419cfbd",
+    "content": "# Incl ude a rule file\n#INCLUDE = filename.pcd\n\n################### Start of a rule block #############################\n# Index of the rule\n#RULE = GROUPNAME_RULENAME\nRULE = service_cfgmgr\n\n# Condition to start rule, existence of one of the following\n#\n# NONE - No start condition, application is spawn immediately\n# FILE filename - The existence of a file\n# RULE_COMPLETED id - Rule id completed successfully\n# NETDEVICE netdev - The existence of a networking device\n# IPC_OWNER owner - The existence of an IPC destination point\n# ENV_VAR name, value - Value of a variable\n#\n#START_COND = { NONE; FILE filename; PNAME pname; RULE_COMPLETED id; NETDEVICE netdev; IPC_OWNER owner, STATUS script, status }\nSTART_COND = RULE_COMPLETED service_ndk_wand service_msgmgr SECURITY_SERVICES service_wifi_sched service_dbmgr\n#START_COND = RULE_COMPLETED service_msgmgr service_system_init service_ndk_wand\n\n# Command with parameters, NONE for sync point\n#COMMAND = cmd parameters...\nCOMMAND = /usr/bin/cfgmgr > /dev/console\n\n# Scheduling (priority) of the process\n#SCHED = { NICE value; FIFO value }\nSCHED = NICE 0\n\n# Daemon flag - Process must not end\n#DAEMON = { YES, NO }\nDAEMON = YES\n\n# Condition to end rule and move to next rule, wait for one of the following:\n#\n# NONE - No monitor on the result, just spawn application and continue.\n# FILE filename - The existence of a file\n# EXIT status - The application exited with status. Other statuses are considered failure\n# NETDEVICE netdev - The existence of a networking device\n# IPC_OWNER owner - The existence of an IPC destination point\n# PROCESS_READY - The process sent a READY event though PCD API.\n# WAIT msecs - Delay, ignore END_COND_TIMEOUT\n#\n#END_COND = { NONE; FILE filename; EXIT status; NETDEVICE netdev; IPC_OWNER owner; WAIT msecs; PROCESS_READY }\nEND_COND = FILE /tmp/cfgmgr_socket\n\n# Timeout for end condition. Fail if timeout expires. -1 if not relevant.\n#END_COND_TIMEOUT = msecs\nEND_COND_TIMEOUT = -1\n\n# Action upon failure, do one of the following actions upon failure\n# NONE Do not take any action\n# REBOOT - Reboot the system\n# RESTART - Restart the rule\n# EXEC_RULE id - Execute a rule\n#\n#FAILURE_ACTION = { NONE, REBOOT, RESTART, EXEC_RULE id }\nFAILURE_ACTION = REBOOT\n\n# if RESTART is followed by a number, it will the number of restart allowed in FAILURE_RESET_COUNT hour(s). After this number of fail, the action will be definitively NONE.\n# Action upon second failure (only if the first one is RESTART), do one of the following actions upon failure \n# FAILURE_ACTION2 = {NONE | REBOOT | RESTART | EXEC_RULE} \n# Action upon next failures (only if the second one is RESTART), do one of the following actions upon failure \n# FAILURE_ACTION_NEXT = {NONE | REBOOT | RESTART | EXEC_RULE} \n# Interval in seconds between a failure and the next failure action.\n# FAILURE_INTERVAL = (0..4294967)\n# Time in hours before resetting the failure counter. 0: use only the first failure action.\n# FAILURE_RESET_COUNT = (0..1193)\n\n# Rule is Active or not (To be activated later by PCD API)\n#ACTIVE = { YES, NO }\nACTIVE = YES\n\n# User id for the process\n# USER = { UID | User name }\n\n# ping time out ,Fail if timeout expires.\n# ALIVE_TIMEOUT = 10000\n################### End of a rule block #############################\n",
+    "source": "private-source://PROFILE-G6-HJL/etc/pcd/cfgmgr.pcd",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 214,
+    "sha256": "7ffa125ce724fa9f0653fe2df05765cf57223af46b371d6d2e1efbafd27ed67b",
+    "content": "{\n  \"user\": \"appService\",\n  \"access\": {\n    \"log_agent\": {\n      \"methods\": [\n        \"notify_request_url\",\n        \"upload\"\n      ]\n    }\n  },\n  \"send\": [\n    \"log_agent\"\n  ],\n  \"publish\": [\n    \"log_agent\"\n  ]\n}\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/share/acl.d/log_agent_ubus_acl.json",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 283,
+    "sha256": "983a9fd67cbeb7c4ad3b43c0a067f7d8fb2865cd26f33fd08683dcfa3db63b7b",
+    "content": "{\n  \"user\": \"appService\",\n  \"access\": {\n    \"mesh\": {\n      \"methods\": [\n        \"get_topology\",\n        \"update_mesh_channel\",\n        \"send_ecd_config\",\n        \"get_debug_info\",\n        \"send_topology\"\n      ]\n    }\n  },\n  \"send\": [\n    \"mesh\"\n  ],\n  \"publish\": [\n    \"mesh\"\n  ]\n}",
+    "source": "private-source://PROFILE-G6-HJL/usr/share/acl.d/meshintf_ubus_acl.json",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 198,
+    "sha256": "48c5ee131f109ade0f05b99c2229d34127e44b724978c297029ba9bceea55cff",
+    "content": "{\n  \"user\": \"appService\",\n  \"access\": {\n    \"station_stats\": {\n      \"methods\": [\n        \"get_stats\"\n      ]\n    }\n  },\n  \"send\": [\n    \"station_stats\"\n  ],\n  \"publish\": [\n    \"station_stats\"\n  ]\n}",
+    "source": "private-source://PROFILE-G6-HJL/usr/share/acl.d/libdevice_usage_ubus_acl.json",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 174,
+    "sha256": "0d12ce133e2d9acf1b840880caad36ded93c2604671bbf1e633ed798dc199c51",
+    "content": "{\n  \"user\": \"appService\",\n  \"access\": {\n    \"system\": {\n      \"methods\": [\n        \"board\"\n      ]\n    }\n  },\n  \"send\": [\n    \"system\"\n  ],\n  \"publish\": [\n    \"system\"\n  ]\n}\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/share/acl.d/boardd_ubus_acl.json",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 1353,
+    "sha256": "3c07dbd95c7d4b057c2c12611a2e06950457681e980e05b75cd74302dee8ac31",
+    "content": "{\n  \"user\": \"appService\",\n  \"access\": {\n    \"file\": {\n      \"methods\": [\n        \"read\",\n        \"write\",\n        \"list\",\n        \"stat\",\n        \"md5\",\n        \"exec\"\n      ]\n    },\n    \"session\": {\n      \"methods\": [\n        \"create\",\n        \"list\",\n        \"grant\",\n        \"revoke\",\n        \"access\",\n        \"set\",\n        \"get\",\n        \"unset\",\n        \"destroy\",\n        \"login\"\n      ]\n    },\n    \"uci\": {\n      \"methods\": [\n        \"configs\",\n        \"get\",\n        \"state\",\n        \"add\",\n        \"set\",\n        \"delete\",\n        \"rename\",\n        \"order\",\n        \"changes\",\n        \"revert\",\n        \"commit\",\n        \"apply\",\n        \"confirm\",\n        \"rollback\",\n        \"reload_config\",\n        \"batch\"\n      ]\n    },\n    \"rpc-sys\": {\n      \"methods\": [\n        \"password_set\",\n        \"upgrade_test\",\n        \"upgrade_start\",\n        \"upgrade_clean\",\n        \"factory\",\n        \"reboot\"\n      ]\n    },\n    \"iwinfo\": {\n      \"methods\": [\n        \"devices\",\n        \"info\",\n        \"scan\",\n        \"assoclist\",\n        \"freqlist\",\n        \"txpowerlist\",\n        \"countrylist\",\n        \"phyname\"\n      ]\n    },\n    \"rpcnwi\": {\n      \"methods\": [\n        \"debug\"\n      ]\n    }\n  },\n  \"send\": [\n    \"rpcnwi\"\n  ],\n  \"publish\": [\n    \"file\",\n    \"session\",\n    \"uci\",\n    \"rpc-sys\",\n    \"iwinfo\",\n    \"rpcnwi\",\n    \"luci-rpc-plugin-*\"\n  ]\n}\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/share/acl.d/rpcd_ubus_acl.json",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 190,
+    "sha256": "732e01feec2244ca04b8fd81e04cb2b8d50a3d87f1bbec43c77d09672f5a8132",
+    "content": "{\n  \"user\": \"appService\",\n  \"access\": {\n    \"oping\": {\n      \"methods\": [\n        \"oping4\",\n        \"oping6\"\n      ]\n    }\n  },\n  \"send\": [\n    \"oping\"\n  ],\n  \"publish\": [\n    \"oping\"\n  ]\n}\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/share/acl.d/oping_ubus_acl.json",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 1808,
+    "sha256": "dfdd36e87355619972fd81164c70c3e7117062378e781b76e6081f255118d7ec",
+    "content": "{\n  \"user\": \"appService\",\n  \"access\": {\n    \"capin\": {\n      \"methods\": [\n        \"get_radios\",\n        \"update_radio\",\n        \"get_vaps\",\n        \"update_vap\",\n        \"set_blacklist_sta\",\n        \"remove_blacklist_sta\",\n        \"get_blacklist_station\",\n        \"get_blacklist_stas\",\n        \"set_firewall_paused_station\",\n        \"set_firewall_dhcp_station\",\n        \"set_firewall_delete_paused\",\n        \"set_firewall_delete_dhcp\",\n        \"get_firewall_paused_rule\",\n        \"get_firewall_dhcp_rule\",\n        \"get_firewall_paused_rules\",\n        \"get_network_interfaces\",\n        \"get_network_interface\",\n        \"get_internet_wan_counters\",\n        \"radio_scan\",\n        \"scan_results\",\n        \"site_survey\",\n        \"get_current_channel_stats\",\n        \"get_radio_stats\",\n        \"get_connected_stations\",\n        \"get_dhcpv4_leases\",\n        \"deauthenticate_sta\",\n        \"diassociate_station\",\n        \"board\",\n        \"system\",\n        \"set_auto_channel\",\n        \"get_ap_workmode\",\n        \"get_primary_mac\",\n        \"get_parent_mac\",\n        \"radio_restart\",\n        \"get_wds_links_info\",\n        \"get_offchan_stats\",\n        \"get_ap_manufacturer_name\",\n        \"set_local_rrm_config\",\n        \"update_logcollector_status\",\n        \"get_nol_channels_list\",\n        \"reset_vap\",\n        \"admin_password_reset\",\n        \"factory_reset\",\n        \"get_current_country_channels\",\n        \"get_device_usage\",\n        \"init_device_usage\",\n        \"get_nwi\",\n        \"get_channel_utilization\",\n        \"create_fetch_log\",\n        \"get_phyrate\",\n        \"get_connected_devices_list\",\n        \"tr143\",\n        \"get_mesh_rest_listen_address\",\n        \"get_encrypt_decrypt_string\",\n\t    \"reboot\",\n\t    \"get_timezone\",\n        \"get_all_connected_stations\"\n      ]\n    }\n  },\n  \"publish\": [\n    \"capin\"\n  ]\n}\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/share/acl.d/capin_ubus_acl.json",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 180,
+    "sha256": "d13cde3d72565e9978cfeaad479c6ab79dce73ab890ed5fd7cd0877a342fb925",
+    "content": "{\n  \"user\": \"appService\",\n  \"access\": {\n    \"apmetric\": {\n      \"methods\": [\n        \"dummy\"\n      ]\n    }\n  },\n  \"send\": [\n    \"apmetric\"\n  ],\n  \"publish\": [\n    \"apmetric\"\n  ]\n}\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/share/acl.d/apmetric_ubus_acl.json",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 197,
+    "sha256": "973316a61b1cf7e289442b4584b7159f89277398cefd1158c053596562507957",
+    "content": "{\n  \"user\": \"appService\",\n  \"access\": {\n    \"network.status\": {\n      \"methods\": [\n        \"dummy\"\n      ]\n    }\n  },\n  \"send\": [\n    \"network.status\"\n  ],\n  \"publish\": [\n    \"network.status\"\n  ]\n}",
+    "source": "private-source://PROFILE-G6-HJL/usr/share/acl.d/ethmon_ubus_acl.json",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 514,
+    "sha256": "233287b2fe13aca951b591fed798c90a445b8b14e034f3dccdd8f2412be7910f",
+    "content": "{\n\"user\": \"appService\",\n  \"access\": {\n    \"usp.raw\": {\n      \"methods\": [\n        \"dump_schema\",\n        \"list_operate\",\n        \"list_events\",\n        \"get\",\n        \"getm_values\",\n        \"instances\",\n        \"set\",\n        \"setm_values\",\n        \"add_object\",\n        \"del_object\",\n        \"operate\",\n        \"transaction_start\",\n        \"transaction_abort\",\n        \"transaction_commit\"\n      ]\n    }\n  },\n  \"send\": [\n    \"usp.raw\",\"usp.event\",\"usp.AddObj\",\"usp.DelObj\"\n  ],\n  \"publish\": [\n    \"usp.raw\"\n  ]\n}\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/share/acl.d/nuspd_acl.json",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 346,
+    "sha256": "8ec03cae77b54807fe2d7c2fee5159d195c8f089658bc7cf84558642c91095af",
+    "content": "{\n  \"user\": \"appService\",\n    \"access\": {\n      \"raccess\": \n      {\n\t\"methods\": [\"command\"]\n      },\n      \"stats\": \n      {\n\t\"methods\": [\"dummy\"]\n      },\n     \"nokia.nal\":\n      {\n\t\"methods\": [\"nokia.nal.notifyDeviceStatusChange\"]\n      }\n\n    },\n    \"send\": [\"stats\",\"nokia.nal.notifyDeviceStatusChange\"],\n    \"publish\": [\"raccess\",\"stats\"]\n}\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/share/acl.d/ua_ubus_acl.json",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 340,
+    "sha256": "af51d2697a5baf9add4175b357bc795edb472a6f81300972c7e8aa51b1aca5c5",
+    "content": "{\n\"user\": \"appService\",\n\"access\": {\n\"obuspa\":\n{\n\"methods\": [\"command\"]\n},\n\"stats\":\n{\n\"methods\": [\"dummy\"]\n}\n},\n\"send\": [\"stats\",\"usp.CfgUpdate\"],\n\"subscribe\": [\"usp.raw\"],\n\"listen\": [\"usp.raw\",\"usp.event\",\"usp.AddObj\",\"usp.DelObj\",\"nokia.pluginmgr.changeDUComplete\",\"nokia.prpllcmadapter.changeDUComplete\"],\n\"publish\": [\"obuspa\",\"stats\"]\n}\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/share/acl.d/obuspa_ubus_acl.json",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 259,
+    "sha256": "1fd5a15ec6d2e350d6862f6cffd695da83c13672103118758d040bb790d7b3e7",
+    "content": "{\n  \"user\": \"appService\",\n  \"access\": {\n    \"fonendoscope\": {\n      \"methods\": [\n        \"processes\",\n        \"stop\",\n        \"start\",\n        \"restart\",\n\t\"action\"\n      ]\n    }\n  },\n  \"send\": [\n    \"fonendoscope\"\n  ],\n  \"publish\": [\n    \"fonendoscope\"\n  ]\n}\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/share/acl.d/fonendoscope_ubus_acl.json",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 304,
+    "sha256": "b414b3867f110ae7a36592912cd7ec559141a04e22f8914c48f996cc2b952f58",
+    "content": "{\n  \"user\": \"appService\",\n  \"access\": {\n    \"dhcpmon\": {\n      \"methods\": [\n        \"ipv4leases\",\n        \"notify_device_info\"\n      ]\n    },\n    \"dnsmasq\": {\n      \"methods\": [\n\t\"metrics\"\n      ]\n    }\n  },\n  \"send\": [\n    \"dnsmasq\",\n    \"dhcpmon\"\n  ],\n  \"publish\": [\n    \"dnsmasq\",\n    \"dhcpmon\"\n  ]\n}\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/share/acl.d/dhcpmon_ubus_acl.json",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 313,
+    "sha256": "2119a770081e6a8183d87a0d60f7be26c0baf6166de674f86edc45cdc31fd23e",
+    "content": "{\n  \"user\": \"appService\",\n  \"access\": {\n    \"nokia.ndk.uva_dbus\": {\n      \"methods\": [\n      ]\n    }\n    },\n  \"subscribe\": [\n\"nokia.cfgmgr.notifyUvaThresholdUpdate\"\n  ],\n  \"listen\": [\n\"nokia.cfgmgr.notifyUvaThresholdUpdate\"\n  ],\n  \"send\": [\n\"nokia.ndk.uva_dbus\"\n  ],\n  \"publish\": [\n    \"nokia.ndk.uva_dbus\"\n  ]\n}\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/share/acl.d/uva_ubus_acl.json",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 308,
+    "sha256": "8c3776e04a1aa8f003ab0f6519f2a31b8d93f02be23ad98cae78f5b5fc165c39",
+    "content": "{\n  \"user\": \"appService\",\n  \"access\": {\n    \"apcloud_event\": {\n      \"methods\": [\n        \"update\"\n      ]\n    }\n  },\n  \"subscribe\": [\n    \"mesh\"\n  ],\n  \"listen\": [\n    \"mesh\",\n    \"ubus.object.add\",\n    \"ubus.object.remove\"\n  ],\n  \"send\": [\n    \"apcloud_event\"\n  ],\n  \"publish\": [\n    \"apcloud_event\"\n  ]\n}\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/share/acl.d/apcloud_ubus_acl.json",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 373,
+    "sha256": "c4c3a0aab5d87a55950d6b31d65024204652cac3b5277c39e34d10b76e90d213",
+    "content": "{\n  \"user\": \"appService\",\n  \"access\": {\n    \"ookla\": {\n      \"methods\": [\n        \"measure\",\n        \"measure_sync\",\n        \"get\",\n        \"config\"\n      ]\n    },\n    \"bandwidth\": {\n      \"methods\": [\n        \"measure\",\n        \"measure_sync\",\n        \"get\"\n      ]\n    }\n  },\n  \"send\": [\n    \"ookla\",\n    \"bandwidth\"\n  ],\n  \"publish\": [\n    \"ookla\",\n    \"bandwidth\"\n  ]\n}",
+    "source": "private-source://PROFILE-G6-HJL/usr/share/acl.d/ookla_ubus_acl.json",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 1204,
+    "sha256": "752116a81c672db99fe82a29225a3d7fd8d364c71f9b0ae8807a3cf170b2af95",
+    "content": "{\n  \"user\": \"appService\",\n  \"access\": {\n    \"nokia.nwfa.ussa\": {\n      \"methods\": [\n        \"getVersionInfo\",\n        \"getRadioCapability\",\n        \"getRadioInfo\",\n        \"getRadioApIntfsInfo\",\n        \"getRadioIntfStats\",\n        \"getVapInfo\",\n        \"getVapIntfStats\",\n        \"getStaInfo\",\n        \"getCurChannelInfo\",\n        \"getOffChannelInfo\",\n        \"getNeighborAPInfo\",\n        \"get1905interfacesList\",\n        \"getBstaIntfInfo\",\n        \"applyBackhaulCredentialToBsta\",\n        \"setBstaAutoConnect\",\n        \"getChannel\",\n        \"setChannel\",\n        \"getEirp\",\n        \"setEirp\",\n        \"getLinkMetrics\",\n        \"setStaMon\",\n        \"setBeaconRequest\",\n        \"setBTMRequest\",\n        \"getRadioHtCap\",\n        \"getRadioVhtCap\",\n        \"getRadioHeCap\",\n        \"getNolChannelList\",\n        \"triggerScan\",\n        \"setBlockClient\",\n        \"addVendorIE\",\n        \"delVendorIE\",\n        \"getScanStatus\",\n        \"getScanCap\",\n        \"getRadioAvaliableChannelList\",\n        \"disassocSta\",\n        \"getDefault802dot1qSetting\",\n        \"setDefault802dot1qSetting\",\n        \"getRadioAdvancedCapability\",\n\t\"getChannelUtilization\"\n      ]\n    }\n  },\n  \"publish\": [\n    \"nokia.nwfa.ussa\"\n  ]\n}\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/share/acl.d/ussa_ubus_acl.json",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 176,
+    "sha256": "097524a02b2c351c1c8d5f18ae633a97d2b76d91069ac5174c2a86089bd4b778",
+    "content": "{\n  \"user\": \"appService\",\n  \"access\": {\n    \"nemo\": {\n      \"methods\": [\n        \"reload_devices\"\n      ]\n    }\n  },\n  \"send\": [\n    \"nemo\"\n  ],\n  \"publish\": [\n    \"nemo\"\n  ]\n}",
+    "source": "private-source://PROFILE-G6-HJL/usr/share/acl.d/nemo_ubus_acl.json",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 176,
+    "sha256": "b2f176104b9cdde3b8f42619851e3dd575186ecf700d51955df4feb757773a74",
+    "content": "{\n  \"user\": \"appService\",\n  \"access\": {\n    \"wifimon\": {\n      \"methods\": [\n        \"dummy\"\n      ]\n    }\n  },\n  \"send\": [\n    \"wifimon\"\n  ],\n  \"publish\": [\n    \"wifimon\"\n  ]\n}",
+    "source": "private-source://PROFILE-G6-HJL/usr/share/acl.d/wifimon_ubus_acl.json",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 831,
+    "sha256": "71fcd77522192b6d5eb80f7c183ddd4a0d851a110b95e3565a8ddbeef3588703",
+    "content": "{\n  \"user\": \"appService\",\n  \"access\": {\n    \"mqtt\": {\n      \"methods\": [\n        \"publish\",\n        \"subscribe\",\n        \"reconnect\",\n        \"connect\"\n      ]\n    }\n  },\n  \"subscribe\": [\n    \"wifimon\",\n    \"nemo\",\n    \"dhcp\",\n    \"dnsmasq\",\n    \"dhcpmon\",\n    \"bandwidth\",\n    \"ookla\",\n    \"network.status\",\n    \"apcloud_event\",\n    \"apcloud\",\n    \"fonendoscope\",\n    \"mesh\",\n    \"log_agent\",\n    \"stats\",\n    \"station_stats\",\n    \"rpcnwi\",\n    \"apmetric\"\n  ],\n  \"listen\": [\n    \"wifimon\",\n    \"nemo\",\n    \"dhcp\",\n    \"dnsmasq\",\n    \"dhcpmon\",\n    \"bandwidth\",\n    \"ookla\",\n    \"network.status\",\n    \"apcloud_event\",\n    \"apcloud\",\n    \"fonendoscope\",\n    \"mesh\",\n    \"log_agent\",\n    \"stats\",\n    \"station_stats\",\n    \"rpcnwi\",\n    \"apmetric\",\n    \"ubus.object.add\",\n    \"ubus.object.remove\"\n  ],\n  \"publish\": [\n    \"mqtt\"\n  ]\n}\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/share/acl.d/plasmodium_ubus_acl.json",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 179,
+    "sha256": "f9ffec0554e0dd2e429f7c1fc843393c6bd97c4af843ba8f4c0d1020a7d22a67",
+    "content": "{\n\t\"unauthenticated\": {\n\t\t\"description\": \"Access controls for unauthenticated requests\",\n\t\t\"read\": {\n\t\t\t\"ubus\": {\n\t\t\t\t\"session\": [\n\t\t\t\t\t\"access\",\n\t\t\t\t\t\"login\"\n\t\t\t\t]\n\t\t\t}\n\t\t}\n\t}\n}\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/share/rpcd/acl.d/unauthenticated.json",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 117,
+    "sha256": "ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9",
+    "content": "#!/bin/sh\n[ -x ${IPKG_INSTROOT}/lib/functions.sh ] || exit 0\n. ${IPKG_INSTROOT}/lib/functions.sh\ndefault_prerm $0 $@\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/rpcd-libdevice_usage.prerm",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 117,
+    "sha256": "ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9",
+    "content": "#!/bin/sh\n[ -x ${IPKG_INSTROOT}/lib/functions.sh ] || exit 0\n. ${IPKG_INSTROOT}/lib/functions.sh\ndefault_prerm $0 $@\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/rpcd-mod-iwinfo.prerm",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 117,
+    "sha256": "ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9",
+    "content": "#!/bin/sh\n[ -x ${IPKG_INSTROOT}/lib/functions.sh ] || exit 0\n. ${IPKG_INSTROOT}/lib/functions.sh\ndefault_prerm $0 $@\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/rpcd-mod-nokia-linux-cmds.prerm",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 10,
+    "sha256": "4e239034b1a491631907065c8da47955f0c53cec432ef2bd94f7d4359f69f17e",
+    "content": "/bin/ubus\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/ubus.list",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 117,
+    "sha256": "ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9",
+    "content": "#!/bin/sh\n[ -x ${IPKG_INSTROOT}/lib/functions.sh ] || exit 0\n. ${IPKG_INSTROOT}/lib/functions.sh\ndefault_prerm $0 $@\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/procd.prerm",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 380,
+    "sha256": "16e279d75322dd708c6673b7897556bee070a4eec71d9643444a9d8a907c1dc2",
+    "content": "Package: rpcd-mod-rpcsys\nVersion: 2019-12-10-aaa08366-2\nDepends: libc, libssp, librt, libpthread, libubus, libubox20191228, rpcd\nSource: package/system/rpcd\nSourceName: rpcd-mod-rpcsys\nLicense: ISC\nSection: utils\nMaintainer: Jo-Philipp Wich <jo@mein.io>\nArchitecture: aarch64_cortex-a53\nInstalled-Size: 3942\nDescription:  Provides ubus calls for sysupgrade and password changing.\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/rpcd-mod-rpcsys.control",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 117,
+    "sha256": "ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9",
+    "content": "#!/bin/sh\n[ -x ${IPKG_INSTROOT}/lib/functions.sh ] || exit 0\n. ${IPKG_INSTROOT}/lib/functions.sh\ndefault_prerm $0 $@\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/rpcd.prerm",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 24,
+    "sha256": "bad2a65318f68a141674dc3398aa3d9bd68ef6e05791e1d3143ef4d77b9a268e",
+    "content": "/usr/lib/rpcd/rpcsys.so\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/rpcd-mod-rpcsys.list",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 233,
+    "sha256": "4e5b628c9ce2161ff8b50a67d21e298bae65e65457ca8a36fffee743aa4ca7e8",
+    "content": "/usr/bin/ussa_cli\n/usr/etc/ussa/ReleaseNotes\n/usr/bin/ussa\n/usr/lib/libussa_ubus.so\n/usr/lib/libussa_nil.so\n/usr/bin/nwhed\n/usr/lib/libussa.so\n/etc/hotplug.d/net/10_ussa\n/usr/lib/libnwal.so\n/usr/bin/run_ussa.sh\n/usr/bin/run_nwhed.sh\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/ussa.list",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 411,
+    "sha256": "e25fdfb356f9d6f0103791c54609eeac01f14825f6fd91ae63c0e52fc9a047bf",
+    "content": "Package: rpcd-mod-nokia-hlapi-event-notify\nVersion: 2019-12-10-aaa08366-2\nDepends: libc, libssp, librt, libpthread, libubus, libubox20191228, rpcd, cfgmgr_bin\nSource: package/system/rpcd\nSourceName: rpcd-mod-nokia-hlapi-event-notify\nLicense: ISC\nSection: utils\nMaintainer: Jo-Philipp Wich <jo@mein.io>\nArchitecture: aarch64_cortex-a53\nInstalled-Size: 5747\nDescription:  Provides event notify for cfg subscribe.\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/rpcd-mod-nokia-hlapi-event-notify.control",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 16,
+    "sha256": "3987cdf4e46c394399c136d710e5edacac0fbc69c37cf5b1f1cec64a0c6ab0a6",
+    "content": "/lib/libubus.so\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/libubus.list",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 373,
+    "sha256": "78c8c3cce10d68a9ba34121a6f2301222bd411eac8d54f7b4e6453f22893685f",
+    "content": "Package: rpcd-mod-file\nVersion: 2019-12-10-aaa08366-2\nDepends: libc, libssp, librt, libpthread, libubus, libubox20191228, rpcd\nSource: package/system/rpcd\nSourceName: rpcd-mod-file\nLicense: ISC\nSection: utils\nMaintainer: Jo-Philipp Wich <jo@mein.io>\nArchitecture: aarch64_cortex-a53\nInstalled-Size: 7092\nDescription:  Provides ubus calls for file and directory operations.\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/rpcd-mod-file.control",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 457,
+    "sha256": "c721c9e9b3035f4074d4e43a1dfd9f87bddfa052aa4fc0f61a06ce61ae2862b6",
+    "content": "Package: mod-amxb-ubus\nVersion: v3.3.5-1\nDepends: libc, libssp, librt, libpthread, libamxc, libamxb, libamxd, ubus\nSource: /repo/builder/pullme_BBDR2404OpenWrtB/sw/working/nokia_package/feed_prpl/ambiorix/mods/mod-amxb-ubus\nSourceName: mod-amxb-ubus\nLicense: BSD-2-Clause-Patent\nLicenseFiles: LICENSE\nSection: opt\nMaintainer: Soft At Home <support.opensource@softathome.com>\nArchitecture: aarch64_cortex-a53\nInstalled-Size: 26470\nDescription:  Ubus Backend\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/mod-amxb-ubus.control",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 117,
+    "sha256": "ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9",
+    "content": "#!/bin/sh\n[ -x ${IPKG_INSTROOT}/lib/functions.sh ] || exit 0\n. ${IPKG_INSTROOT}/lib/functions.sh\ndefault_prerm $0 $@\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/netifd.prerm",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 117,
+    "sha256": "ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9",
+    "content": "#!/bin/sh\n[ -x ${IPKG_INSTROOT}/lib/functions.sh ] || exit 0\n. ${IPKG_INSTROOT}/lib/functions.sh\ndefault_prerm $0 $@\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/cfgmgr_share_inc.prerm",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 22,
+    "sha256": "2f9eb4951889ed4d626dd6c48976af490722ad95dbac2f0cb48dbb18f0384534",
+    "content": "/usr/lib/rpcd/file.so\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/rpcd-mod-file.list",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 117,
+    "sha256": "ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9",
+    "content": "#!/bin/sh\n[ -x ${IPKG_INSTROOT}/lib/functions.sh ] || exit 0\n. ${IPKG_INSTROOT}/lib/functions.sh\ndefault_prerm $0 $@\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/rpcd-libap_metrics.prerm",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 323,
+    "sha256": "954627c29e72af28e544bc4877b186ac08935d16d00ca9a0e148a21c9e9ba519",
+    "content": "Package: libubus\nVersion: 2022-06-01-2bebf93c-1\nDepends: libc, libssp, librt, libpthread, libubox20191228\nSource: package/system/ubus\nSourceName: libubus\nLicense: LGPL-2.1\nSection: libs\nMaintainer: Felix Fietkau <nbd@nbd.name>\nArchitecture: aarch64_cortex-a53\nInstalled-Size: 10035\nDescription:  OpenWrt RPC client library\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/libubus.control",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 117,
+    "sha256": "ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9",
+    "content": "#!/bin/sh\n[ -x ${IPKG_INSTROOT}/lib/functions.sh ] || exit 0\n. ${IPKG_INSTROOT}/lib/functions.sh\ndefault_prerm $0 $@\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/mod-amxb-ubus.prerm",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 34,
+    "sha256": "09c79b3310c1e7d5d96c23a30d00488ae2aa51ea58fb7a2d2b2825d8ffe5aa4b",
+    "content": "/usr/lib/rpcd/cust/nokia-mcast.so\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/rpcd-mod-nokia-mcast.list",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 872,
+    "sha256": "4bc4bf24c6ecdf7efa9c2790dec683a7bb809a715af2a07c34881c5899dc26d1",
+    "content": "Package: cfgmgr_bin\nVersion: 1.2.0\nDepends: libc, libssp, librt, libpthread, nsb_header, sec_engine, libnusp, libixml, ritool, libjson-c5, libstdcpp6, ndk-rgw-header, ndk-rgw-sal-api, ndk-rgw-library, salndk, libubus, libubox20191228, libblobmsg-json, cslib, zlib, wlandrv, hcfg-tool, n-bus, ndbus, libupgrade, napt, libmac_addr, sal, vnetlib, libdp_rm, timer, dataModel, dnsext, errHandling, featuredb, restore_cfg, evt_plugins, lanhosts, uplinkmgr, idl2json, oflt, libphy, ndk_impl, obj2json, sched, extfs-hal, nil_stub, pcd, localrrm, diagnosis, mapper, dbmgr, dbus-signal, cfg_appmsg, nil-homeagent, dmhandler_base, bsp-hal, wlandrv, db_wrapper, dm_utility\nSource: /repo/builder/pullme_BBDR2404OpenWrtB/sw/nokia_package/nokia_app/app/cfgmgr/cfgmgr_bin\nSourceName: cfgmgr_bin\nSection: Nokia\nArchitecture: aarch64_cortex-a53\nInstalled-Size: 1228475\nDescription:  cfgmgr\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/cfgmgr_bin.control",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 374,
+    "sha256": "2779ed960db7d4c32866ca461da88cc2683c5d24fad35227d1b584522327614e",
+    "content": "Package: rpcd-libap_metrics\nVersion: 24.03.1-1\nDepends: libc, libssp, librt, libpthread, rpcd, libubox20191228, ubus\nSource: /repo/builder/pullme_BBDR2404OpenWrtB/sw/working/nokia_package/nokia_howi/rpcd-libap_metrics\nSourceName: rpcd-libap_metrics\nLicense: ISC\nSection: fon\nArchitecture: aarch64_cortex-a53\nInstalled-Size: 7747\nDescription:  OpenWrt ubus RPC libap_metrics\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/rpcd-libap_metrics.control",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 117,
+    "sha256": "ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9",
+    "content": "#!/bin/sh\n[ -x ${IPKG_INSTROOT}/lib/functions.sh ] || exit 0\n. ${IPKG_INSTROOT}/lib/functions.sh\ndefault_prerm $0 $@\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/rpcd-mod-nokia-mcast.prerm",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 0,
+    "sha256_alias": "DIGEST-031",
+    "content": "",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/cfgmgr_share_inc.list",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 338,
+    "sha256": "549330e7ff7a09e693201649f209615e08806d9b966016c2fe0dda2cac020dda",
+    "content": "/lib/netifd/proto/dhcp.sh\n/etc/init.d/network\n/lib/netifd/netifd-proto.sh\n/etc/hotplug.d/iface/00-netstate\n/sbin/ifdown\n/lib/netifd/dhcp.script\n/usr/share/udhcpc/default.script\n/lib/network/config.sh\n/sbin/netifd\n/sbin/devstatus\n/etc/hotplug.d/net/20-smp-tune\n/lib/netifd/utils.sh\n/lib/netifd/netifd-wireless.sh\n/sbin/ifstatus\n/sbin/ifup\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/netifd.list",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 33,
+    "sha256": "b4d317bc273ea4d8fc91b7a99b676e29deca5db176b76a8b59d3bb3ca4eb2bdf",
+    "content": "/usr/lib/rpcd/libdevice_usage.so\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/rpcd-libdevice_usage.list",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 117,
+    "sha256": "ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9",
+    "content": "#!/bin/sh\n[ -x ${IPKG_INSTROOT}/lib/functions.sh ] || exit 0\n. ${IPKG_INSTROOT}/lib/functions.sh\ndefault_prerm $0 $@\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/cfgmgr_bin.prerm",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 177,
+    "sha256": "5de4fbb9fa4694365ead43f8b0f1912683262ca27a1ed0bcbd29c4e7378bf093",
+    "content": "/sbin/askfirst\n/etc/hotplug.json\n/sbin/procd\n/lib/libsetlbf.so\n/lib/functions/procd.sh\n/sbin/udevtrigger\n/sbin/upgraded\n/sbin/reload_config\n/etc/hotplug-preinit.json\n/sbin/init\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/procd.list",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 24,
+    "sha256": "1b59578cd8e790f81b5369b944fbe52fc8f2b5db5dc49305dfd1a9ab2ae849ba",
+    "content": "/usr/lib/rpcd/iwinfo.so\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/rpcd-mod-iwinfo.list",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 222,
+    "sha256": "e88706efd5a1fc24dc10cbf0a9ea1fdac7a2b9018e44589f86a97686e71e71cc",
+    "content": "/usr/bin/mods/amxb/mod-amxb-ubus.so\n/usr/bin/forward_ubus_server.sh\n/usr/lib/libamxb_ubus.so.3\n/usr/lib/libamxb_ubus.so.3.3.5\n/usr/bin/mods/amxb/05-mod-amxb-ubus.so\n/usr/bin/forward_ubus_client.sh\n/usr/lib/libamxb_ubus.so\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/mod-amxb-ubus.list",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 117,
+    "sha256": "ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9",
+    "content": "#!/bin/sh\n[ -x ${IPKG_INSTROOT}/lib/functions.sh ] || exit 0\n. ${IPKG_INSTROOT}/lib/functions.sh\ndefault_prerm $0 $@\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/rpcd-libping.prerm",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 380,
+    "sha256": "35047be553d88de4d23eff59a476e98b15b204aecc0c95f6af4ebadd855164bb",
+    "content": "/usr/bin/dbgen_bin\n/usr/dbwrapper_callbacks/000-alias_callback.so\n/usr/bin/checkmesh.sh\n/usr/bin/cfgcli\n/usr/bin/dhcp6c_ext.sh\n/usr/bin/wlan_guest_disable.sh\n/usr/bin/tr181\n/usr/lib/libdbgen.so\n/usr/exe/upload_logs\n/etc/lan_backup_address.conf\n/usr/bin/cfgmgr\n/usr/bin/cfgmgr_db_prepare\n/usr/bin/wifi_phy_monitor.sh\n/etc/pcd/cfgmgr.pcd\n/usr/dbwrapper_callbacks/000-rg_callback.so\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/cfgmgr_bin.list",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 382,
+    "sha256": "d57567f5d3d413c4f6f773b660b25e0000687b4f33a80abdae9741e1f6a1ab89",
+    "content": "Package: rpcd-libdevice_usage\nVersion: 24.02.1-1\nDepends: libc, libssp, librt, libpthread, rpcd, libubox20191228, ubus\nSource: /repo/builder/pullme_BBDR2404OpenWrtB/sw/working/nokia_package/nokia_howi/rpcd-libdevice_usage\nSourceName: rpcd-libdevice_usage\nLicense: ISC\nSection: fon\nArchitecture: aarch64_cortex-a53\nInstalled-Size: 6954\nDescription:  OpenWrt ubus RPC libdevice_usage\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/rpcd-libdevice_usage.control",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 52,
+    "sha256": "a86d5abc452ba63e80f2282a61fb67921af6f99d8bbb73098af686297bb52f63",
+    "content": "/usr/lib/rpcd/libap_metrics.so\n/etc/config/apmetric\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/rpcd-libap_metrics.list",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 332,
+    "sha256": "c8ec797abad616048b6ee74a2ab328cb620d2635f015f754a15d253447eaba59",
+    "content": "Package: ubus\nVersion: 2022-06-01-2bebf93c-1\nDepends: libc, libssp, librt, libpthread, libubus, libblobmsg-json, ubusd\nSource: package/system/ubus\nSourceName: ubus\nLicense: LGPL-2.1\nSection: base\nMaintainer: Felix Fietkau <nbd@nbd.name>\nArchitecture: aarch64_cortex-a53\nInstalled-Size: 6225\nDescription:  OpenWrt RPC client utility\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/ubus.control",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 117,
+    "sha256": "ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9",
+    "content": "#!/bin/sh\n[ -x ${IPKG_INSTROOT}/lib/functions.sh ] || exit 0\n. ${IPKG_INSTROOT}/lib/functions.sh\ndefault_prerm $0 $@\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/ussa.prerm",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 406,
+    "sha256": "16f7119da17eda9061a913111a72c509ae8b56e203ce49494391f530e814948e",
+    "content": "Package: netifd\nVersion: 2019-08-05-5e02f944-1\nDepends: libc, libssp, librt, libpthread, libuci20130104, libnl-tiny, libubus, ubus, ubusd, jshn, libubox20191228\nSource: package/network/config/netifd\nSourceName: netifd\nLicense: GPL-2.0\nSection: base\nMaintainer: Felix Fietkau <nbd@nbd.name>\nArchitecture: aarch64_cortex-a53\nInstalled-Size: 73557\nDescription:  OpenWrt Network Interface Configuration Daemon\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/netifd.control",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 12,
+    "sha256": "49ca4f8dcba1a4526eac0a8328baf77b4021edf480402aabd074a541ca809d7d",
+    "content": "/sbin/ubusd\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/ubusd.list",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 117,
+    "sha256": "ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9",
+    "content": "#!/bin/sh\n[ -x ${IPKG_INSTROOT}/lib/functions.sh ] || exit 0\n. ${IPKG_INSTROOT}/lib/functions.sh\ndefault_prerm $0 $@\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/rpcd-mod-nokia-hlapi-event-notify.prerm",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 25,
+    "sha256": "6389aed2f4156fc3489780d509eb69ccdf2481a013e3fd946e2ea5688c358bb4",
+    "content": "/usr/lib/rpcd/libping.so\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/rpcd-libping.list",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 117,
+    "sha256": "ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9",
+    "content": "#!/bin/sh\n[ -x ${IPKG_INSTROOT}/lib/functions.sh ] || exit 0\n. ${IPKG_INSTROOT}/lib/functions.sh\ndefault_prerm $0 $@\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/rpcd-mod-rpcsys.prerm",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 384,
+    "sha256": "97dccd89fb2692f2fbf8ae30f5a0faa987a0ca891659dfdfc5cf432456adc84a",
+    "content": "Package: ussa\nVersion: 4.4.50\nDepends: libc, libssp, librt, libpthread, libstdcpp6, libubox20191228, libubus, libblobmsg-json, idl2json, libjson-script, libnal, libuv1\nSource: /repo/builder/pullme_BBDR2404OpenWrtB/sw/working/nokia_package/nokia_ussa/ussa\nSourceName: ussa\nSection: net\nArchitecture: aarch64_cortex-a53\nInstalled-Size: 291249\nDescription:  This is the ussa description\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/ussa.control",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 117,
+    "sha256": "ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9",
+    "content": "#!/bin/sh\n[ -x ${IPKG_INSTROOT}/lib/functions.sh ] || exit 0\n. ${IPKG_INSTROOT}/lib/functions.sh\ndefault_prerm $0 $@\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/libubus.prerm",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 328,
+    "sha256": "8b7e7a3a513e494c94b8c51f4d49124ee787db36eb83810ed24e94547398ec6f",
+    "content": "Package: cfgmgr_share_inc\nVersion: 1.1.0\nDepends: libc, libssp, librt, libpthread, libcfg\nSource: /repo/builder/pullme_BBDR2404OpenWrtB/sw/nokia_package/nokia_app/app/cfgmgr/cfgmgr_share_inc\nSourceName: cfgmgr_share_inc\nSection: Nokia\nArchitecture: aarch64_cortex-a53\nInstalled-Size: 105\nDescription:  cfgmgr share include file\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/cfgmgr_share_inc.control",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 406,
+    "sha256": "9cb41899d32f223869fa82ae731cd0b802f9460357d166dc99ee9ec8194a46ec",
+    "content": "Package: rpcd-mod-nokia-linux-cmds\nVersion: 2019-12-10-aaa08366-2\nDepends: libc, libssp, librt, libpthread, libubus, libubox20191228, rpcd\nSource: package/system/rpcd\nSourceName: rpcd-mod-nokia-linux-cmds\nLicense: ISC\nSection: utils\nMaintainer: Jo-Philipp Wich <jo@mein.io>\nArchitecture: aarch64_cortex-a53\nInstalled-Size: 2151\nDescription:  Provides ubus calls for accessing Nokia Home OS Linux commands.\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/rpcd-mod-nokia-linux-cmds.control",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 435,
+    "sha256": "207c5ba5b0edc8b2bcff9b9cb1b5ba8a2b45272b536bd7f3a33f4f7b1f491ffb",
+    "content": "Package: procd\nVersion: 2020-03-07-09b9bd82-1\nDepends: libc, libssp, librt, libpthread, ubusd, ubus, libjson-script, ubox, libubox20191228, libubus, libblobmsg-json, libjson-c5\nSource: package/system/procd\nSourceName: procd\nLicense: GPL-2.0\nSection: base\nRequire-User: :dialout=20 :audio=29\nMaintainer: John Crispin <john@phrozen.org>\nArchitecture: aarch64_cortex-a53\nInstalled-Size: 45550\nDescription:  OpenWrt system process manager\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/procd.control",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 388,
+    "sha256": "b0c2bcf146237536ec72d2e7edf8695fb5442dd9c86f191bff7c857acef19da3",
+    "content": "Package: rpcd-mod-iwinfo\nVersion: 2019-12-10-aaa08366-2\nDepends: libc, libssp, librt, libpthread, libubus, libubox20191228, rpcd, libiwinfo20181126\nSource: package/system/rpcd\nSourceName: rpcd-mod-iwinfo\nLicense: ISC\nSection: utils\nMaintainer: Jo-Philipp Wich <jo@mein.io>\nArchitecture: aarch64_cortex-a53\nInstalled-Size: 6522\nDescription:  Provides ubus calls for accessing iwinfo data.\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/rpcd-mod-iwinfo.control",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 406,
+    "sha256": "a382d431f1c44b791dd476535a1cc32b691f788adcd0923a89cc4f3de75d9701",
+    "content": "Package: rpcd-mod-nokia-mcast\nVersion: 2019-12-10-aaa08366-2\nDepends: libc, libssp, librt, libpthread, libubus, libubox20191228, rpcd, sal\nSource: package/system/rpcd\nSourceName: rpcd-mod-nokia-mcast\nLicense: ISC\nSection: utils\nMaintainer: Jo-Philipp Wich <jo@mein.io>\nArchitecture: aarch64_cortex-a53\nInstalled-Size: 2646\nDescription:  Provides ubus calls for Nokia Home OS multicast table configuration.\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/rpcd-mod-nokia-mcast.control",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 89,
+    "sha256": "5aed230d7f40b3a8d3e51662e1baaea0aa6fa0f693e504315367754cfc0b89ca",
+    "content": "/etc/config/rpcd\n/etc/pcd/rpcd.pcd\n/sbin/rpcd\n/usr/share/rpcd/acl.d/unauthenticated.json\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/rpcd.list",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 117,
+    "sha256": "ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9",
+    "content": "#!/bin/sh\n[ -x ${IPKG_INSTROOT}/lib/functions.sh ] || exit 0\n. ${IPKG_INSTROOT}/lib/functions.sh\ndefault_prerm $0 $@\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/rpcd-mod-file.prerm",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 458,
+    "sha256": "9ef63e2c313986a853001782e49617987388bb8e043efc6c2bced090ddce6de0",
+    "content": "Package: rpcd\nVersion: 2019-12-10-aaa08366-2\nDepends: libc, libssp, librt, libpthread, libubus, libubox20191228, libuci20130104, libblobmsg-json, libjson-c5\nSource: package/system/rpcd\nSourceName: rpcd\nLicense: ISC\nSection: utils\nMaintainer: Jo-Philipp Wich <jo@mein.io>\nArchitecture: aarch64_cortex-a53\nInstalled-Size: 21640\nDescription:  This package provides the UBUS RPC backend server to expose various\n functionality to frontend programs via JSON-RPC.\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/rpcd.control",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 17,
+    "sha256": "825f5df450644de29402068e65cba5cca083fe8b37e42b69750c93ffc30f437d",
+    "content": "/etc/config/rpcd\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/rpcd.conffiles",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 328,
+    "sha256": "f74072587a58927a25cd119e57e2f57b55f6bc6c6df70672647b23f59f97179d",
+    "content": "Package: ubusd\nVersion: 2022-06-01-2bebf93c-1\nDepends: libc, libssp, librt, libpthread, libubox20191228, libblobmsg-json\nSource: package/system/ubus\nSourceName: ubusd\nLicense: LGPL-2.1\nSection: base\nMaintainer: Felix Fietkau <nbd@nbd.name>\nArchitecture: aarch64_cortex-a53\nInstalled-Size: 11443\nDescription:  OpenWrt RPC daemon\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/ubusd.control",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 117,
+    "sha256": "ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9",
+    "content": "#!/bin/sh\n[ -x ${IPKG_INSTROOT}/lib/functions.sh ] || exit 0\n. ${IPKG_INSTROOT}/lib/functions.sh\ndefault_prerm $0 $@\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/ubus.prerm",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 117,
+    "sha256": "ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9",
+    "content": "#!/bin/sh\n[ -x ${IPKG_INSTROOT}/lib/functions.sh ] || exit 0\n. ${IPKG_INSTROOT}/lib/functions.sh\ndefault_prerm $0 $@\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/ubusd.prerm",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 360,
+    "sha256": "03ecbdb87911b0edb6a3ec417faa761519af3755efe570952a93180a55656222",
+    "content": "Package: rpcd-libping\nVersion: 24.02.1-1\nDepends: libc, libssp, librt, libpthread, rpcd, libubox20191228, ubus, liboping\nSource: /repo/builder/pullme_BBDR2404OpenWrtB/sw/working/nokia_package/nokia_howi/rpcd-libping\nSourceName: rpcd-libping\nLicense: ISC\nSection: fon\nArchitecture: aarch64_cortex-a53\nInstalled-Size: 4830\nDescription:  OpenWrt ubus RPC libping\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/rpcd-libping.control",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 44,
+    "sha256": "d9f18ff96ea5c49918404e4202aad2f67e83e91ca92c9976bc5f49e7ca3a9346",
+    "content": "/usr/libexec/rpcd/cust/com.nokia.api.system\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/rpcd-mod-nokia-linux-cmds.list",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  },
+  {
+    "bytes": 42,
+    "sha256": "8f9b4cd1b5a3ab240e20ed604893cefa243a3a5779850962d9d0d493d442e815",
+    "content": "/usr/libexec/rpcd/cust/hlapi-event-notify\n",
+    "source": "private-source://PROFILE-G6-HJL/usr/lib/opkg/info/rpcd-mod-nokia-hlapi-event-notify.list",
+    "rendering": "UTF-8 with invalid source bytes escaped; complete original pinned by hash"
+  }
+]

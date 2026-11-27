@@ -1,0 +1,13 @@
+#!/bin/sh /etc/rc.common
+# Copyright (C) 2006-2011 OpenWrt.org
+
+. /usr/exe/varset.sh
+
+START=99
+
+boot()
+{
+	# no commit in bootup script anymore
+	sleep 60 && /usr/exe/swug -c && echo "**** commit image ****" > /dev/console 2>&1 &
+	[ -x /configs/pre_app_boot.sh ] && sh /configs/pre_app_boot.sh &
+}

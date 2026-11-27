@@ -1,0 +1,101 @@
+004015bc: fd7bb7a9  stp x29, x30, [sp, #-0x90]!
+004015c0: fd030091  mov x29, sp
+004015c4: f35301a9  stp x19, x20, [sp, #0x10]
+004015c8: 130000b0  adrp x19, #0x402000
+004015cc: f55b02a9  stp x21, x22, [sp, #0x20]
+004015d0: f76303a9  stp x23, x24, [sp, #0x30]
+004015d4: bfff05a9  stp xzr, xzr, [x29, #0x58]
+004015d8: bf3700f9  str xzr, [x29, #0x68]
+004015dc: f92300f9  str x25, [sp, #0x40]
+004015e0: a40100b5  cbnz x4, #0x401614
+004015e4: 000000d0  adrp x0, #0x403000
+004015e8: 00a01f91  add x0, x0, #0x7e8
+004015ec: 61020b91  add x1, x19, #0x2c0
+004015f0: 36008052  mov w22, #1
+004015f4: d7feff97  bl #0x401150 ; heuristic printf@plt {"x0": "%s: Failed to parse the message\n", "x1": "event_notify_unsubscribe"}
+004015f8: e003162a  mov w0, w22
+004015fc: f92340f9  ldr x25, [sp, #0x40]
+00401600: f35341a9  ldp x19, x20, [sp, #0x10]
+00401604: f55b42a9  ldp x21, x22, [sp, #0x20]
+00401608: f76343a9  ldp x23, x24, [sp, #0x30]
+0040160c: fd7bc9a8  ldp x29, x30, [sp], #0x90
+00401610: c0035fd6  ret 
+00401614: f40304aa  mov x20, x4
+00401618: f70302aa  mov x23, x2
+0040161c: f80300aa  mov x24, x0
+00401620: e00304aa  mov x0, x4
+00401624: 35ffff97  bl #0x4012f8 ; heuristic 0x4012f8 {}
+00401628: e403002a  mov w4, w0
+0040162c: 65020b91  add x5, x19, #0x2c0
+00401630: 83120091  add x3, x20, #4
+00401634: a2630191  add x2, x29, #0x58
+00401638: 61008052  mov w1, #3
+0040163c: a0800091  add x0, x5, #0x20
+00401640: 68feff97  bl #0x400fe0 ; heuristic blobmsg_parse@plt {"x1": 3}
+00401644: f603002a  mov w22, w0
+00401648: e0fcff35  cbnz w0, #0x4015e4
+0040164c: a02f40f9  ldr x0, [x29, #0x58]
+00401650: 600000b4  cbz x0, #0x40165c
+00401654: b43340f9  ldr x20, [x29, #0x60]
+00401658: b40000b5  cbnz x20, #0x40166c
+0040165c: 000000d0  adrp x0, #0x403000
+00401660: 00242091  add x0, x0, #0x809
+00401664: 61020b91  add x1, x19, #0x2c0
+00401668: e2ffff17  b #0x4015f0
+0040166c: 28ffff97  bl #0x40130c ; heuristic 0x40130c {"x0": "%s: No UNSUB parameter provided\n"}
+00401670: 190000b0  adrp x25, #0x402000
+00401674: 39830f91  add x25, x25, #0x3e0
+00401678: f50300aa  mov x21, x0
+0040167c: e00314aa  mov x0, x20
+00401680: 23ffff97  bl #0x40130c ; heuristic 0x40130c {}
+00401684: f30300aa  mov x19, x0
+00401688: 140080d2  mov x20, #0
+0040168c: 217b74f8  ldr x1, [x25, x20, lsl #3]
+00401690: 810000b4  cbz x1, #0x4016a0
+00401694: e00313aa  mov x0, x19
+00401698: 7afeff97  bl #0x401080 ; heuristic strcmp@plt {}
+0040169c: 400a0034  cbz w0, #0x4017e4
+004016a0: 94060091  add x20, x20, #1
+004016a4: 9fea09f1  cmp x20, #0x27a
+004016a8: 21ffff54  b.ne #0x40168c
+004016ac: e10313aa  mov x1, x19
+004016b0: 000000d0  adrp x0, #0x403000
+004016b4: 00f02491  add x0, x0, #0x93c
+004016b8: a6feff97  bl #0x401150 ; heuristic printf@plt {"x0": "Invalid OID %s\n"}
+004016bc: 45000014  b #0x4017d0
+004016c0: 010000d0  adrp x1, #0x403000
+004016c4: 21a82091  add x1, x1, #0x82a
+004016c8: e00313aa  mov x0, x19
+004016cc: 6dfeff97  bl #0x401080 ; heuristic strcmp@plt {"x1": "Device.X_ALU-COM_LAN_DEVICE_MAP."}
+004016d0: c0030034  cbz w0, #0x401748
+004016d4: 010000d0  adrp x1, #0x403000
+004016d8: 212c2191  add x1, x1, #0x84b
+004016dc: e00313aa  mov x0, x19
+004016e0: 68feff97  bl #0x401080 ; heuristic strcmp@plt {"x1": "Device.X_ALU-COM_SpeedTest."}
+004016e4: a0040034  cbz w0, #0x401778
+004016e8: 000000d0  adrp x0, #0x403000
+004016ec: 009c2191  add x0, x0, #0x867
+004016f0: e10313aa  mov x1, x19
+004016f4: 97feff97  bl #0x401150 ; heuristic printf@plt {"x0": "Unsubscription from OID %s is not allowed\n"}
+004016f8: 01008052  mov w1, #0
+004016fc: bf7f07a9  stp xzr, xzr, [x29, #0x70]
+00401700: bf7f08a9  stp xzr, xzr, [x29, #0x80]
+00401704: a0c30191  add x0, x29, #0x70
+00401708: 62feff97  bl #0x401090 ; heuristic blob_buf_init@plt {"x1": 0}
+0040170c: 010000d0  adrp x1, #0x403000
+00401710: 54060035  cbnz w20, #0x4017d8
+00401714: 020000d0  adrp x2, #0x403000
+00401718: 421c2491  add x2, x2, #0x907
+0040171c: 21782491  add x1, x1, #0x91e
+00401720: a0c30191  add x0, x29, #0x70
+00401724: 21ffff97  bl #0x4013a8 ; heuristic 0x4013a8 {"x1": "status", "x2": "Unsubscription success"}
+00401728: b70000b4  cbz x23, #0x40173c
+0040172c: a23b40f9  ldr x2, [x29, #0x70]
+00401730: e10317aa  mov x1, x23
+00401734: e00318aa  mov x0, x24
+00401738: 1efeff97  bl #0x400fb0 ; heuristic ubus_send_reply@plt {}
+0040173c: a0c30191  add x0, x29, #0x70
+00401740: 04feff97  bl #0x400f50 ; heuristic blob_buf_free@plt {}
+00401744: adffff17  b #0x4015f8
+00401748: a0000090  adrp x0, #0x415000
+0040174c: 00400091  add x0, x0, #0x10

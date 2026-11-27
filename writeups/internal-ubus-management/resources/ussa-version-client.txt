@@ -1,0 +1,118 @@
+
+ussa_getVersionInfo:
+00006614: fd7bb1a9  stp x29, x30, [sp, #-0xf0]!
+00006618: 420000b0  adrp x2, #0xf000
+0000661c: 42f83391  add x2, x2, #0xcfe
+00006620: fd030091  mov x29, sp
+00006624: f55b02a9  stp x21, x22, [sp, #0x20]
+00006628: f50000b0  adrp x21, #0x23000
+0000662c: f76303a9  stp x23, x24, [sp, #0x30]
+00006630: f80300aa  mov x24, x0
+00006634: a0f647f9  ldr x0, [x21, #0xfe8]
+00006638: 56000090  adrp x22, #0xe000
+0000663c: f35301a9  stp x19, x20, [sp, #0x10]
+00006640: d4421e91  add x20, x22, #0x790
+00006644: 010040f9  ldr x1, [x0]
+00006648: a17700f9  str x1, [x29, #0xe8]
+0000664c: 010080d2  mov x1, #0
+00006650: 94823791  add x20, x20, #0xde0
+00006654: e10314aa  mov x1, x20
+00006658: e09f8052  mov w0, #0x4ff
+0000665c: f92300f9  str x25, [sp, #0x40]
+00006660: f30000d0  adrp x19, #0x24000
+00006664: bf7f07a9  stp xzr, xzr, [x29, #0x70]
+00006668: bf7f08a9  stp xzr, xzr, [x29, #0x80]
+0000666c: bf7f09a9  stp xzr, xzr, [x29, #0x90]
+00006670: bf7f0aa9  stp xzr, xzr, [x29, #0xa0]
+00006674: bf7f0ba9  stp xzr, xzr, [x29, #0xb0]
+00006678: bf7f0ca9  stp xzr, xzr, [x29, #0xc0]
+0000667c: bf5f00b9  str wzr, [x29, #0x5c]
+00006680: bf6b00f9  str xzr, [x29, #0xd0]
+00006684: 6beeff97  bl #0x2030 ; heuristic ussa_nubusLogInfoReal@plt {"x0": 1279, "x1": "ussa_getVersionInfo", "x2": "dbus, enter function ussa_getVersionInfo\n"}
+00006688: 01008052  mov w1, #0
+0000668c: 60c21191  add x0, x19, #0x470
+00006690: 54eeff97  bl #0x1fe0 ; heuristic blob_buf_init@plt {"x0": 148592, "x1": 0}
+00006694: 6beeff97  bl #0x2040 ; heuristic ussa_nubusGetContext@plt {}
+00006698: c00200b5  cbnz x0, #0x66f0
+0000669c: 420000b0  adrp x2, #0xf000
+000066a0: e10314aa  mov x1, x20
+000066a4: 42503291  add x2, x2, #0xc94
+000066a8: 60a08052  mov w0, #0x503
+000066ac: 55eeff97  bl #0x2000 ; heuristic ussa_nubusLogFatalReal@plt {"x0": 1283, "x1": "ussa_getVersionInfo", "x2": "pNubusContext is NULL"}
+000066b0: 84eeff97  bl #0x20c0 ; heuristic ussa_nubusReconnectedFree@plt {}
+000066b4: 13008052  mov w19, #0
+000066b8: c1421e91  add x1, x22, #0x790
+000066bc: e0a28052  mov w0, #0x517
+000066c0: 21803791  add x1, x1, #0xde0
+000066c4: e303132a  mov w3, w19
+000066c8: 420000b0  adrp x2, #0xf000
+000066cc: 42b03791  add x2, x2, #0xdec
+000066d0: 58eeff97  bl #0x2030 ; heuristic ussa_nubusLogInfoReal@plt {"x0": 1303, "x1": "ussa_getVersionInfo", "x2": "dbus, leave function ussa_getVersionInfo ret=%d\n", "x3": 0}
+000066d4: b5f647f9  ldr x21, [x21, #0xfe8]
+000066d8: a05f40b9  ldr w0, [x29, #0x5c]
+000066dc: a27740f9  ldr x2, [x29, #0xe8]
+000066e0: a10240f9  ldr x1, [x21]
+000066e4: 410001ca  eor x1, x2, x1
+000066e8: 210700b4  cbz x1, #0x67cc
+000066ec: 65eeff97  bl #0x2080 ; heuristic __stack_chk_fail@plt {}
+000066f0: f70300aa  mov x23, x0
+000066f4: 5feeff97  bl #0x2070 ; heuristic NokiaNwfaUssa_id@plt {}
+000066f8: e0000035  cbnz w0, #0x6714
+000066fc: 420000b0  adrp x2, #0xf000
+00006700: e10314aa  mov x1, x20
+00006704: 42a03491  add x2, x2, #0xd28
+00006708: 20a18052  mov w0, #0x509
+0000670c: 3deeff97  bl #0x2000 ; heuristic ussa_nubusLogFatalReal@plt {"x0": 1289, "x1": "ussa_getVersionInfo", "x2": "ulNwfaUssaId is invalid"}
+00006710: e9ffff17  b #0x66b4
+00006714: 633a42f9  ldr x3, [x19, #0x470]
+00006718: b9c30191  add x25, x29, #0x70
+0000671c: e103002a  mov w1, w0
+00006720: e40319aa  mov x4, x25
+00006724: 420000b0  adrp x2, #0xf000
+00006728: e00317aa  mov x0, x23
+0000672c: 42003591  add x2, x2, #0xd40
+00006730: 42ffff97  bl #0x6438 ; heuristic 0x6438 {"x2": "getVersionInfo", "x3": 184683593769}
+00006734: f303002a  mov w19, w0
+00006738: 20010034  cbz w0, #0x675c
+0000673c: 420000b0  adrp x2, #0xf000
+00006740: e10314aa  mov x1, x20
+00006744: 423c3591  add x2, x2, #0xd4f
+00006748: e303002a  mov w3, w0
+0000674c: 80a18052  mov w0, #0x50c
+00006750: 2ceeff97  bl #0x2000 ; heuristic ussa_nubusLogFatalReal@plt {"x0": 1292, "x1": "ussa_getVersionInfo", "x2": "ubus_invoke_async(pNubusContext, ulNwfaUssaId, \"getVersionInfo\", b.head, &req) fail with %d\n"}
+00006754: 5beeff97  bl #0x20c0 ; heuristic ussa_nubusReconnectedFree@plt {}
+00006758: d8ffff17  b #0x66b8
+0000675c: e00000b0  adrp x0, #0x23000
+00006760: e17f60b2  mov x1, #-0x100000000
+00006764: 02f28b52  mov w2, #0x5f90
+00006768: b87300f9  str x24, [x29, #0xe0]
+0000676c: 00fc47f9  ldr x0, [x0, #0xff8]
+00006770: 2200a072  movk w2, #1, lsl #16
+00006774: a05b00f9  str x0, [x29, #0xb0]
+00006778: e0ffffb0  adrp x0, #0x3000
+0000677c: 00f03491  add x0, x0, #0xd3c
+00006780: a05700f9  str x0, [x29, #0xa8]
+00006784: a0c30391  add x0, x29, #0xf0
+00006788: 010c17f8  str x1, [x0, #-0x90]!
+0000678c: e10319aa  mov x1, x25
+00006790: a06b00f9  str x0, [x29, #0xd0]
+00006794: a0630391  add x0, x29, #0xd8
+00006798: a03700f9  str x0, [x29, #0x68]
+0000679c: a0730191  add x0, x29, #0x5c
+000067a0: a06f00f9  str x0, [x29, #0xd8]
+000067a4: e00317aa  mov x0, x23
+000067a8: 3eeeff97  bl #0x20a0 ; heuristic ubus_complete_request@plt {"x2": 90000}
+000067ac: f303002a  mov w19, w0
+000067b0: 40f8ff34  cbz w0, #0x66b8
+000067b4: e303002a  mov w3, w0
+000067b8: 420000b0  adrp x2, #0xf000
+000067bc: e10314aa  mov x1, x20
+000067c0: 42b03691  add x2, x2, #0xdac
+000067c4: a0a28052  mov w0, #0x515
+000067c8: e2ffff17  b #0x6750
+000067cc: f35341a9  ldp x19, x20, [sp, #0x10]
+000067d0: f55b42a9  ldp x21, x22, [sp, #0x20]
+000067d4: f76343a9  ldp x23, x24, [sp, #0x30]
+000067d8: f92340f9  ldr x25, [sp, #0x40]
+000067dc: fd7bcfa8  ldp x29, x30, [sp], #0xf0
+000067e0: c0035fd6  ret 

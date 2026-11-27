@@ -1,0 +1,52 @@
+00010e54: fd7bbca9  stp x29, x30, [sp, #-0x40]!
+00010e58: 420100d0  adrp x2, #0x3a000
+00010e5c: fd030091  mov x29, sp
+00010e60: f51300f9  str x21, [sp, #0x20]
+00010e64: 351c0012  and w21, w1, #0xff
+00010e68: 41ec47f9  ldr x1, [x2, #0xfd8]
+00010e6c: f35301a9  stp x19, x20, [sp, #0x10]
+00010e70: f40302aa  mov x20, x2
+00010e74: 230040f9  ldr x3, [x1]
+00010e78: a31f00f9  str x3, [x29, #0x38]
+00010e7c: 030080d2  mov x3, #0
+00010e80: 600100b5  cbnz x0, #0x10eac
+00010e84: 810000f0  adrp x1, #0x23000
+00010e88: 21a03c91  add x1, x1, #0xf28
+00010e8c: 830000f0  adrp x3, #0x23000
+00010e90: c28d8052  mov w2, #0x46e
+00010e94: 63483491  add x3, x3, #0xd12
+00010e98: 21e01591  add x1, x1, #0x578
+00010e9c: 60008052  mov w0, #3
+00010ea0: 1cd0ff97  bl #0x4f10 ; heuristic 0x4f10 {"x0": 3, "x1": "wldrv_radio_channel", "x2": 1134, "x3": "input parameter is NULL"}
+00010ea4: 00008012  mov w0, #-1
+00010ea8: 0b000014  b #0x10ed4
+00010eac: f30300aa  mov x19, x0
+00010eb0: 1fcfff97  bl #0x4b2c ; heuristic 0x4b2c {"x0": -1}
+00010eb4: c00100b4  cbz x0, #0x10eec
+00010eb8: 007c40f9  ldr x0, [x0, #0xf8]
+00010ebc: 800100b4  cbz x0, #0x10eec
+00010ec0: 023840f9  ldr x2, [x0, #0x70]
+00010ec4: 420100b4  cbz x2, #0x10eec
+00010ec8: e103152a  mov w1, w21
+00010ecc: e00313aa  mov x0, x19
+00010ed0: 40003fd6  blr x2 ; heuristic unknown {"x0": -1}
+00010ed4: 81ee47f9  ldr x1, [x20, #0xfd8]
+00010ed8: a21f40f9  ldr x2, [x29, #0x38]
+00010edc: 210040f9  ldr x1, [x1]
+00010ee0: 410001ca  eor x1, x2, x1
+00010ee4: 810100b4  cbz x1, #0x10f14
+00010ee8: cecbff97  bl #0x3e20 ; heuristic __stack_chk_fail@plt {}
+00010eec: 810000f0  adrp x1, #0x23000
+00010ef0: 21a03c91  add x1, x1, #0xf28
+00010ef4: e40313aa  mov x4, x19
+00010ef8: 830000b0  adrp x3, #0x21000
+00010efc: e28e8052  mov w2, #0x477
+00010f00: 63e02191  add x3, x3, #0x878
+00010f04: 21e01591  add x1, x1, #0x578
+00010f08: 60008052  mov w0, #3
+00010f0c: 01d0ff97  bl #0x4f10 ; heuristic 0x4f10 {"x0": 3, "x1": "wldrv_radio_channel", "x2": 1143, "x3": "radio:%s", "x4": -1}
+00010f10: e5ffff17  b #0x10ea4
+00010f14: f35341a9  ldp x19, x20, [sp, #0x10]
+00010f18: f51340f9  ldr x21, [sp, #0x20]
+00010f1c: fd7bc4a8  ldp x29, x30, [sp], #0x40
+00010f20: c0035fd6  ret 

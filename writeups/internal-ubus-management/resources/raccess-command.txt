@@ -1,0 +1,179 @@
+
+raccess_handleCommand:
+00003af8: fd7bbaa9  stp x29, x30, [sp, #-0x60]!
+00003afc: fd030091  mov x29, sp
+00003b00: f35301a9  stp x19, x20, [sp, #0x10]
+00003b04: 930000b0  adrp x19, #0x14000
+00003b08: f61700f9  str x22, [sp, #0x28]
+00003b0c: f60300aa  mov x22, x0
+00003b10: 60de47f9  ldr x0, [x19, #0xfb8]
+00003b14: f81f00f9  str x24, [sp, #0x38]
+00003b18: f80301aa  mov x24, x1
+00003b1c: 010040f9  ldr x1, [x0]
+00003b20: a12f00f9  str x1, [x29, #0x58]
+00003b24: 010080d2  mov x1, #0
+00003b28: 32f8ff97  bl #0x1bf0 ; heuristic loadConfig@plt {"x0": "@__stack_chk_guard", "x1": 0}
+00003b2c: e00d0035  cbnz w0, #0x3ce8
+00003b30: 940000b0  adrp x20, #0x14000
+00003b34: c0008052  mov w0, #6
+00003b38: b51300f9  str x21, [x29, #0x20]
+00003b3c: 010000b0  adrp x1, #0x4000
+00003b40: b92300f9  str x25, [x29, #0x40]
+00003b44: 21201591  add x1, x1, #0x548
+00003b48: b71b00f9  str x23, [x29, #0x30]
+00003b4c: 150000b0  adrp x21, #0x4000
+00003b50: 04f8ff97  bl #0x1b60 ; heuristic lraccLog@plt {"x0": 6, "x1": "libraccess: config\n"}
+00003b54: b5821591  add x21, x21, #0x560
+00003b58: e10315aa  mov x1, x21
+00003b5c: c0008052  mov w0, #6
+00003b60: 00f8ff97  bl #0x1b60 ; heuristic lraccLog@plt {"x0": 6, "x1": "===================\n"}
+00003b64: 94fa47f9  ldr x20, [x20, #0xff0]
+00003b68: c0008052  mov w0, #6
+00003b6c: 01000090  adrp x1, #0x3000
+00003b70: 21203c91  add x1, x1, #0xf08
+00003b74: 190000b0  adrp x25, #0x4000
+00003b78: 820e40f9  ldr x2, [x20, #0x18]
+00003b7c: f9f7ff97  bl #0x1b60 ; heuristic lraccLog@plt {"x0": 6, "x1": "Server URL: %s\n"}
+00003b80: 820240b9  ldr w2, [x20]
+00003b84: c0008052  mov w0, #6
+00003b88: 010000b0  adrp x1, #0x4000
+00003b8c: 21e01591  add x1, x1, #0x578
+00003b90: f4f7ff97  bl #0x1b60 ; heuristic lraccLog@plt {"x0": 6, "x1": "Server Timeout: %d\n"}
+00003b94: 820a40f9  ldr x2, [x20, #0x10]
+00003b98: c0008052  mov w0, #6
+00003b9c: 01000090  adrp x1, #0x3000
+00003ba0: 21403d91  add x1, x1, #0xf50
+00003ba4: eff7ff97  bl #0x1b60 ; heuristic lraccLog@plt {"x0": 6, "x1": "Log file: %s\n"}
+00003ba8: 820640b9  ldr w2, [x20, #4]
+00003bac: c0008052  mov w0, #6
+00003bb0: 01000090  adrp x1, #0x3000
+00003bb4: 21c03d91  add x1, x1, #0xf70
+00003bb8: eaf7ff97  bl #0x1b60 ; heuristic lraccLog@plt {"x0": 6, "x1": "Log level: %d\n"}
+00003bbc: 820e40b9  ldr w2, [x20, #0xc]
+00003bc0: c0008052  mov w0, #6
+00003bc4: 010000b0  adrp x1, #0x4000
+00003bc8: 21401691  add x1, x1, #0x590
+00003bcc: e5f7ff97  bl #0x1b60 ; heuristic lraccLog@plt {"x0": 6, "x1": "Cipher: %d\n"}
+00003bd0: e10315aa  mov x1, x21
+00003bd4: c0008052  mov w0, #6
+00003bd8: e2f7ff97  bl #0x1b60 ; heuristic lraccLog@plt {"x0": 6, "x1": "===================\n"}
+00003bdc: e0008052  mov w0, #7
+00003be0: 010000b0  adrp x1, #0x4000
+00003be4: 21801691  add x1, x1, #0x5a0
+00003be8: def7ff97  bl #0x1b60 ; heuristic lraccLog@plt {"x0": 7, "x1": "Received req:::\n"}
+00003bec: e20316aa  mov x2, x22
+00003bf0: 21630d91  add x1, x25, #0x358
+00003bf4: e0008052  mov w0, #7
+00003bf8: daf7ff97  bl #0x1b60 ; heuristic lraccLog@plt {"x0": 7, "x1": "%s\n"}
+00003bfc: c0008052  mov w0, #6
+00003c00: 010000b0  adrp x1, #0x4000
+00003c04: 21e01691  add x1, x1, #0x5b8
+00003c08: d6f7ff97  bl #0x1b60 ; heuristic lraccLog@plt {"x0": 6, "x1": "parsing jsonReq data >>>"}
+00003c0c: e00316aa  mov x0, x22
+00003c10: 010000b0  adrp x1, #0x4000
+00003c14: 21601791  add x1, x1, #0x5d8
+00003c18: 52f7ff97  bl #0x1960 ; heuristic strstr@plt {"x1": "web_app.cgi"}
+00003c1c: 010000b0  adrp x1, #0x4000
+00003c20: c00a00b4  cbz x0, #0x3d78
+00003c24: 150000b0  adrp x21, #0x4000
+00003c28: 21c00791  add x1, x1, #0x1f0
+00003c2c: a0a21791  add x0, x21, #0x5e8
+00003c30: 170000b0  adrp x23, #0x4000
+00003c34: 7ff7ff97  bl #0x1a30 ; heuristic fopen@plt {"x0": "/tmp/cgi_web_remote", "x1": "w"}
+00003c38: 400000b4  cbz x0, #0x3c40
+00003c3c: adf7ff97  bl #0x1af0 ; heuristic fclose@plt {}
+00003c40: 02008052  mov w2, #0
+00003c44: e10318aa  mov x1, x24
+00003c48: e00316aa  mov x0, x22
+00003c4c: e1f7ff97  bl #0x1bd0 ; heuristic processCmd@plt {"x2": 0}
+00003c50: f403002a  mov w20, w0
+00003c54: a0060035  cbnz w0, #0x3d28
+00003c58: 010000b0  adrp x1, #0x4000
+00003c5c: e0008052  mov w0, #7
+00003c60: 21401891  add x1, x1, #0x610
+00003c64: bff7ff97  bl #0x1b60 ; heuristic lraccLog@plt {"x0": 7, "x1": "lib: Sending response:::\n"}
+00003c68: 980900b4  cbz x24, #0x3d98
+00003c6c: 020340f9  ldr x2, [x24]
+00003c70: 21630d91  add x1, x25, #0x358
+00003c74: e0008052  mov w0, #7
+00003c78: f7021891  add x23, x23, #0x600
+00003c7c: b9f7ff97  bl #0x1b60 ; heuristic lraccLog@plt {"x0": 7, "x1": "%s\n"}
+00003c80: 010000b0  adrp x1, #0x4000
+00003c84: 21c01991  add x1, x1, #0x670
+00003c88: e0008052  mov w0, #7
+00003c8c: b5f7ff97  bl #0x1b60 ; heuristic lraccLog@plt {"x0": 7, "x1": "Outside lib raccess_handleCommand\n"}
+00003c90: e00317aa  mov x0, x23
+00003c94: 53f7ff97  bl #0x19e0 ; heuristic remove@plt {"x0": "/tmp/cgi_remote"}
+00003c98: 00060034  cbz w0, #0x3d58
+00003c9c: 010000b0  adrp x1, #0x4000
+00003ca0: e20317aa  mov x2, x23
+00003ca4: 21601a91  add x1, x1, #0x698
+00003ca8: 60008052  mov w0, #3
+00003cac: b5a21791  add x21, x21, #0x5e8
+00003cb0: acf7ff97  bl #0x1b60 ; heuristic lraccLog@plt {"x0": 3, "x1": "failed to delete %s\n", "x2": "/tmp/cgi_remote"}
+00003cb4: e00315aa  mov x0, x21
+00003cb8: 4af7ff97  bl #0x19e0 ; heuristic remove@plt {"x0": "/tmp/cgi_web_remote"}
+00003cbc: 60050034  cbz w0, #0x3d68
+00003cc0: e20315aa  mov x2, x21
+00003cc4: 010000b0  adrp x1, #0x4000
+00003cc8: 60008052  mov w0, #3
+00003ccc: 21601a91  add x1, x1, #0x698
+00003cd0: a4f7ff97  bl #0x1b60 ; heuristic lraccLog@plt {"x0": 3, "x1": "failed to delete %s\n", "x2": "/tmp/cgi_web_remote"}
+00003cd4: b51340f9  ldr x21, [x29, #0x20]
+00003cd8: b71b40f9  ldr x23, [x29, #0x30]
+00003cdc: b92340f9  ldr x25, [x29, #0x40]
+00003ce0: 07000014  b #0x3cfc
+00003ce4: 1f2003d5  nop 
+00003ce8: f403002a  mov w20, w0
+00003cec: 010000b0  adrp x1, #0x4000
+00003cf0: 60008052  mov w0, #3
+00003cf4: 21e01491  add x1, x1, #0x538
+00003cf8: 9af7ff97  bl #0x1b60 ; heuristic lraccLog@plt {"x0": 3, "x1": "Failed to init\n"}
+00003cfc: 73de47f9  ldr x19, [x19, #0xfb8]
+00003d00: e003142a  mov w0, w20
+00003d04: a22f40f9  ldr x2, [x29, #0x58]
+00003d08: 610240f9  ldr x1, [x19]
+00003d0c: 410001ca  eor x1, x2, x1
+00003d10: e10400b5  cbnz x1, #0x3dac
+00003d14: f35341a9  ldp x19, x20, [sp, #0x10]
+00003d18: f61740f9  ldr x22, [sp, #0x28]
+00003d1c: f81f40f9  ldr x24, [sp, #0x38]
+00003d20: fd7bc6a8  ldp x29, x30, [sp], #0x60
+00003d24: c0035fd6  ret 
+00003d28: 010000b0  adrp x1, #0x4000
+00003d2c: 60008052  mov w0, #3
+00003d30: 21201991  add x1, x1, #0x648
+00003d34: 8bf7ff97  bl #0x1b60 ; heuristic lraccLog@plt {"x0": 3, "x1": "Error while processing racc request\n"}
+00003d38: 010000b0  adrp x1, #0x4000
+00003d3c: 21c01991  add x1, x1, #0x670
+00003d40: e0008052  mov w0, #7
+00003d44: f7021891  add x23, x23, #0x600
+00003d48: 86f7ff97  bl #0x1b60 ; heuristic lraccLog@plt {"x0": 7, "x1": "Outside lib raccess_handleCommand\n"}
+00003d4c: e00317aa  mov x0, x23
+00003d50: 24f7ff97  bl #0x19e0 ; heuristic remove@plt {}
+00003d54: 40faff35  cbnz w0, #0x3c9c
+00003d58: b5a21791  add x21, x21, #0x5e8
+00003d5c: e00315aa  mov x0, x21
+00003d60: 20f7ff97  bl #0x19e0 ; heuristic remove@plt {}
+00003d64: e0faff35  cbnz w0, #0x3cc0
+00003d68: b51340f9  ldr x21, [x29, #0x20]
+00003d6c: b71b40f9  ldr x23, [x29, #0x30]
+00003d70: b92340f9  ldr x25, [x29, #0x40]
+00003d74: e2ffff17  b #0x3cfc
+00003d78: 170000b0  adrp x23, #0x4000
+00003d7c: 21c00791  add x1, x1, #0x1f0
+00003d80: e0021891  add x0, x23, #0x600
+00003d84: 150000b0  adrp x21, #0x4000
+00003d88: 2af7ff97  bl #0x1a30 ; heuristic fopen@plt {"x0": "/tmp/cgi_remote"}
+00003d8c: 80f5ffb5  cbnz x0, #0x3c3c
+00003d90: acffff17  b #0x3c40
+00003d94: 1f2003d5  nop 
+00003d98: 010000b0  adrp x1, #0x4000
+00003d9c: 60008052  mov w0, #3
+00003da0: 21c01891  add x1, x1, #0x630
+00003da4: 6ff7ff97  bl #0x1b60 ; heuristic lraccLog@plt {"x0": 3, "x1": "jsonResp is NULL"}
+00003da8: e4ffff17  b #0x3d38
+00003dac: b51300f9  str x21, [x29, #0x20]
+00003db0: b71b00f9  str x23, [x29, #0x30]
+00003db4: b92300f9  str x25, [x29, #0x40]
+00003db8: 26f7ff97  bl #0x1a50 ; heuristic __stack_chk_fail@plt {}

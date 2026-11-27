@@ -50,66 +50,46 @@ The entries select plain firmware, signature data, encrypted firmware, a hash,
 and some other vendor payload types. An installed rootfs partition dump is not
 the same thing as this complete upload file.
 
-## Other ways into the updater
+A NAND bank and an upgrade download also have different representations. Flashing can change UBI erase counters and its layout records, so copying the same physical offsets does not necessarily reconstruct the original file. For a captured G6 image whose first record is truncated, the retained volume table and headers can guide reconstruction from the updated bank. Requiring the original component checksum distinguishes recovered data from guessed padding. The [offline reconstruction helper](resources/reconstruction/README.md) recovered the complete LJNI17 component this way, including its missing Wi-Fi volume, while retaining every captured byte.
 
-The browser is only one entry point. I checked the complete IJL.J03 and HJL.L91
-root filesystems from the second G6 to see what else can install an image. The Linux entry points below are retained in both builds; U-Boot recovery is a
-separate bootloader path:
+That result recovers the component, not an absent manufacturer signature. The complete inner image can be assembled with clearly labelled regenerated image metadata, but the examined outer PKCS#7 record authenticates the inner image together with the customized-version XML. An original signed package requires its original signature; a borrowed signature from another release would not authenticate the reconstruction.
 
-| Entry point | What it does |
-| --- | --- |
-| WebUI upload | upgrade_web_app.cgi stages an uploaded firmware file through libupgrade. |
-| TR-069 | tr069client handles an ACS firmware download and feeds the staged writer. |
-| TR-369 / USP | nuspd implements FirmwareImage Download() and Activate(), including AutoActivate. Agents and the management setting must be enabled. |
-| Nokia cloud, mesh, app and portal | swmgnt and libotaSwAgent download and coordinate updates. otasw_upgrade_app.cgi triggers OTA rather than accepting another file upload. |
-| Vendor batch provisioning | batch_upgrade receives signed discovery/response messages over raw Ethernet, downloads via HTTP and calls the staged writer. Live listener state was not checked. |
-| Local vendor command | `swug -u <image-file>` writes through libupgrade, activates the other bank and reboots on success. |
-| Lower-level Linux tools and RPC | sysupgrade and imageTool perform the platform update; local rpc-sys methods wrap sysupgrade using /tmp/firmware.bin. MTD/UBI tools are installed too. |
-| U-Boot | bn can flash firmware banks and other targets over the network; nand and ubi provide lower-level recovery writes. |
+## Every discovered route into an upgrade
 
-The cloud route is particularly easy to overlook. libotaSwAgent's upgrade
-function calls nal_writePassiveImage in libnal, which calls swdl_write_image.
-The extra cloud, app and mesh triggers therefore still meet the vendor image
-validator. TR-069, USP, batch provisioning and swug also feed that layer.
-Another delivery method does not make the ordinary G6 signature check disappear.
+A delivery route answers how an image arrives. The validator answers whether that image is acceptable; the platform writer decides where it goes. Several apparently different management features converge on the same writer.
 
-There is a similar trap in the startup configuration. nuspd's PCD rule is
-inactive by default, but cfgmgr can start it explicitly and then start obuspa
-when TR-369 is enabled. The schema defaults that enable setting to false.
-These facts establish conditional support; they do not tell us whether either
-live G6 has a USP controller. The batch client's commented init-script line is
-also incomplete evidence: cfgmgr retains a separate cfg_bootBatchUpgrade
-callback that launches it.
+The following inventory is established for the two captured G6 HomeOS 24.02/24.04 builds. The Beacon 9 comparison establishes its common validator, OTA subsystem and Qualcomm backend where described below. A G6 inventory alone does not establish that every service is active on the Beacon 9 or an ONT.
 
-Already having Linux root changes which layer is available. Calling sysupgrade
-or imageTool directly reaches the platform's inner-image path rather than the
-browser's outer wrapper. That still requires correct vendor packaging, hardware
-metadata and boot compatibility. The standard NAND package lists boot, rootfs
-and imginfo; boot targets shared SSB, while rootfs targets the other bank.
-It is not a one-file application installer.
+| Route | Trigger and transfer | What receives the image |
+| --- | --- | --- |
+| Authenticated WebUI upload | A privileged browser uploads a local file to `upgrade_web_app.cgi`; `upgrade_status_web_app.cgi` reports progress. | Staged `swdl_start_upgrading` / `swdl_transmit_image_segment` / `swdl_end_upgrading_write_image`, then vendor validation and activation. |
+| TR-069 / CWMP | An ACS requests a firmware download through `tr069client`. | The firmware completion path finishes the staged vendor writer and can activate the result. Disabling CWMP does not disable the independent OTA client. |
+| TR-369 / USP | `nuspd` implements FirmwareImage `Download()` and `Activate()`, including `AutoActivate`; management configuration controls agent startup. | Vendor image management and bank activation. This is supported code, not evidence that a USP controller is currently enrolled. |
+| Nokia cloud polling | `swmgnt` / `libotaSwAgent.so` ask Nokia for availability and download an offered package. | OTA's upgrade function calls `nal_writePassiveImage` in `libnal.so`, then `swdl_write_image`. |
+| App, portal and mesh OTA triggers | D-Bus `mobileAppRGWUpgrade`, `triggerDownloadFromPortal`, `activateFirmwareFromPortal`, mesh coordination and `otasw_upgrade_app.cgi` request download or activation. | The same OTA subsystem. These are triggers into cloud delivery, not independent generic file-upload handlers. |
+| Batch provisioning | `batch_upgrade` exchanges raw-Ethernet discovery/response messages with signed-response/nonce checks, then downloads by HTTP. | The staged vendor writer. Its runtime listener state has not been checked. |
+| Local vendor command | A privileged shell runs `/usr/exe/swug -u <image-file>`. | Vendor validation/write, activation of the other bank and reboot on success. This is an installer, not a harmless inspection command. |
+| Platform update utilities | A privileged caller invokes `/sbin/sysupgrade` or Cortina `imageTool` directly. | The lower-level platform/inner-image path, rather than necessarily repeating the browser's complete outer-package handling. |
+| Local RPC upgrade wrapper | `rpcsys.so` exposes `upgrade_test`, `upgrade_start` and `upgrade_clean` around `/tmp/firmware.bin`. | `sysupgrade`; `keep` true omits `-n`, while false/absent adds it. The saved socket/ACL configuration does not prove an externally reachable RPC endpoint. |
+| Manual Linux flash maintenance | Installed `mtd`, `ubiformat`, `ubiupdatevol`, `nandwrite` and `flash_erase` provide low-level writes. | Explicit partitions/volumes selected by the operator. These are available maintenance tools, not another discovered autonomous update service. |
+| U-Boot network recovery | `bn <server-ip>:<image-name> <target>` downloads and flashes; target `0`/`1` selects a bank, `b` bootloader, `e` environment, `r` RI, `w0`/`w1` Wi-Fi. | Bootloader-specific flash paths, separate from Linux's WebUI validator. Actual raw writes were not tested. |
+| U-Boot manual flash commands | `nand` and `ubi` expose erase/write operations. | Explicit NAND/UBI targets. Availability of a command is not proof that any supplied image will boot. |
 
-The local rpc-sys wrapper provides upgrade_test, upgrade_start and upgrade_clean
-around /tmp/firmware.bin; keep selects whether sysupgrade receives -n. Its
-socket configuration and appService ACL are present, but an externally reachable
-RPC endpoint and live permissions were not established.
+The startup rules need to be read together with their callers. `nuspd` has an inactive default PCD entry, but `cfgmgr` can explicitly start it and then start `obuspa` when TR-369 is enabled. The schema defaults that enable setting to false. Similarly, the commented batch-client line in an init script is not the only caller: `cfg_bootBatchUpgrade` can launch it separately. Stopping one agent does not close every delivery path.
 
-The retained ca.upgrade utility had no normal caller in an exact-string search,
-so it remains a legacy-tool lead rather than another confirmed active service.
-The bundled Qualcomm wlanfw-upgrade.sh selects IPQ model strings and updates
-Wi-Fi firmware, not the Cortina G6 rootfs.
+`swug` can appear absent in one shell because `/usr/exe` is missing from its PATH. Its absolute pathname identifies the same program without changing the shell environment. Its commit, fail-count clearing and switch operations manage bank state; they do not all download or rewrite a firmware image. See [bank selection and rollback](../firmware-slot-rollback/README.md).
 
-USB, TFTP and serial loading at U-Boot can put an image in RAM; bootm alone does
-not install it. Switching to a populated alternate bank also does not rewrite
-firmware. Keep those operations separate from flash writes, especially when
-considering what survives an upgrade.
+The retained `ca.upgrade` utility had no normal caller in an exact-string search. It remains a legacy-tool lead rather than a confirmed active route. The bundled Qualcomm `wlanfw-upgrade.sh` selects IPQ model strings and updates a Wi-Fi component; that does not establish another Cortina G6 rootfs upgrader. Application/container installation and configuration import are also separate from replacing the operating-system image.
 
-The [complete inventory](../../knowledgebases/firmware-upgrade-path.md#g6-firmware-and-rootfs-update-entry-point-inventory-2026-10-26)
-retains conditions, addresses, data effects and untested branches. Its
-[evidence](../../knowledgebases/firmware-upgrade-entrypoints-evidence.json) and
-[static sources](resources/upgrade-entrypoints/README.md) cover both builds.
-This follow-up was offline; it adds no successful flash or boot claim.
+No separate G6 button-triggered HTTP recovery server, automatic USB installer or OMCI firmware upgrader was positively identified in this inventory. That is an evidence boundary, not proof of absence, and especially not a conclusion about the ONTs' GPON management implementation. TFTP, USB and serial loading at U-Boot can place an image in RAM; `bootm` alone does not install it.
 
-Firmware discovery and transfer are covered by the [OTA download writeup](../ota-firmware-downloads/README.md). The acquired HJL delivery contains rootfs and imginfo subimages. Its FIT, rootfs and Wi-Fi payloads match the current stock dump. This specific file lacks a boot subimage. The [release catalogue](../firmware-versions-and-builds/README.md) reconciles branch names, marketed releases and per-model image IDs.
+The [complete inventory](../../knowledgebases/firmware-upgrade-path.md#g6-firmware-and-rootfs-update-entry-point-inventory-2026-10-26), [evidence](../../knowledgebases/firmware-upgrade-entrypoints-evidence.json) and [static sources](resources/upgrade-entrypoints/README.md) retain exact functions, conditions and limits. The actual G6 HJL download contains rootfs and imginfo records, with used FIT/rootfs/Wi-Fi bytes matching the stock dump and no boot record. A package can target shared boot material when it contains a configured boot subimage; its absence in this download is not a general promise about OTA.
+
+## Downloading and decrypting without upgrading
+
+The [self-contained download tutorial](../../tutorials/download-firmware-without-installing/README.md) separates metadata, file transfer and offline inspection. The OTA API credential authorizes the availability POST; a signed CDN URL authorizes fetching the resulting file. Neither operation needs the firmware-decryption key. `key18` becomes necessary only when decoding an encrypted payload.
+
+The tutorial includes the request client, a stock-API credential/key collector, its matching-runtime builder, a bounded `3RDP` extractor, a G6 inner-package inspector and a stock-library decryption helper. The decoder reproduces the examined independent 1024-byte crypto calls and verifies the result against the type-6 SHA-256. It does not load `libupgrade` or invoke a burn function. Its crypto round trips were tested under five saved original runtimes with synthetic data; configuration collection was mocked, and a genuine encrypted OTA image remains untested. The [OTA writeup](../ota-firmware-downloads/README.md) explains offer selection and release availability.
 
 ## Signing and encryption are separate paths
 
@@ -124,6 +104,11 @@ The plain firmware handler rejects an unsigned image when the running build
 requires signing. The signature handler uses `CS_verifyDataSign`, a public CA
 at `/root/rootca.pem`, and signer-attribute checks. Both ROMs have the same
 Nokia DHBU root certificate. That certificate is not a signing private key.
+
+The update log can report `image_signature_verfiy:[VIET:SIGNATURE_IMAGE]verfiy succeed!` and `verify_child_certificate: Selfsigned_verify success !`. These are verification results, not the signature bytes. The latter is the name of a vendor verification step; it does not show that an arbitrary certificate we create will be accepted. In the checked LJNI17 update logs, both successful checks were recorded but no recoverable signing block was found in the retained logs or inspected temporary files.
+
+We can generate our own key pair and a PKCS#7 signature, but a signature is useful only if the receiving verifier trusts its key and accepts its signer attributes. The stock path references Nokia's CA and its signer policy. Using our own signing scheme would require a deliberate change to that trust policy; it would not recreate Nokia's original signature or establish that the untouched stock updater accepts it. This outer-package policy is separate from the bootloader's kernel/FIT verification.
+
 
 There is a more interesting distinction in the encrypted handler. It asks for
 runtime `key18`, decrypts the payload, checks a separate SHA-256 value and calls
@@ -152,9 +137,9 @@ The [second-G6 comparison](../comparing-other-g6-routers/README.md) checks the o
 
 ## Reading key18 from an already-rooted router
 
-The encrypted handler uses the **full runtime key18**, not the configuration-export key formula. A diagnostic on an already rooted G6 can query the stock API; its output is sensitive and must remain private. The captured G6 HomeOS 24.04 result returned status 608 and no nonempty key18. A successful output-file write alone does not establish that a key was available.
+The [download tutorial](../../tutorials/download-firmware-without-installing/README.md#2-collect-the-profile-from-a-rooted-router) includes the source, builder and exact collection commands. Its capture records `key18_status`, `key18_bytes` and the complete `key18_hex`. The subsequent preparation step decodes the whole value into a private raw key file; a failed lookup or empty string cannot become a decryption key.
 
-The optional [key18 reader procedure](read-key18.md) retains the build, query and handling steps. This is a diagnostic for a device already under your control, not a way to obtain root access or prove that an encrypted image will be accepted.
+The older [key18-reading notes](read-key18.md) remain useful for the configuration-export helper and the G6 absence diagnostics. Configuration backup's serial/operator/mnemonic/key7_2 inputs must not be substituted for the firmware key. The decoder needs the original full string passed to the crypto API, not a truncated AES-sized prefix.
 
 ## What would happen after validation
 
@@ -199,13 +184,19 @@ SSB contains the BL2/BL31/BL33 boot chain and certificates. BL33 is U-Boot. Both
 
 This explains why bank rollback and bootloader rollback must be treated separately. The two G6 routers run identical current Linux builds but have different BL33 binaries, different console-policy paths and different certificate validity starts. That proves a Linux version label does not identify the installed bootloader. It does not reveal when either SSB was installed or prove that a particular historic OTA updated it. The common U-Boot banner is not sufficient to distinguish them; retain the [SSB component comparison](../comparing-other-g6-routers/README.md) and hashes.
 
-A bootloader update can change whether the saved console setting is honored or how the en verifier is evaluated even if uboot-env and extfs bytes are retained. Password2 remains a Linux-side verifier: the existing sec_cli overlay still requires its files and Linux startup caller after such an update. No bootloader flashing or bootloader-persistence patch was attempted here.
+For UART access, distinguish the saved data from the code that uses it. `console` is an environment entry in `uboot-env`. On the examined G6 the `en` verifier `EXT_BOOT_PWD` belongs to the `SECURITY` record in **extfs**, not RI. The Beacon 9 additionally has the previously traced RI fallback; that does not relocate the G6's populated verifier. The ordinary G6 platform upgrade script sets image-version entries and `sb_flag`; the inspected script contains no assignment of `console=0` and no `EXT_BOOT_PWD` setter. A rootfs-bank replacement alone therefore has no demonstrated reason to reset either value.
+
+That is a scoped finding, not a guarantee about an unknown update. An accepted image containing `boot` can replace U-Boot in shared SSB. The new bootloader can honor `console` differently, use a different verifier path, or fail to load an older environment and fall back to defaults. Both compared G6 bootloaders omit `console` from their compiled default environments, so losing a valid saved environment can remove the owner's enabled setting without explicitly writing `console=0`. A reached `part_table` path would write `uboot-env`, although that tag is not in the inspected normal subimage list. New startup/migration code could separately reset stored security material. None of these possibilities proves the incoming ACS image does so: inspect the actual package and compare the saved state afterward. There is no defensible numerical likelihood before that image is available.
+
+Password2 is another boundary: it remains a Linux-side verifier. The `sec_cli` overlay requires its files and startup caller in the new bank. In the current live preparation both routers report `active_part=0` and `cfg_partition=rootfs_data1`; that is exactly the combination implicated by the `platform_copy_config` risk above. UART recovery instructions and backups must therefore be available off-device even if the U-Boot setting and extfs verifier survive. No bootloader flashing or persistence patch was attempted here.
+
+For preserving the incoming package, the [download tutorial](../../tutorials/download-firmware-without-installing/README.md#prepare-capture-before-an-acs-or-webui-upgrade) separates preparation from activation and covers HTTP CWMP URLs, HTTP multipart WebUI uploads and best-effort staging capture for HTTPS uploads. It delays the PC's first transfer by a minute and schedules an independent second copy ten minutes after that transfer starts. Keeping the browser's original upload file is still necessary for assured HTTPS upload preservation.
 
 ## An installer is an example of these boundaries
 
 The original question was whether a modified stock image could install something such as AdGuard Home through the existing WebUI upgrade page. The answer from the examined G6 HomeOS 24.02 and 24.04 paths is that an unsigned modification to the ordinary plain image is rejected under `SIGN=y`, even though `ENCRYPT=n` makes that image readable. Keeping the stock kernel and drivers would not remove package validation, hardware/version checks, flash-layout requirements or boot verification.
 
-The synthetic encrypted-handler result is a research lead, not a completed installer. It needed an injected key18, and the checked G6 24.04 runtime did not supply a nonempty one. The test stopped at a stub before platform validation, writing or boot. A genuine G6 `HJL.L91p01` delivery was subsequently obtained and its rootfs and Wi-Fi payloads compared with the stock dump; that supplies a reference package, not proof a modified one will be accepted. [OTA acquisition](../ota-firmware-downloads/README.md) · [key18 provenance](../security-keys/README.md#following-the-missing-firmware-key-input).
+The synthetic encrypted-handler result is a research lead, not a completed installer. It needed an injected key18, and the checked G6 24.04 runtime did not supply a nonempty one. The test stopped at a stub before platform validation, writing or boot. A genuine G6 `HJL.L91p01` delivery was subsequently obtained and its rootfs and Wi-Fi payloads compared with the stock dump; that supplies a reference package, not proof a modified one will be accepted. [OTA acquisition](../ota-firmware-downloads/README.md) Â· [key18 provenance](../security-keys/README.md#following-the-missing-firmware-key-input).
 
 A configuration-based access bootstrap is a separate investigation with its own import and account-application limits; it is not a firmware upgrade. [Service-provisioning analysis](../service-provisioning-from-superadmin/README.md). A separate custom-rootfs AdGuard experiment reached a live RAM-only daemon and DNS checks on a development G6; it did not establish a reusable stock-WebUI firmware installer or a persistent installation. [AdGuard research record](../../knowledgebases/custom-rootfs-adguard.md).
 

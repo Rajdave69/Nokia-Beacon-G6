@@ -1,0 +1,121 @@
+
+rcsd_ndk_sync_invoke:
+00002e2c: fd7bbba9  stp x29, x30, [sp, #-0x50]!
+00002e30: fd030091  mov x29, sp
+00002e34: f55b02a9  stp x21, x22, [sp, #0x20]
+00002e38: 950000b0  adrp x21, #0x13000
+00002e3c: f35301a9  stp x19, x20, [sp, #0x10]
+00002e40: 930000b0  adrp x19, #0x13000
+00002e44: f76303a9  stp x23, x24, [sp, #0x30]
+00002e48: f70300aa  mov x23, x0
+00002e4c: a0c247f9  ldr x0, [x21, #0xf80]
+00002e50: f60301aa  mov x22, x1
+00002e54: 010040f9  ldr x1, [x0]
+00002e58: a12700f9  str x1, [x29, #0x48]
+00002e5c: 010080d2  mov x1, #0
+00002e60: 60fa47f9  ldr x0, [x19, #0xff0]
+00002e64: 000040b9  ldr w0, [x0]
+00002e68: 1f180071  cmp w0, #6
+00002e6c: 4d010054  b.le #0x2e94
+00002e70: 800000b0  adrp x0, #0x13000
+00002e74: 830000b0  adrp x3, #0x13000
+00002e78: 010000b0  adrp x1, #0x3000
+00002e7c: 21841791  add x1, x1, #0x5e1
+00002e80: 008c47f9  ldr x0, [x0, #0xf18]
+00002e84: e20317aa  mov x2, x23
+00002e88: 63fc47f9  ldr x3, [x3, #0xff8]
+00002e8c: 000040f9  ldr x0, [x0]
+00002e90: 60003fd6  blr x3 ; heuristic @fprintf {"x1": "RXRJSO %s\n", "x3": "@fprintf"}
+00002e94: 800000d0  adrp x0, #0x14000
+00002e98: 144c40f9  ldr x20, [x0, #0x98]
+00002e9c: df0200f9  str xzr, [x22]
+00002ea0: 540200b5  cbnz x20, #0x2ee8
+00002ea4: 73fa47f9  ldr x19, [x19, #0xff0]
+00002ea8: 600240b9  ldr w0, [x19]
+00002eac: 1f080071  cmp w0, #2
+00002eb0: 8d010054  b.le #0x2ee0
+00002eb4: 800000b0  adrp x0, #0x13000
+00002eb8: 830000b0  adrp x3, #0x13000
+00002ebc: 020000b0  adrp x2, #0x3000
+00002ec0: 42c01091  add x2, x2, #0x430
+00002ec4: 008c47f9  ldr x0, [x0, #0xf18]
+00002ec8: 010000b0  adrp x1, #0x3000
+00002ecc: 21b41c91  add x1, x1, #0x72d
+00002ed0: 63fc47f9  ldr x3, [x3, #0xff8]
+00002ed4: 42a00191  add x2, x2, #0x68
+00002ed8: 000040f9  ldr x0, [x0]
+00002edc: 60003fd6  blr x3 ; heuristic @fprintf {"x1": "CSDERR %s json_api_interface is empty, please register it first\n", "x2": "rcsd_ndk_sync_invoke", "x3": "@fprintf"}
+00002ee0: f4638012  mov w20, #-0x320
+00002ee4: 27000014  b #0x2f80
+00002ee8: 810000b0  adrp x1, #0x13000
+00002eec: e00314aa  mov x0, x20
+00002ef0: 217047f9  ldr x1, [x1, #0xee0]
+00002ef4: 20003fd6  blr x1 ; heuristic @rcsd_get_interface {"x0": -800, "x1": "@rcsd_get_interface"}
+00002ef8: f80300aa  mov x24, x0
+00002efc: 400500b4  cbz x0, #0x2fa4
+00002f00: 820000b0  adrp x2, #0x13000
+00002f04: 010000b0  adrp x1, #0x3000
+00002f08: 21b81d91  add x1, x1, #0x76e
+00002f0c: 42d047f9  ldr x2, [x2, #0xfa0]
+00002f10: e00314aa  mov x0, x20
+00002f14: 40003fd6  blr x2 ; heuristic @rcsd_get_method {"x0": -800, "x1": "ndkInvoke", "x2": "@rcsd_get_method"}
+00002f18: 600400b4  cbz x0, #0x2fa4
+00002f1c: 01204039  ldrb w1, [x0, #8]
+00002f20: 21040035  cbnz w1, #0x2fa4
+00002f24: 030840f9  ldr x3, [x0, #0x10]
+00002f28: e30300b4  cbz x3, #0x2fa4
+00002f2c: 000340f9  ldr x0, [x24]
+00002f30: e20316aa  mov x2, x22
+00002f34: e10317aa  mov x1, x23
+00002f38: 60003fd6  blr x3 ; heuristic unknown {}
+00002f3c: 73fa47f9  ldr x19, [x19, #0xff0]
+00002f40: f403002a  mov w20, w0
+00002f44: 600240b9  ldr w0, [x19]
+00002f48: 1f180071  cmp w0, #6
+00002f4c: ad010054  b.le #0x2f80
+00002f50: 800000b0  adrp x0, #0x13000
+00002f54: c20240f9  ldr x2, [x22]
+00002f58: 008c47f9  ldr x0, [x0, #0xf18]
+00002f5c: 000040f9  ldr x0, [x0]
+00002f60: 620000b5  cbnz x2, #0x2f6c
+00002f64: 020000b0  adrp x2, #0x3000
+00002f68: 42981391  add x2, x2, #0x4e6
+00002f6c: 830000b0  adrp x3, #0x13000
+00002f70: 010000b0  adrp x1, #0x3000
+00002f74: 21e01d91  add x1, x1, #0x778
+00002f78: 63fc47f9  ldr x3, [x3, #0xff8]
+00002f7c: 60003fd6  blr x3 ; heuristic @fprintf {"x1": "TXRJSO %s\n", "x2": 13542, "x3": "@fprintf"}
+00002f80: b5c247f9  ldr x21, [x21, #0xf80]
+00002f84: e003142a  mov w0, w20
+00002f88: a22740f9  ldr x2, [x29, #0x48]
+00002f8c: a10240f9  ldr x1, [x21]
+00002f90: 410001ca  eor x1, x2, x1
+00002f94: 010300b4  cbz x1, #0x2ff4
+00002f98: 800000b0  adrp x0, #0x13000
+00002f9c: 00b847f9  ldr x0, [x0, #0xf70]
+00002fa0: 00003fd6  blr x0 ; heuristic @__stack_chk_fail {"x0": "@__stack_chk_fail"}
+00002fa4: 73fa47f9  ldr x19, [x19, #0xff0]
+00002fa8: 600240b9  ldr w0, [x19]
+00002fac: 1f080071  cmp w0, #2
+00002fb0: ed010054  b.le #0x2fec
+00002fb4: 800000b0  adrp x0, #0x13000
+00002fb8: 850000b0  adrp x5, #0x13000
+00002fbc: 020000b0  adrp x2, #0x3000
+00002fc0: 42c01091  add x2, x2, #0x430
+00002fc4: 008c47f9  ldr x0, [x0, #0xf18]
+00002fc8: 040000b0  adrp x4, #0x3000
+00002fcc: 84b81d91  add x4, x4, #0x76e
+00002fd0: a5fc47f9  ldr x5, [x5, #0xff8]
+00002fd4: 010000b0  adrp x1, #0x3000
+00002fd8: 210c1e91  add x1, x1, #0x783
+00002fdc: 000040f9  ldr x0, [x0]
+00002fe0: e30314aa  mov x3, x20
+00002fe4: 42a00191  add x2, x2, #0x68
+00002fe8: a0003fd6  blr x5 ; heuristic @fprintf {"x1": "CSDERR %s interface <%s> method <%s> is not found\n", "x2": "rcsd_ndk_sync_invoke", "x4": "ndkInvoke", "x5": "@fprintf"}
+00002fec: 14648012  mov w20, #-0x321
+00002ff0: e4ffff17  b #0x2f80
+00002ff4: f35341a9  ldp x19, x20, [sp, #0x10]
+00002ff8: f55b42a9  ldp x21, x22, [sp, #0x20]
+00002ffc: f76343a9  ldp x23, x24, [sp, #0x30]
+00003000: fd7bc5a8  ldp x29, x30, [sp], #0x50
+00003004: c0035fd6  ret 

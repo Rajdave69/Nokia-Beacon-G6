@@ -169,3 +169,13 @@ Keep both the original files and the manifest. Record your router model, firmwar
 **The dumping process does not modify persistent router settings.** It writes files on the computer and performs read operations on the router's exposed MTD devices. Those off-device files survive a router reboot, bank switch or upgrade as long as you retain your own copies. They are snapshots of the particular captured state, **not** live backups that automatically update after a firmware change.
 
 Neither an ordinary bank switch nor an upgrade recreates a missed partition in an old dump. If you plan to change U-Boot environment, `extfs`, firmware banks or persistent startup hooks later, preserve a baseline *before* those changes. Raw MTD dumps are not proven safe for blind flashing or cross-device restoration, and they omit NAND OOB/bad-block metadata. For the underlying storage and firmware-upgrade erasure boundaries, consult the [storage knowledgebase](../../knowledgebases/storage-and-flash.md).
+
+## Troubleshooting the Bash Telnet script
+
+If the script prints `Missing local tool: expect`, install Expect in the same Linux/WSL environment that runs Bash. On Debian, Kali or Ubuntu, use `sudo apt install expect`. Installing it in another WSL distribution does not make it available to this shell.
+
+If an older copy stops immediately after `Collecting metadata ...`, replace it with the current included script. The old version flattened the metadata commands into a long terminal input line. The router can truncate that input and leave its shell waiting for the rest of a command. Its line editor can also echo input even after `stty -echo`; matching an echoed marker could falsely end reception. The current version sends short lines through a here-document, separates command echo from command output, checks standalone framing markers and verifies the remote exit status.
+
+On a capture failure, the script now reports the cause and retains `capture-error-*.log` inside the output directory. That diagnostic can contain device metadata or Base64 firmware data; keep it private. Do not treat a partial output file as a complete dump. The script checks each decoded partition against `/proc/mtd` before making the final archive.
+
+The remote encoder can be standalone Base64, the BusyBox applet, or `/usr/bin/openssl base64`. Some firmware builds do not include either Base64 command, so OpenSSL is required there. This fallback does not change which bytes are read or the local size checks.
